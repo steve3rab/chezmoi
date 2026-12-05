@@ -27,6 +27,10 @@ Les paramètres et outils plus détaillés restent accessibles depuis les option
 
 Les résultats du tableau de bord sont recalculés à partir des données locales du projet. La comparaison des biens privilégie la faisabilité selon les hypothèses, puis le reste à vivre estimé et le coût total : ce classement est une aide à la comparaison, pas une recommandation immobilière ni une validation de financement par une banque.
 
+## Trajets domicile–travail
+
+Dans les paramètres, renseigne l’adresse du lieu de travail de chaque personne (jusqu’à deux personnes). Pour chaque bien, ajoute son adresse précise dans sa fiche : l’application affiche alors des liens d’itinéraire vers Google Maps pour chaque personne, en transport en commun et en voiture. Les trajets sont calculés par Google Maps au moment de l’ouverture, selon l’adresse, le trafic, les horaires et le réseau disponibles. L’application locale ne prétend pas calculer ni stocker des durées en direct sans service cartographique ni clé API.
+
 ## Outils disponibles
 
 Les fonctions détaillées restent disponibles sans encombrer la navigation principale :
