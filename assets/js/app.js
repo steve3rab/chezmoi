@@ -81,10 +81,15 @@ function repaymentChart(rows){
 }
 
 function render(){try{renderView()}catch(error){showFatalError(error)}}
-function head(k,t,d,button=""){return `<div class="heading"><div><div class="eyebrow">${k}</div><h1>${t}</h1><p class="sub">${d}</p></div>${button}</div>`}
-function panel(t,c){return `<section class="panel"><h2>${t}</h2>${c}</section>`}
-function field(label,name,type="text",value="",opts={}){let attr=opts.step!==undefined?` step="${opts.step}"`:"";let req=opts.required?" required":"";let min=opts.min!==undefined?opts.min:(type==="number"?0:undefined);let minAttr=min!==undefined?` min="${min}"`:"";let maxAttr=opts.max!==undefined?` max="${opts.max}"`:"";return `<div class="field ${opts.full?"full":""}"><label for="f-${name}">${label}</label><input id="f-${name}" name="${name}" type="${type}" value="${esc(value)}"${attr}${req}${minAttr}${maxAttr}></div>`}
-function selectField(label,name,value,options){return `<div class="field"><label for="f-${name}">${label}</label><select id="f-${name}" name="${name}">${options.map(([v,l])=>`<option value="${v}" ${v===value?"selected":""}>${l}</option>`).join("")}</select></div>`}
+// Composants UI réutilisables : mêmes classes, structure et comportements dans toutes les vues.
+function head(k,t,d,button=""){return `<div class="heading ui-page-heading"><div><div class="eyebrow">${esc(k)}</div><h1>${t}</h1><p class="sub">${d}</p></div>${button}</div>`}
+function panel(t,c,opts={}){return `<section class="panel ui-card ${opts.className||""}"><h2 class="ui-card-title">${t}</h2>${c}</section>`}
+function card(content,className=""){return `<section class="ui-card ${className}">${content}</section>`}
+function badge(label,tone="neutral"){return `<span class="ui-badge ${tone}">${label}</span>`}
+function alertBox(content,tone="info"){return `<div class="ui-alert ${tone}" role="status">${content}</div>`}
+function button(label,action,tone="secondary"){return `<button class="btn ${tone}" type="button" data-action="${esc(action)}">${label}</button>`}
+function field(label,name,type="text",value="",opts={}){let attr=opts.step!==undefined?` step="${opts.step}"`:"";let req=opts.required?" required":"";let min=opts.min!==undefined?opts.min:(type==="number"?0:undefined);let minAttr=min!==undefined?` min="${min}"`:"";let maxAttr=opts.max!==undefined?` max="${opts.max}"`:"";return `<div class="field ui-field ${opts.full?"full":""}"><label for="f-${name}">${label}</label><input id="f-${name}" name="${name}" type="${type}" value="${esc(value)}"${attr}${req}${minAttr}${maxAttr}></div>`}
+function selectField(label,name,value,options){return `<div class="field ui-field"><label for="f-${name}">${label}</label><select id="f-${name}" name="${name}">${options.map(([v,l])=>`<option value="${v}" ${v===value?"selected":""}>${l}</option>`).join("")}</select></div>`}
 function link(url,label){const safe=safeUrl(url);return safe?`<a class="link" href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${label}</a>`:`<span class="muted">${label}</span>`}
 function renderView(){
  const page=location.hash.slice(1)||"overview",f=state.finances,s=state.settings,props=state.properties;
