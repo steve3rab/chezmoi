@@ -6,7 +6,7 @@ let state;try{const current=JSON.parse(localStorage.getItem(KEY)||"null");const 
 const app=document.querySelector("#app"),modal=document.querySelector("#modal"),content=document.querySelector("#modal-content");
 const money=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(Number(n)||0);
 const num=n=>Number(n)||0,esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const persist=()=>{state._meta={...(state._meta||{}),lastSavedAt:new Date().toISOString()};persist()};
+const persist=()=>{state._meta={...(state._meta||{}),lastSavedAt:new Date().toISOString()};localStorage.setItem(KEY,JSON.stringify(state))};
 const save=()=>{persist();render()};
 const backupFile=()=>{state._meta={...(state._meta||{}),lastExportAt:new Date().toISOString()};persist();const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="maison-projet-sauvegarde-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 const dateLabel=value=>value?new Intl.DateTimeFormat("fr-FR",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value)):"Jamais";
