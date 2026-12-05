@@ -17,7 +17,8 @@ const normalizeState=raw=>{
  return next;
 };
 let storageWritable=true;
-let state=normalizeState(readStored(KEY)||readStored("maison-projet-v1")||initial);\nif(state.settings)delete state.settings.navitiaToken;
+let state=normalizeState(readStored(KEY)||readStored("maison-projet-v1")||initial);
+if(state.settings)delete state.settings.navitiaToken;
 try{localStorage.setItem(KEY,JSON.stringify(state))}catch(error){storageWritable=false;console.warn("Stockage local indisponible",error)}
 const app=document.querySelector("#app"),modal=document.querySelector("#modal"),content=document.querySelector("#modal-content");
 const money=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(Number.isFinite(Number(n))?Number(n):0);
