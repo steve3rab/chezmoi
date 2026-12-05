@@ -181,3 +181,18 @@ footer{font-size:11px;line-height:1.5;background:#fafbf9}
   .fields>.field.full{grid-column:auto}
   .fields>.field label{min-height:0}
 }
+
+
+/* Carte des trajets domicile-travail */
+.commute-panel{margin:14px 0;padding:13px 14px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:#f8faf7;display:grid;gap:10px}
+.commute-panel> b{font-size:11px;color:var(--color-brand-950)}
+.commute-panel>small{font-size:11px;color:var(--color-muted)}
+.commute-person{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;border-top:1px solid var(--color-border)}
+.commute-person>span:first-child{font-size:11px;font-weight:750;color:#526258}
+.commute-links{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.commute-links a{font-size:11px;font-weight:700;color:var(--color-brand-800);text-decoration:none}
+.commute-links a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){
+ .commute-person{align-items:flex-start;flex-direction:column;gap:7px}
+ .commute-links{justify-content:flex-start}
+}
