@@ -43,13 +43,16 @@ L’application reste statique et locale : aucun serveur applicatif ni compte Ma
 - Les adresses du logement et des lieux de travail sont transmises à Google lorsque tu ouvres un itinéraire. Tu peux modifier ou supprimer ces adresses dans les paramètres.
 - L’application n’importe pas automatiquement les durées Google Maps dans son tableau de comparaison. Cela nécessiterait l’API Google Routes, une clé API et une configuration de facturation/quota distincte.
 
-### Présélection géographique : Paris-Saclay et communes proches
+### Présélection géographique : Paris-Saclay, trajets et prix au m²
 
-Le filtre de recherche couvre désormais les **27 communes de la Communauté Paris-Saclay** : Ballainvilliers, Bures-sur-Yvette, Champlan, Chilly-Mazarin, Épinay-sur-Orge, Gif-sur-Yvette, Gometz-le-Châtel, Igny, La Ville-du-Bois, Les Ulis, Linas, Longjumeau, Marcoussis, Massy, Montlhéry, Nozay, Orsay, Palaiseau, Saclay, Saint-Aubin, Saulx-les-Chartreux, Vauhallan, Verrières-le-Buisson, Villebon-sur-Yvette, Villejust, Villiers-le-Bâcle et Wissous. Il inclut aussi Clamart, Meudon et Vélizy-Villacoublay, sur le corridor du bus 4615.
+La recherche conserve un périmètre élargi autour de Paris-Saclay et du corridor du bus 4615 : Ballainvilliers, Champlan, Chilly-Mazarin, Clamart, Épinay-sur-Orge, Gometz-le-Châtel, La Ville-du-Bois, Les Ulis, Linas, Longjumeau, Marcoussis, Meudon, Montlhéry, Nozay, Saint-Aubin, Saulx-les-Chartreux, Vélizy-Villacoublay, Villebon-sur-Yvette, Villejust et Villiers-le-Bâcle.
 
-Cette zone est volontairement élargie pour conserver des annonces de communes comme **Villebon-sur-Yvette, Palaiseau et Orsay** au lieu de les masquer trop tôt. Le bus 4615 relie Westfield Vélizy 2 à la gare de Massy-Palaiseau en environ 42 minutes et dessert notamment Meudon, Clamart, Bièvres, Igny et Massy. Les temps de trajet depuis les autres communes varient selon le quartier, les correspondances, l'horaire et la circulation des bus : l'appartenance à cette liste ne garantit donc pas les seuils de 50 minutes vers Vélizy et 20 minutes vers Massy. Utilise Google Maps aux heures de pointe pour valider chaque adresse avant de retenir un bien.
+Un second filtre écarte les communes dont le prix médian communal estimé dépasse **4 000 €/m²**. Selon les données DVF compilées par Radars.immo, les communes retirées sont : **Bièvres, Bures-sur-Yvette, Gif-sur-Yvette, Igny, Massy, Orsay, Palaiseau, Saclay, Vauhallan, Verrières-le-Buisson et Wissous**. Les autres communes ci-dessus restent dans la présélection. Les prix sont des repères communaux, pas des prix garantis pour chaque logement ; ils peuvent varier selon les sources, la période, le type de bien et le quartier.
 
-Sources : [INSEE – Communauté Paris-Saclay](https://www.insee.fr/fr/metadonnees/geographie/intercommunalite/200056232-communaute-paris-saclay), [itinéraire et arrêts du bus 4615](https://paris-mobilites.fr/bus/4615).
+La zone de trajets reste indicative : le bus 4615 relie Westfield Vélizy 2 à la gare de Massy-Palaiseau en environ 42 minutes et dessert notamment Meudon, Clamart, Bièvres, Igny et Massy. Les temps depuis les autres communes varient selon l’adresse, les correspondances, l’horaire et la circulation. La liste ne garantit donc pas les seuils de 50 minutes vers Vélizy et 20 minutes vers Massy. Utilise Google Maps aux heures de pointe pour valider chaque adresse.
+
+Sources : [Radars.immo – prix immobilier par commune en Essonne](https://radars.immo/prix-immobilier/departement/essonne), [INSEE – Communauté Paris-Saclay](https://www.insee.fr/fr/metadonnees/geographie/intercommunalite/200056232-communaute-paris-saclay), [itinéraire et arrêts du bus 4615](https://paris-mobilites.fr/bus/4615).
+
 ### Leboncoin
 
 Le parcours d’ajout est volontairement court : dans **Mes biens**, clique sur **Ajouter depuis un lien Leboncoin**, colle l’URL et enregistre. La fiche est créée immédiatement, sans remplir de formulaire ; les détails peuvent être complétés plus tard. Si tu copies aussi le texte de l’annonce, ouvre la partie facultative et colle-le : le prix, la surface, les pièces, les chambres, le DPE et la ville sont préremplis quand ils sont détectés.
