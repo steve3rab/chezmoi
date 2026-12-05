@@ -29,7 +29,7 @@ Les résultats du tableau de bord sont recalculés à partir des données locale
 
 ## Trajets domicile–travail
 
-Dans les paramètres, renseigne les lieux de travail, l’heure habituelle de départ et, pour les transports en commun, ton jeton Navitia. Ajoute l’adresse précise de chaque logement. Tu peux ensuite calculer directement dans la fiche la durée du trajet en transports en commun et en voiture, pour chaque personne, puis ouvrir le même trajet dans Google Maps pour vérifier les conditions réelles.
+Dans les paramètres, renseigne les lieux de travail et l’heure habituelle de départ. Ajoute l’adresse précise de chaque logement. Les itinéraires s’ouvrent directement dans Google Maps, en transports en commun ou en voiture.
 
 ## Connexions aux services Internet
 
@@ -42,6 +42,10 @@ L’application reste statique et locale : aucun serveur applicatif ni compte Ma
 - Aucun compte Navitia, jeton API ni clé Google n’est nécessaire : l’application utilise les liens publics Google Maps Directions.
 - Les adresses du logement et des lieux de travail sont transmises à Google lorsque tu ouvres un itinéraire. Tu peux modifier ou supprimer ces adresses dans les paramètres.
 - L’application n’importe pas automatiquement les durées Google Maps dans son tableau de comparaison. Cela nécessiterait l’API Google Routes, une clé API et une configuration de facturation/quota distincte.
+
+### Présélection des communes selon les trajets
+
+La liste des biens applique une première sélection géographique fondée sur les trajets en transports en commun : **Massy, Igny, Bièvres et Vélizy-Villacoublay**. Elle s’appuie notamment sur le bus 4615, qui relie Westfield Vélizy 2 à la gare de Massy-Palaiseau en environ 42 minutes et dessert Igny et Bièvres. Les annonces d’autres communes sont masquées de la liste filtrée. Cette présélection reste indicative : les temps varient selon le quartier, l’arrêt, l’horaire et la circulation des bus. Google Maps reste la référence pour vérifier chaque adresse, notamment aux heures de pointe. Les communes retenues pourront être affinées à partir des adresses réelles et des horaires de départ.
 
 ### Leboncoin
 
