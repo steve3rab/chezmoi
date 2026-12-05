@@ -9,9 +9,9 @@ const normalizeState=raw=>{
  const next={...base,...src,settings:{...base.settings,...(isObject(src.settings)?src.settings:{})},finances:{...base.finances,...(isObject(src.finances)?src.finances:{})},search:{...base.search,...(isObject(src.search)?src.search:{})}};
  if(!String(next.settings.workplace1||"").trim())next.settings.workplace1="Westfield Vélizy, Vélizy-Villacoublay, France";
  if(!String(next.settings.workplace2||"").trim())next.settings.workplace2="Gare de Massy-Palaiseau, Massy, France";
- if(num(next.finances.target)>209999)next.finances.target=209999;
+ if(Number(next.finances.target||0)>209999)next.finances.target=209999;
  if(!Number.isFinite(Number(next.finances.monthlyTarget))||Number(next.finances.monthlyTarget)>900)next.finances.monthlyTarget=900;
- if(num(next.search.maxPrice)>209999)next.search.maxPrice=209999;
+ if(Number(next.search.maxPrice||0)>209999)next.search.maxPrice=209999;
  for(const key of ["properties","offers","tasks","saleTasks"])if(!Array.isArray(next[key]))next[key]=clone(base[key]||[]);
  if(!Array.isArray(next.marketRates?.rows))next.marketRates=clone(base.marketRates);
  if(!isObject(next._meta))next._meta={};
