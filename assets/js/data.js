@@ -1,12 +1,25 @@
 export const initial={
  activePropertyId:"sample1",
  search:{minPrice:120000,maxPrice:280000,minBedrooms:2,preferredAreas:"Palaiseau, Massy, Igny, Villebon-sur-Yvette, Orsay",url:""},
+ marketRates:{source:"Empruntis",asOf:"2026-12-04",url:"https://www.empruntis.com/financement/taux-immobilier/barometre-national/",rows:[{years:15,market:3.87,best:3.45},{years:20,market:3.96,best:3.55},{years:25,market:4.03,best:3.70}]},
  settings:{buyerType:"principal",propertyType:"ancien",department:"",notaryRate:7.8,brokerFee:1500,bankFee:1000,guaranteeFee:2500,ptz:0,ptzYears:20},
  finances:{savings:45000,income:5200,expenses:1850,debt:250,deposit:35000,target:280000,rate:3.5,insurance:.30,years:25,works:5000,agency:0},
  properties:[
  {id:"sample1",title:"Appartement exemple",city:"Ville à renseigner",kind:"Appartement",propertyType:"ancien",rooms:3,area:65,price:265000,dpe:"D",year:1990,charges:1800,tax:1100,works:5000,rent:0,url:"",status:"À étudier",notes:"Annonce fictive : remplacez ces valeurs."},
  {id:"sample2",title:"Maison exemple",city:"Ville à renseigner",kind:"Maison",propertyType:"ancien",rooms:4,area:92,price:310000,dpe:"E",year:1980,charges:0,tax:1450,works:18000,rent:0,url:"",status:"Repéré",notes:"Annonce fictive : remplacez ces valeurs."}],
  offers:[],visits:[],notes:"",
+ saleTasks:[
+ ["Préparer le bien","Estimer le prix de vente et comparer les biens similaires","Faire réaliser plusieurs avis de valeur et fixer un prix net vendeur"],
+ ["Préparer le bien","Rassembler titre de propriété, plans et factures","Réunir les justificatifs de travaux, garanties et documents utiles"],
+ ["Diagnostics","Commander les diagnostics obligatoires","DPE, ERP, amiante, plomb, gaz, électricité, termites, assainissement selon le bien"],
+ ["Copropriété","Demander les documents au syndic","Pré-état daté, règlement, PV d’assemblée générale, charges et travaux"],
+ ["Commercialisation","Choisir mandat et stratégie de diffusion","Comparer mandat simple ou exclusif, honoraires et durée"],
+ ["Offre","Étudier l’offre et la solvabilité de l’acquéreur","Vérifier prix, financement, conditions suspensives et calendrier"],
+ ["Avant-contrat","Transmettre les pièces au notaire","Vérifier clauses, délais, séquestre et conditions suspensives"],
+ ["Entre compromis et acte","Répondre aux demandes et organiser les visites techniques","Suivre prêt, droit de préemption, diagnostics et pièces complémentaires"],
+ ["Signature","Préparer la signature et le décompte vendeur","Confirmer remboursement du prêt, mainlevée éventuelle, prorata et frais"],
+ ["Après la vente","Remettre les clés et clôturer les contrats","Relever compteurs, résilier assurances/énergie et conserver l’acte"]
+ ].map((x,i)=>({id:"sale"+i,group:x[0],title:x[1],detail:x[2],done:false,date:""})),
  tasks:[
  ["Projet","Définir le budget global et l’apport","Inclure frais, travaux, garantie et marge de sécurité"],
  ["Financement","Comparer au moins trois banques ou courtiers","Comparer le TAEG et le coût total, pas seulement le taux nominal"],
