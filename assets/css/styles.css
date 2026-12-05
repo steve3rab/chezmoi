@@ -19,3 +19,11 @@
 .chart-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
 .legend-capital{background:#47765a}.legend-interest{background:#c6a76c}
 @media(max-width:700px){.charts-grid{grid-template-columns:1fr}.chart-bar-row{grid-template-columns:minmax(75px,1fr) minmax(50px,1.3fr) auto}.chart-card{padding:13px}}
+
+/* Icônes vectorielles de navigation et d’actions */
+.ui-icon{width:16px;height:16px;flex:0 0 16px;display:inline-block;vertical-align:-3px;margin-right:8px}
+.sidebar nav a{display:flex;align-items:center;gap:3px}
+.sidebar nav a .ui-icon{width:17px;height:17px;color:#b9cbbf;margin-right:7px}
+.sidebar nav a.active .ui-icon,.sidebar nav a:hover .ui-icon{color:#fff}
+.btn .ui-icon{width:14px;height:14px;flex-basis:14px;margin-right:7px}
+.heading .btn{gap:2px}
