@@ -57,10 +57,12 @@ Puis ouvrir [http://localhost:8000](http://localhost:8000).
 
 ## Données et confidentialité
 
-- Les données du projet sont conservées dans le `localStorage` du navigateur utilisé.
+- Les données du projet sont enregistrées automatiquement dans le `localStorage` du navigateur après les modifications.
+- La rubrique de sauvegarde affiche la date du dernier enregistrement automatique et de la dernière copie JSON exportée, avec un rappel si aucune copie n’existe ou si elle date de plus de sept jours.
+- L’export télécharge un fichier JSON daté. Avant une restauration ou une réinitialisation, l’application télécharge une copie de sécurité des données présentes.
 - Aucun compte, backend, synchronisation ou sauvegarde distante n’est requis.
 - Les données ne sont pas automatiquement partagées entre appareils ou navigateurs.
-- Utiliser régulièrement **Exporter les données (JSON)** pour conserver une copie de sauvegarde.
+- Télécharger régulièrement une **sauvegarde JSON** et conserver ce fichier ailleurs que sur l’appareil si possible. La sauvegarde automatique du navigateur ne protège pas contre la suppression des données du navigateur ou la panne de l’appareil.
 - Éviter d’enregistrer des documents ou informations sensibles dans l’application.
 
 L’application fonctionne localement. Les calculs sont automatiques, mais les informations externes ne sont pas récupérées en permanence : les annonces doivent être ajoutées ou importées manuellement, et les offres bancaires doivent être renseignées à partir des propositions réellement reçues. Le lien Leboncoin permet d’ouvrir le site ; il ne constitue pas une connexion automatique à son compte ou à ses annonces.
