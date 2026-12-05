@@ -145,7 +145,7 @@ function renderView(){
  ${alertBox("Les calculs sont des estimations et ne remplacent ni une offre bancaire ni un chiffrage notarial. Les biens d’exemple sont fictifs et ne sont pas des annonces disponibles.","info")}`;
  }else if(page==="properties"){
  const cityQuery=String(search.city||"").trim().toLocaleLowerCase("fr");
- const commuteCommunes=["Ballainvilliers","Bièvres","Bures-sur-Yvette","Champlan","Chilly-Mazarin","Clamart","Épinay-sur-Orge","Gif-sur-Yvette","Gometz-le-Châtel","Igny","La Ville-du-Bois","Les Ulis","Linas","Longjumeau","Marcoussis","Massy","Meudon","Montlhéry","Nozay","Orsay","Palaiseau","Saclay","Saint-Aubin","Saulx-les-Chartreux","Vauhallan","Vélizy-Villacoublay","Verrières-le-Buisson","Villebon-sur-Yvette","Villejust","Villiers-le-Bâcle","Wissous"];
+ const commuteCommunes=["Ballainvilliers","Champlan","Chilly-Mazarin","Clamart","Épinay-sur-Orge","Gometz-le-Châtel","La Ville-du-Bois","Les Ulis","Linas","Longjumeau","Marcoussis","Meudon","Montlhéry","Nozay","Saint-Aubin","Saulx-les-Chartreux","Vélizy-Villacoublay","Villebon-sur-Yvette","Villejust","Villiers-le-Bâcle"];
  const isCommuteCommune=city=>commuteCommunes.some(name=>String(city||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("fr").includes(name.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("fr")));
  const filtered=props.filter(p=>num(p.price)>=num(search.minPrice)&&num(p.price)<=num(search.maxPrice)&&num(p.bedrooms??Math.max(0,num(p.rooms)-1))>=num(search.minBedrooms)&&(!cityQuery||String(p.city||"").toLocaleLowerCase("fr").includes(cityQuery))&&isCommuteCommune(p.city));
  const cards=filtered.map(p=>{let total=totalFor(p),sqm=num(p.area)?num(p.price)/num(p.area):0,monthlyTax=num(p.tax)/12,energy=p.dpe||"—";
@@ -294,4 +294,5 @@ document.addEventListener("input",e=>{if(e.target.id==="notes"){state.notes=e.ta
 window.addEventListener("error",event=>{console.error("Erreur JavaScript",event.error||event.message);toast("Une erreur inattendue est survenue. Recharge la page si nécessaire.")});
 window.addEventListener("unhandledrejection",event=>{console.error("Promesse rejetée",event.reason);toast("Une opération a échoué. Vérifie la console ou réessaie.")});
 window.addEventListener("hashchange",render);
-try{const today=document.querySelector("#today");if(today)today.textContent=new Intl.DateTimeFormat("fr-FR",{dateStyle:"long"}).format(new Date());render()}catch(error){showFatalError(error)}
+try{const today=document.querySelector("#today");if(today)today.textContent=new Intl.DateTimeFormat("fr-FR",{dateStyle:"long"}).format(new Date());render()}catch(error){showFatalError(error)
+ const excludedPriceCommunes=["Bièvres","Bures-sur-Yvette","Gif-sur-Yvette","Igny","Massy","Orsay","Palaiseau","Saclay","Vauhallan","Verrières-le-Buisson","Wissous"];}
