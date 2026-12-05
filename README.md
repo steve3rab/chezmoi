@@ -20,10 +20,12 @@ Les paramètres et outils plus détaillés restent accessibles depuis les option
 - l’apport à mobiliser et le montant à emprunter ;
 - la mensualité estimée, assurance comprise selon l’hypothèse choisie ;
 - le taux d’effort indicatif et la capacité d’emprunt théorique ;
-- les intérêts et le coût estimé du crédit ;
-- l’adéquation d’un bien avec la mensualité cible (« dans l’enveloppe » ou « à revoir »).
+- le reste à vivre estimé après mensualité, crédits et charges courantes ;
+- pour chaque bien, le crédit estimé augmenté des charges annuelles et de la taxe foncière mensualisées ;
+- un classement indicatif des biens : priorité à ceux qui passent les repères de financement, puis au meilleur reste à vivre et au coût total le plus bas ;
+- les intérêts et le coût estimé du crédit.
 
-Les résultats du tableau de bord sont recalculés à partir des données locales du projet. Il s’agit d’estimations d’aide à la décision, pas d’une validation de financement par une banque.
+Les résultats du tableau de bord sont recalculés à partir des données locales du projet. La comparaison des biens privilégie la faisabilité selon les hypothèses, puis le reste à vivre estimé et le coût total : ce classement est une aide à la comparaison, pas une recommandation immobilière ni une validation de financement par une banque.
 
 ## Outils disponibles
 
@@ -53,7 +55,7 @@ Dans **Mon projet**, ouvre les hypothèses de financement et renseigne les monta
 - **Épargne disponible** et **apport mobilisé** : distingue l’épargne totale de la somme que vous souhaitez consacrer à l’achat.
 - **Durée, taux et assurance** : utilise des hypothèses prudentes, puis remplace-les par les conditions communiquées par les banques.
 
-Le tableau de bord estime alors la mensualité cible et la capacité d’emprunt théorique à partir des revenus nets cumulés et des mensualités de crédits déclarées. Les charges courantes hors crédits servent à apprécier le **reste à vivre** : elles ne sont pas soustraites une seconde fois dans le calcul simplifié du seuil de 35 %, qui porte principalement sur les charges de remboursement de crédits (assurance emprunteur comprise) rapportées aux revenus retenus. La banque examine aussi le reste à vivre et la situation globale du foyer. Vérifie que les revenus sont stables, justifiables et bien pris en compte par la banque : tous les types de revenus ne sont pas retenus de la même façon.
+Le tableau de bord estime alors la mensualité cible et la capacité d’emprunt théorique à partir des revenus nets cumulés et des mensualités de crédits déclarées. Les charges courantes hors crédits servent à apprécier le **reste à vivre** : elles ne sont pas soustraites une seconde fois dans le calcul simplifié du seuil de 35 %, qui porte principalement sur les charges de remboursement de crédits (assurance emprunteur comprise) rapportées aux revenus retenus. La banque examine aussi le reste à vivre et la situation globale du foyer. Pour une estimation après achat, ne compte pas dans les dépenses les frais actuels qui disparaîtront réellement après le déménagement (par exemple le loyer si tu quittes ton logement), mais conserve les dépenses qui continueront. Les charges annuelles et la taxe foncière propres à chaque annonce sont ajoutées, au prorata mensuel, dans sa comparaison. Vérifie que les revenus sont stables, justifiables et bien pris en compte par la banque : tous les types de revenus ne sont pas retenus de la même façon.
 
 ### 2. Rechercher un logement sur Leboncoin
 
@@ -135,7 +137,7 @@ L’application fonctionne localement. Les calculs sont automatiques, mais les i
 ## Méthodes et limites des estimations
 
 - **Mensualité et amortissement** : simulation à taux nominal constant. L’assurance est estimée à partir du taux annuel renseigné et du capital initial.
-- **Capacité d’emprunt** : estimation simplifiée fondée sur 35 % des revenus mensuels diminués des mensualités de crédits existants. Les banques peuvent appliquer des règles et retenir des revenus ou charges différents.
+- **Capacité d’emprunt** : estimation simplifiée fondée sur un plafond indicatif de 35 % des revenus mensuels, diminué des mensualités de crédits existants. Les charges courantes hors crédits ne sont pas intégrées à ce ratio : elles sont déduites séparément pour estimer le reste à vivre. Pour chaque bien, la comparaison ajoute aussi les charges annuelles et la taxe foncière divisées par douze. Les dépenses de chauffage, énergie, assurance habitation, entretien et transport doivent être renseignées dans les charges courantes si elles sont pertinentes. Les banques peuvent appliquer des règles et retenir des revenus ou charges différents.
 - **PTZ** : estimation simplifiée, sans reproduction de tous les cas d’éligibilité ni des différés et modalités contractuels.
 - **Comparaison des offres** : le classement dépend de la qualité et de l’homogénéité des informations saisies (montant, durée, assurance, garanties et frais).
 - **Frais d’acquisition** : provision estimative configurable, et non calcul notarial exact.
