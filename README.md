@@ -8,7 +8,7 @@ Assistant web personnel pour préparer un achat immobilier en France, en réside
 - Carnet de prospection Leboncoin : mémorisation de l'URL de recherche, ouverture du site, ajout manuel assisté des annonces (lien, prix, surface, pièces, chambres, DPE, charges, taxe foncière, travaux, description et notes), comparaison et suivi du statut.
 - Critères de recherche enregistrés par défaut : budget de 120 000 à 280 000 €, au moins 2 chambres, priorité à Palaiseau et aux communes voisines ; les annonces d'Île-de-France restent admissibles.
 - Bien actif partagé : un bien sélectionné alimente les hypothèses du financement et de l'analyse locative, pour éviter de ressaisir le prix et les travaux.
-- Simulateur de crédit : mensualité, assurance, intérêts, apport, frais, taux d'effort indicatif et durée.
+- Simulateur de crédit : mensualité, assurance, intérêts, apport, frais, taux d'effort indicatif, capacité d’emprunt et échéancier d’amortissement annuel et des 12 premiers mois.
 - Comparaison des propositions de banques et courtiers : taux nominal, TAEG, assurance, durée, mensualité, frais de courtage, dossier et garantie ; classement indicatif par coût du crédit estimé.
 - Repères de taux du marché datés et sourcés (baromètre national hors assurance), à distinguer des offres personnalisées de chaque banque.
 - Parcours de vente / revente : checklist par étape, échéances et progression, en complément du parcours d’achat.
@@ -31,7 +31,7 @@ Ouvrir http://localhost:8000. Vous pouvez aussi utiliser Live Server dans VS Cod
 
 Toutes les données sont conservées dans le localStorage du navigateur. Il n’y a pas de compte, backend, synchronisation ou sauvegarde distante. Exportez régulièrement votre projet en JSON. Ne stockez pas de documents sensibles. Le collage du texte d’annonce est analysé localement en JavaScript : aucune donnée n’est envoyée à un serveur.
 
-La version 2 est migrée automatiquement vers le nouveau modèle au premier chargement. Les annonces préremplies sont fictives. L'application ne lit pas automatiquement les annonces Leboncoin : il n'existe pas d'API publique officielle de consultation identifiée. Collez le lien et recopiez les informations utiles dans la fiche ; la recherche et les annonces enregistrées sont conservées dans les données locales exportables.
+Les anciennes données locales sont complétées automatiquement au premier chargement avec les nouveaux champs de financement et de suivi de vente. L'application ne lit pas automatiquement les annonces Leboncoin : copiez le texte visible et utilisez l’import local, puis vérifiez les champs préremplis. Les annonces, offres bancaires, contacts de courtiers, repères de taux et échéances de vente restent dans les données locales exportables. Aucun taux individuel de banque n’est récupéré automatiquement : saisissez les barèmes datés ou les offres réellement reçues.
 
 ## Méthodes et limites
 
