@@ -47,13 +47,13 @@ Voici le chemin conseillé pour utiliser l’application, étape par étape.
 
 Dans **Mon projet**, ouvre les hypothèses de financement et renseigne les montants du foyer :
 
-- **Revenus nets mensuels avant impôt** : additionne les revenus mensuels nets des personnes qui participeront réellement au remboursement (par exemple les deux co-emprunteurs). Le champ représente le total du foyer : l’application ne crée pas encore une fiche de salaire séparée par personne.
-- **Charges mensuelles hors crédits** : indique les charges régulières du foyer.
-- **Mensualités des crédits actuels** : indique le total des remboursements de crédits déjà en cours pour les emprunteurs.
+- **Revenus nets mensuels avant impôt** : saisis le montant net avant prélèvement à la source (souvent appelé « net à payer avant impôt » sur la fiche de paie), et surtout pas le salaire brut. Additionne les revenus nets mensuels des personnes qui emprunteront ensemble. Le champ représente le total du foyer : l’application ne crée pas encore une fiche de salaire séparée par personne. Pour les revenus variables ou primes, utilise une moyenne prudente et vérifie ce que la banque acceptera de retenir.
+- **Charges mensuelles hors crédits** : indique les dépenses régulières du foyer qui ne sont pas des remboursements de prêts, par exemple loyer actuel, énergie, eau, assurances, téléphones, transports, pensions alimentaires et dépenses récurrentes. Ce montant sert à estimer le reste à vivre après le futur prêt.
+- **Mensualités des crédits actuels** : indique séparément le total des remboursements de prêts déjà en cours pour les emprunteurs (auto, consommation, étudiant, immobilier, etc.). Ne les ajoute pas une deuxième fois aux charges hors crédits.
 - **Épargne disponible** et **apport mobilisé** : distingue l’épargne totale de la somme que vous souhaitez consacrer à l’achat.
 - **Durée, taux et assurance** : utilise des hypothèses prudentes, puis remplace-les par les conditions communiquées par les banques.
 
-Le tableau de bord estime alors la mensualité cible et la capacité d’emprunt théorique à partir des revenus cumulés et des crédits déclarés. Vérifie que les revenus sont stables, justifiables et bien pris en compte par la banque : tous les types de revenus ne sont pas retenus de la même façon.
+Le tableau de bord estime alors la mensualité cible et la capacité d’emprunt théorique à partir des revenus nets cumulés et des mensualités de crédits déclarées. Les charges courantes hors crédits servent à apprécier le **reste à vivre** : elles ne sont pas soustraites une seconde fois dans le calcul simplifié du seuil de 35 %, qui porte principalement sur les charges de remboursement de crédits (assurance emprunteur comprise) rapportées aux revenus retenus. La banque examine aussi le reste à vivre et la situation globale du foyer. Vérifie que les revenus sont stables, justifiables et bien pris en compte par la banque : tous les types de revenus ne sont pas retenus de la même façon.
 
 ### 2. Rechercher un logement sur Leboncoin
 
