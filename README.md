@@ -4,7 +4,8 @@ Assistant web personnel pour préparer un achat immobilier en France, en réside
 
 ## Fonctionnalités
 
-- Comparateur d'annonces : prix/m², DPE, taxe foncière, charges, travaux, frais d'agence et coût d'acquisition provisionné.
+- Comparateur d'annonces : prix/m², chambres, DPE, taxe foncière, charges, travaux, frais d'agence et coût d'acquisition provisionné.
+- Critères de recherche enregistrés par défaut : budget de 120 000 à 280 000 €, au moins 2 chambres, priorité à Palaiseau et aux communes voisines ; les annonces d'Île-de-France restent admissibles.
 - Bien actif partagé : un bien sélectionné alimente les hypothèses du financement et de l'analyse locative, pour éviter de ressaisir le prix et les travaux.
 - Simulateur de crédit : mensualité, assurance, intérêts, apport, frais, taux d'effort indicatif et durée.
 - Comparaison des propositions de banques et courtiers : TAEG, mensualité, frais de courtage, dossier et garantie.
