@@ -27,7 +27,7 @@ Ouvrir http://localhost:8000. Vous pouvez aussi utiliser Live Server dans VS Cod
 
 ## Données
 
-Toutes les données sont conservées dans le localStorage du navigateur. Il n'y a pas de compte, backend, synchronisation ou sauvegarde distante. Exportez régulièrement votre projet en JSON. Ne stockez pas de documents sensibles.
+Toutes les données sont conservées dans le localStorage du navigateur. Il n’y a pas de compte, backend, synchronisation ou sauvegarde distante. Exportez régulièrement votre projet en JSON. Ne stockez pas de documents sensibles. Le collage du texte d’annonce est analysé localement en JavaScript : aucune donnée n’est envoyée à un serveur.
 
 La version 2 est migrée automatiquement vers le nouveau modèle au premier chargement. Les annonces préremplies sont fictives. L'application ne lit pas automatiquement les annonces Leboncoin : il n'existe pas d'API publique officielle de consultation identifiée. Collez le lien et recopiez les informations utiles dans la fiche ; la recherche et les annonces enregistrées sont conservées dans les données locales exportables.
 
