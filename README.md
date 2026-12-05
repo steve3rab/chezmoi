@@ -39,7 +39,7 @@ L’application reste statique et locale : aucun serveur applicatif ni compte Ma
 
 - **Transports en commun :** connecteur Navitia, couverture Île-de-France. Obtiens un jeton d’accès Navitia autorisé pour la couverture `fr-idf`, puis renseigne-le dans Données & paramètres. Le calcul utilise l’adresse du logement, le lieu de travail et l’heure de départ habituelle ; il affiche la durée et les correspondances du meilleur itinéraire retourné. Le résultat dépend de la disponibilité des données, des horaires et du jeton.
 - **Voiture :** géocodage Photon (OpenStreetMap) et calcul d’itinéraire OSRM. La durée et la distance sont indicatives et **ne tiennent pas compte du trafic**. Google Maps reste disponible pour consulter un itinéraire tenant compte de ses propres informations de circulation.
-- Les services publics peuvent appliquer des quotas, des limites d’usage ou être indisponibles. L’application affiche une erreur et conserve les liens de secours Google Maps.
+- Les adresses du logement et du lieu de travail sont transmises au fournisseur choisi au moment du calcul. Les services publics peuvent appliquer des quotas, des limites d’usage ou être indisponibles. L’application affiche une erreur et conserve les liens de secours Google Maps.
 - Le jeton Navitia est enregistré dans le stockage local du navigateur. Il n’est pas inclus dans les exports JSON ; il faut le ressaisir après restauration d’une sauvegarde. Ne le partage pas et surveille les quotas associés à ton compte.
 
 ### Leboncoin
