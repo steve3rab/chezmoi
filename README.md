@@ -31,6 +31,21 @@ Les résultats du tableau de bord sont recalculés à partir des données locale
 
 Dans les paramètres, renseigne l’adresse du lieu de travail de chaque personne (jusqu’à deux personnes). Pour chaque bien, ajoute son adresse précise dans sa fiche : l’application affiche alors des liens d’itinéraire vers Google Maps pour chaque personne, en transport en commun et en voiture. Les trajets sont calculés par Google Maps au moment de l’ouverture, selon l’adresse, le trafic, les horaires et le réseau disponibles. L’application locale ne prétend pas calculer ni stocker des durées en direct sans service cartographique ni clé API.
 
+## Connexions aux services Internet
+
+L’application reste statique et locale : aucun serveur applicatif ni compte Maison & Projet n’est nécessaire. Les appels externes sont déclenchés uniquement quand l’utilisateur clique sur un bouton. Pour permettre ces appels depuis le navigateur, lance l’application via un serveur HTTP local (par exemple `python3 -m http.server 8000` puis `http://localhost:8000`) plutôt que par double-clic sur le fichier : les navigateurs peuvent bloquer les requêtes réseau depuis une origine `file://`.
+
+### Trajets domicile–travail
+
+- **Transports en commun :** connecteur Navitia, couverture Île-de-France. Obtiens un jeton d’accès Navitia autorisé pour la couverture `fr-idf`, puis renseigne-le dans Données & paramètres. Le calcul utilise l’adresse du logement, le lieu de travail et l’heure de départ habituelle ; il affiche la durée et les correspondances du meilleur itinéraire retourné. Le résultat dépend de la disponibilité des données, des horaires et du jeton.
+- **Voiture :** géocodage Photon (OpenStreetMap) et calcul d’itinéraire OSRM. La durée et la distance sont indicatives et **ne tiennent pas compte du trafic**. Google Maps reste disponible pour consulter un itinéraire tenant compte de ses propres informations de circulation.
+- Les services publics peuvent appliquer des quotas, des limites d’usage ou être indisponibles. L’application affiche une erreur et conserve les liens de secours Google Maps.
+- Le jeton Navitia est enregistré dans le stockage local du navigateur. Il n’est pas inclus dans les exports JSON ; il faut le ressaisir après restauration d’une sauvegarde. Ne le partage pas et surveille les quotas associés à ton compte.
+
+### Leboncoin
+
+Il n’existe pas d’API publique de lecture des annonces utilisable librement par cette application. Maison & Projet ne contourne donc pas les protections du site et ne récupère pas les annonces par scraping. Le parcours assisté reste : ouvrir la recherche ou l’annonce Leboncoin, copier le texte de l’annonce, puis utiliser **Coller depuis le presse-papiers** et **Analyser et préremplir**. Le navigateur peut demander une autorisation de presse-papiers ; le collage manuel reste toujours possible. Le lien original est conservé dans la fiche du bien.
+
 ## Outils disponibles
 
 Les fonctions détaillées restent disponibles sans encombrer la navigation principale :
