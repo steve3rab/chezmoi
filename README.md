@@ -190,4 +190,4 @@ assets/
 README.md
 ```
 
-L’application utilise HTML, CSS et JavaScript natifs, sans bibliothèque externe obligatoire.
+L’application utilise HTML, CSS et JavaScript natifs, sans bibliothèque externe obligatoire. Son petit système de composants UI réutilisables (cartes, boutons, badges, alertes et champs) et ses variables de design sont définis dans le projet : aucun CDN ni téléchargement de framework n’est nécessaire. Cette approche garde un rendu cohérent tout en permettant une utilisation hors ligne.
