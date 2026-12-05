@@ -1,7 +1,7 @@
 const initial={
  activePropertyId:"sample1",
  search:{minPrice:120000,maxPrice:280000,minBedrooms:2,preferredAreas:"Palaiseau, Massy, Igny, Villebon-sur-Yvette, Orsay",url:""},
- marketRates:{source:"CAFPI (taux moyens dossiers financés)",asOf:"2026-12-05",url:"https://www.cafpi.fr/credit-immobilier/barometre-taux/actualites-taux-credit-immobilier-decembre-2026",rows:[{years:15,market:3.59,best:3.25},{years:20,market:3.78,best:3.43},{years:25,market:3.88,best:3.53}]},
+ marketRates:{source:"CAFPI (moyennes) + Meilleurtaux (taux excellents)",asOf:"2026-12-05",url:"https://www.cafpi.fr/credit-immobilier/barometre-taux/actualites-taux-credit-immobilier-decembre-2026",rows:[{years:15,market:3.59,best:3.35},{years:20,market:3.78,best:3.45},{years:25,market:3.88,best:3.55}]},
  settings:{buyerType:"principal",propertyType:"ancien",department:"",notaryRate:7.8,brokerFee:1500,bankFee:1000,guaranteeFee:2500,ptz:0,ptzYears:20},
  finances:{savings:45000,income:5200,otherIncome:0,expenses:1850,debt:250,rentAfterPurchase:0,deposit:35000,target:280000,rate:3.88,insurance:.30,years:25,works:5000,agency:0},
  properties:[
