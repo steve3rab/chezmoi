@@ -3,3 +3,20 @@
 .search-panel{border-color:#dce7dc;background:#fbfcfa}.search-panel .fields{align-items:end}.search-panel input[readonly]{background:#f5f7f3;color:#526257}
 
 .search-panel .actions{margin:4px 0 12px}.search-panel .actions .btn{font-size:11px}
+
+/* Graphiques dynamiques générés localement en SVG et HTML */
+.charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:17px;min-width:0;overflow:hidden}
+.chart-card h3{margin:0 0 14px;font:700 13px Manrope,Arial}
+.chart-svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-bars{display:grid;gap:12px}
+.chart-bar-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(70px,2fr) auto;gap:9px;align-items:center;font-size:11px}
+.chart-bar-label{overflow-wrap:anywhere;color:#59685f}
+.chart-bar-row b{font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chart-bar-track{height:12px;background:#edf1ec;border-radius:20px;overflow:hidden}
+.chart-bar-fill{height:100%;min-width:2px;background:#6c9274;border-radius:20px;transition:width .25s ease}
+.chart-legend{display:flex;gap:18px;font-size:11px;color:var(--muted);margin-top:5px}
+.chart-legend span{display:flex;align-items:center;gap:6px}
+.chart-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.legend-capital{background:#47765a}.legend-interest{background:#c6a76c}
+@media(max-width:700px){.charts-grid{grid-template-columns:1fr}.chart-bar-row{grid-template-columns:minmax(75px,1fr) minmax(50px,1.3fr) auto}.chart-card{padding:13px}}
