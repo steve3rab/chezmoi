@@ -126,15 +126,24 @@ Puis ouvrir [http://localhost:8000](http://localhost:8000).
 
 ## Données et confidentialité
 
-- Les données du projet sont enregistrées automatiquement dans le `localStorage` du navigateur après les modifications.
+- Les données du projet sont enregistrées automatiquement dans le `localStorage` du navigateur après les modifications. L’application signale maintenant si ce stockage est indisponible ou saturé ; dans ce cas, les changements ne sont pas garantis après fermeture de la page et il faut exporter un fichier JSON.
 - La rubrique de sauvegarde affiche la date du dernier enregistrement automatique et de la dernière copie JSON exportée, avec un rappel si aucune copie n’existe ou si elle date de plus de sept jours.
-- L’export télécharge un fichier JSON daté. Avant une restauration ou une réinitialisation, l’application télécharge une copie de sécurité des données présentes.
+- L’export télécharge un fichier JSON daté. Avant une restauration ou une réinitialisation, l’application tente de télécharger une copie de sécurité des données présentes. La restauration vérifie la structure du fichier, limite sa taille à 10 Mo et conserve les données précédentes si l’écriture du nouvel état échoue.
 - Aucun compte, backend, synchronisation ou sauvegarde distante n’est requis.
 - Les données ne sont pas automatiquement partagées entre appareils ou navigateurs.
 - Télécharger régulièrement une **sauvegarde JSON** et conserver ce fichier ailleurs que sur l’appareil si possible. La sauvegarde automatique du navigateur ne protège pas contre la suppression des données du navigateur ou la panne de l’appareil.
 - Éviter d’enregistrer des documents ou informations sensibles dans l’application.
 
 L’application fonctionne localement. Les calculs sont automatiques, mais les informations externes ne sont pas récupérées en permanence : les annonces doivent être ajoutées ou importées manuellement, et les offres bancaires doivent être renseignées à partir des propositions réellement reçues. Le lien Leboncoin permet d’ouvrir le site ; il ne constitue pas une connexion automatique à son compte ou à ses annonces.
+
+## Robustesse et gestion des erreurs
+
+- Au démarrage, les données locales et les anciennes versions sont lues avec contrôle des erreurs JSON. Les structures manquantes ou mal formées sont complétées à partir des valeurs par défaut ; les listes sont filtrées pour éviter qu’un élément invalide bloque l’affichage.
+- Une erreur de rendu affiche un écran de récupération au lieu de laisser l’application entièrement vide. Les erreurs JavaScript et les promesses rejetées sont consignées dans la console du navigateur.
+- Les formulaires vérifient les contraintes HTML (champs obligatoires, nombres positifs et bornes déclarées) et affichent un message si l’enregistrement échoue.
+- L’import JSON refuse les fichiers de plus de 10 Mo, les JSON illisibles et les structures sans données de biens et de financement. Une copie de secours est créée avant de remplacer les données.
+- Les échecs de stockage local et d’export sont signalés. Si le navigateur est en mode privé strict, si le stockage est désactivé ou si son quota est atteint, utiliser l’export JSON et vérifier le téléchargement.
+- Les opérations locales restent dépendantes du navigateur et de l’appareil : aucune sauvegarde logicielle ne peut garantir la récupération après une panne ou la suppression des données.
 
 ## Méthodes et limites des estimations
 
