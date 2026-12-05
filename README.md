@@ -29,7 +29,7 @@ Les résultats du tableau de bord sont recalculés à partir des données locale
 
 ## Trajets domicile–travail
 
-Dans les paramètres, renseigne l’adresse du lieu de travail de chaque personne (jusqu’à deux personnes). Pour chaque bien, ajoute son adresse précise dans sa fiche : l’application affiche alors des liens d’itinéraire vers Google Maps pour chaque personne, en transport en commun et en voiture. Les trajets sont calculés par Google Maps au moment de l’ouverture, selon l’adresse, le trafic, les horaires et le réseau disponibles. L’application locale ne prétend pas calculer ni stocker des durées en direct sans service cartographique ni clé API.
+Dans les paramètres, renseigne les lieux de travail, l’heure habituelle de départ et, pour les transports en commun, ton jeton Navitia. Ajoute l’adresse précise de chaque logement. Tu peux ensuite calculer directement dans la fiche la durée du trajet en transports en commun et en voiture, pour chaque personne, puis ouvrir le même trajet dans Google Maps pour vérifier les conditions réelles.
 
 ## Connexions aux services Internet
 
