@@ -4,6 +4,9 @@ Assistant web personnel pour préparer un achat immobilier en France, en réside
 
 ## Fonctionnalités
 
+- Interface simplifiée centrée sur trois entrées : Mon projet, Mes biens et Mon suivi. Les réglages détaillés sont repliés et facultatifs.
+- Tableau de bord automatique : capacité d’emprunt théorique, mensualité cible, taux d’effort, coût complet estimé de chaque bien et indication « dans l’enveloppe / à revoir » calculés à partir des données saisies.
+
 - Comparateur d'annonces : prix/m², chambres, DPE, taxe foncière, charges, travaux, frais d'agence et coût d'acquisition provisionné.
 - Carnet de prospection Leboncoin : mémorisation de l'URL de recherche, ouverture du site, ajout manuel assisté des annonces (lien, prix, surface, pièces, chambres, DPE, charges, taxe foncière, travaux, description et notes), comparaison et suivi du statut.
 - Critères de recherche enregistrés par défaut : budget de 120 000 à 280 000 €, au moins 2 chambres, priorité à Palaiseau et aux communes voisines ; les annonces d'Île-de-France restent admissibles.
