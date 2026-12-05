@@ -8,7 +8,7 @@ const money=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",ma
 const num=n=>Number(n)||0,esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const persist=()=>{state._meta={...(state._meta||{}),lastSavedAt:new Date().toISOString()};persist()};
 const save=()=>{persist();render()};
-const backupFile=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="maison-projet-sauvegarde-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const backupFile=()=>{state._meta={...(state._meta||{}),lastExportAt:new Date().toISOString()};persist();const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="maison-projet-sauvegarde-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 const dateLabel=value=>value?new Intl.DateTimeFormat("fr-FR",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value)):"Jamais";
 const toast=s=>{let t=document.querySelector("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)};
 const payment=(p,r,y)=>{let m=num(r)/1200,n=Math.max(1,num(y)*12);return m?p*m/(1-Math.pow(1+m,-n)):p/n};
@@ -225,7 +225,7 @@ document.addEventListener("click",e=>{const action=e.target.closest("[data-actio
  if(action==="add-offer")editOffer();if(action==="edit-offer"){const id=e.target.closest("[data-offer-id]")?.dataset.offerId;const offer=state.offers.find(o=>o.id===id);if(offer)editOffer(offer)}if(action==="delete-offer"){const id=e.target.closest("[data-offer-id]")?.dataset.offerId;if(confirm("Supprimer cette proposition ?")){state.offers=state.offers.filter(o=>o.id!==id);save()}}
  if(action==="edit-rent"){const p=activeProperty;if(p)addProperty(p);else toast("Ajoutez d’abord un bien dans le comparateur.")}
  if(action==="add-task")openModal("Ajouter une étape",field("Catégorie","group","text","Projet")+field("Étape","title","text","",{required:true})+'<div class="field"><label>Détail</label><textarea name="detail"></textarea></div>',fd=>state.tasks.push({id:uid(),group:fd.get("group")||"Projet",title:fd.get("title"),detail:fd.get("detail"),done:false}));
- if(action==="export"){state._meta={...(state._meta||{}),lastExportAt:new Date().toISOString()};persist();backupFile();render();toast("Sauvegarde JSON téléchargée.")}
+ if(action==="export"){backupFile();render();toast("Sauvegarde JSON téléchargée.")}
  if(action==="import")document.querySelector("#import-file").click();
  if(action==="reset"&&confirm("Une copie JSON de sécurité va être téléchargée. Effacer ensuite toutes les données et restaurer les exemples ?")){backupFile();state=clone(initial);state._meta={lastSavedAt:new Date().toISOString()};save();toast("Anciennes données sauvegardées avant réinitialisation.")}
 });
