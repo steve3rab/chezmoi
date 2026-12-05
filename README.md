@@ -5,6 +5,7 @@ Assistant web personnel pour préparer un achat immobilier en France, en réside
 ## Fonctionnalités
 
 - Comparateur d'annonces : prix/m², chambres, DPE, taxe foncière, charges, travaux, frais d'agence et coût d'acquisition provisionné.
+- Carnet de prospection Leboncoin : mémorisation de l'URL de recherche, ouverture du site, ajout manuel assisté des annonces (lien, prix, surface, pièces, chambres, DPE, charges, taxe foncière, travaux, description et notes), comparaison et suivi du statut.
 - Critères de recherche enregistrés par défaut : budget de 120 000 à 280 000 €, au moins 2 chambres, priorité à Palaiseau et aux communes voisines ; les annonces d'Île-de-France restent admissibles.
 - Bien actif partagé : un bien sélectionné alimente les hypothèses du financement et de l'analyse locative, pour éviter de ressaisir le prix et les travaux.
 - Simulateur de crédit : mensualité, assurance, intérêts, apport, frais, taux d'effort indicatif et durée.
@@ -28,7 +29,7 @@ Ouvrir http://localhost:8000. Vous pouvez aussi utiliser Live Server dans VS Cod
 
 Toutes les données sont conservées dans le localStorage du navigateur. Il n'y a pas de compte, backend, synchronisation ou sauvegarde distante. Exportez régulièrement votre projet en JSON. Ne stockez pas de documents sensibles.
 
-La version 2 est migrée automatiquement vers le nouveau modèle au premier chargement. Les annonces préremplies sont fictives. L'application n'extrait pas automatiquement les données des portails immobiliers : les liens sont enregistrés, mais la lecture automatisée dépend des protections et conditions d'utilisation de chaque site.
+La version 2 est migrée automatiquement vers le nouveau modèle au premier chargement. Les annonces préremplies sont fictives. L'application ne lit pas automatiquement les annonces Leboncoin : il n'existe pas d'API publique officielle de consultation identifiée. Collez le lien et recopiez les informations utiles dans la fiche ; la recherche et les annonces enregistrées sont conservées dans les données locales exportables.
 
 ## Méthodes et limites
 
