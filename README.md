@@ -39,6 +39,71 @@ Les fonctions détaillées restent disponibles sans encombrer la navigation prin
 
 Les critères de recherche initiaux privilégient un budget de 120 000 à 280 000 €, au moins deux chambres et Palaiseau et ses communes voisines. Ils peuvent être adaptés dans l’application.
 
+## Parcours d’achat : de Leboncoin à la remise des clés
+
+Voici le chemin conseillé pour utiliser l’application, étape par étape.
+
+### 1. Préparer le budget du foyer
+
+Dans **Mon projet**, ouvre les hypothèses de financement et renseigne les montants du foyer :
+
+- **Revenus nets mensuels avant impôt** : additionne les revenus mensuels nets des personnes qui participeront réellement au remboursement (par exemple les deux co-emprunteurs). Le champ représente le total du foyer : l’application ne crée pas encore une fiche de salaire séparée par personne.
+- **Charges mensuelles hors crédits** : indique les charges régulières du foyer.
+- **Mensualités des crédits actuels** : indique le total des remboursements de crédits déjà en cours pour les emprunteurs.
+- **Épargne disponible** et **apport mobilisé** : distingue l’épargne totale de la somme que vous souhaitez consacrer à l’achat.
+- **Durée, taux et assurance** : utilise des hypothèses prudentes, puis remplace-les par les conditions communiquées par les banques.
+
+Le tableau de bord estime alors la mensualité cible et la capacité d’emprunt théorique à partir des revenus cumulés et des crédits déclarés. Vérifie que les revenus sont stables, justifiables et bien pris en compte par la banque : tous les types de revenus ne sont pas retenus de la même façon.
+
+### 2. Rechercher un logement sur Leboncoin
+
+1. Ouvre Leboncoin depuis le bouton de recherche de l’application ou directement sur [leboncoin.fr](https://www.leboncoin.fr/).
+2. Choisis la catégorie **Ventes immobilières**, puis le type de logement.
+3. Renseigne les communes, le budget maximum, le nombre de chambres et les autres critères souhaités.
+4. Consulte les annonces et repère celles qui semblent correspondre au projet.
+5. Ouvre une annonce intéressante et copie son texte : titre, prix, ville, surface, pièces, description et caractéristiques disponibles.
+6. Dans **Mes biens**, choisis **Importer une annonce** puis colle le texte copié.
+7. Lance **Analyser et préremplir**. L’application tente d’identifier les informations présentes dans le texte.
+8. Contrôle et corrige chaque champ, notamment le prix, la surface, le nombre de chambres, la ville, le DPE et les charges. Ajoute le lien de l’annonce et tes notes, puis enregistre.
+
+Tu peux aussi utiliser **Saisie manuelle** si le texte de l’annonce est incomplet ou mal reconnu. L’application ne récupère pas automatiquement les annonces depuis Leboncoin : cette étape de copie et de vérification est volontaire.
+
+### 3. Comparer les biens et vérifier le budget
+
+Pour chaque annonce enregistrée, complète si possible les frais d’agence à charge acquéreur, les travaux estimés, la taxe foncière, les charges et le DPE. Le tableau de bord calcule une estimation du coût d’achat et de la mensualité associée, puis indique si le bien semble entrer dans l’enveloppe définie.
+
+Avant de retenir un bien, vérifie les informations dans l’annonce et demande les justificatifs au vendeur ou à l’agence. Les charges, travaux et frais estimés ne sont pas nécessairement exhaustifs.
+
+### 4. Organiser une visite et approfondir les vérifications
+
+Quand un bien mérite d’être étudié, fais évoluer son statut dans sa fiche et ajoute la date de visite dans **Mon suivi**. Pendant la visite, note notamment :
+
+- l’état général, les travaux visibles et les éventuels signes d’humidité ;
+- le chauffage, l’isolation, les fenêtres et les installations ;
+- le DPE et les diagnostics disponibles ;
+- les charges de copropriété, les procès-verbaux d’assemblée générale et les travaux votés, si le logement est en copropriété ;
+- la taxe foncière, les nuisances, les transports et les règles d’urbanisme utiles.
+
+Ajoute les observations et les devis éventuels à la fiche du bien. Mets à jour le montant des travaux pour recalculer le budget.
+
+### 5. Faire une offre et consulter les banques
+
+Si le bien reste adapté après les vérifications, consigne le statut **Offre faite** et garde une trace du prix proposé et des échanges dans tes notes.
+
+Contacte plusieurs banques ou courtiers. Dans les outils de financement, saisis chaque proposition avec son taux, son TAEG si disponible, son assurance, sa durée et ses frais. Compare le coût total et la mensualité, pas uniquement le taux nominal. Demande une simulation écrite et vérifie les conditions de l’assurance et de la garantie.
+
+La capacité affichée par l’application est indicative : seule l’étude du dossier par un établissement prêteur permet de connaître le montant réellement finançable.
+
+### 6. Compromis, financement et signature
+
+Après acceptation de l’offre, suis les étapes et échéances dans **Mon suivi**. Transmets les documents demandés au notaire et à la banque, respecte les délais prévus au compromis et vérifie les conditions suspensives, notamment celle relative à l’obtention du prêt.
+
+Avant la signature définitive, relis les documents avec le notaire, vérifie le montant des fonds à verser, organise l’assurance habitation et prépare la remise des clés.
+
+### 7. Sauvegarder le projet
+
+Les modifications sont conservées dans le navigateur. Télécharge régulièrement une sauvegarde JSON depuis les paramètres et conserve-la dans un emplacement sûr. Le fichier peut être réimporté pour restaurer le projet.
+
 ## Démarrer
 
 Aucune installation de dépendance ni compilation n’est nécessaire.
