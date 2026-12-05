@@ -4,7 +4,8 @@ Assistant web personnel pour préparer un achat immobilier en France, en réside
 
 ## Fonctionnalités
 
-- Comparateur d'annonces : prix/m², DPE, taxe foncière, charges, travaux et coût d'acquisition provisionné.
+- Comparateur d'annonces : prix/m², DPE, taxe foncière, charges, travaux, frais d'agence et coût d'acquisition provisionné.
+- Bien actif partagé : un bien sélectionné alimente les hypothèses du financement et de l'analyse locative, pour éviter de ressaisir le prix et les travaux.
 - Simulateur de crédit : mensualité, assurance, intérêts, apport, frais, taux d'effort indicatif et durée.
 - Comparaison des propositions de banques et courtiers : TAEG, mensualité, frais de courtage, dossier et garantie.
 - Investissement locatif : rendement brut, rendement simplifié après charges renseignées et cash-flow avant impôt.
@@ -26,11 +27,11 @@ Ouvrir http://localhost:8000. Vous pouvez aussi utiliser Live Server dans VS Cod
 
 Toutes les données sont conservées dans le localStorage du navigateur. Il n'y a pas de compte, backend, synchronisation ou sauvegarde distante. Exportez régulièrement votre projet en JSON. Ne stockez pas de documents sensibles.
 
-Les annonces préremplies sont fictives. L'application n'extrait pas automatiquement les données des portails immobiliers : les liens sont enregistrés, mais la lecture automatisée dépend des protections et conditions d'utilisation de chaque site.
+La version 2 est migrée automatiquement vers le nouveau modèle au premier chargement. Les annonces préremplies sont fictives. L'application n'extrait pas automatiquement les données des portails immobiliers : les liens sont enregistrés, mais la lecture automatisée dépend des protections et conditions d'utilisation de chaque site.
 
 ## Méthodes et limites
 
-- Crédit : amortissement mensuel à taux nominal constant ; assurance approximée par un taux annuel appliqué au capital initial. Les prêts à paliers, différés, PTZ amortissable, taux variables et quotités d'assurance nécessitent une simulation détaillée.
+- Crédit : amortissement mensuel à taux nominal constant ; assurance approximée par un taux annuel appliqué au capital initial. Le PTZ est affiché séparément avec un remboursement linéaire simplifié sans différé ; ce n'est pas son échéancier contractuel. Les prêts à paliers, différés, PTZ amortissable, taux variables et quotités d'assurance nécessitent une simulation détaillée.
 - HCSF : le repère de 35 % inclut en principe l'assurance et la maturité de référence est de 25 ans, sous réserve des marges de flexibilité et cas prévus. L'indicateur de l'application est simplifié et ne reproduit pas l'analyse bancaire.
 - TAEG : recopier les données de la FISE et de l'offre bancaire. Le taux d'usure est trimestriel : vérifier la valeur applicable auprès de la Banque de France.
 - Frais d'acquisition : provision configurable, non calcul notarial exact. Le montant dépend notamment du neuf/ancien, du département, du prix et de la situation.
