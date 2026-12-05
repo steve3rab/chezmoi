@@ -45,7 +45,9 @@ L’application reste statique et locale : aucun serveur applicatif ni compte Ma
 
 ### Leboncoin
 
-Il n’existe pas d’API publique de lecture des annonces utilisable librement par cette application. Maison & Projet ne contourne donc pas les protections du site et ne récupère pas les annonces par scraping. Le parcours assisté reste : ouvrir la recherche ou l’annonce Leboncoin, copier le texte de l’annonce, puis utiliser **Coller depuis le presse-papiers** et **Analyser et préremplir**. Le navigateur peut demander une autorisation de presse-papiers ; le collage manuel reste toujours possible. Le lien original est conservé dans la fiche du bien.
+Le parcours d’ajout est volontairement court : dans **Mes biens**, clique sur **Ajouter depuis un lien Leboncoin**, colle l’URL et enregistre. La fiche est créée immédiatement, sans remplir de formulaire ; les détails peuvent être complétés plus tard. Si tu copies aussi le texte de l’annonce, ouvre la partie facultative et colle-le : le prix, la surface, les pièces, les chambres, le DPE et la ville sont préremplis quand ils sont détectés.
+
+Leboncoin ne fournit pas d’API publique de lecture librement utilisable et bloque généralement la lecture directe de ses pages depuis une application web locale. L’application n’effectue donc pas de scraping et ne prétend pas extraire automatiquement les informations à partir du seul lien. Le lien original est conservé et permet d’ouvrir l’annonce pour vérification.
 
 ## Outils disponibles
 
