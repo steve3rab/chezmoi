@@ -99,7 +99,7 @@ function commuteLinks(p){
  const people=[{name:"Personne 1",address:state.settings.workplace1,index:0},{name:"Personne 2",address:state.settings.workplace2,index:1}].filter(x=>String(x.address||"").trim());
  if(!people.length)return '<div class="commute-panel"><small>Lieux de travail non renseignés.</small> <button class="btn ghost" type="button" data-action="edit-settings">Ajouter les lieux de travail</button></div>';
  const time=state.settings.commuteTime||"08:00";
- return '<div class="commute-panel"><b>Trajets domicile–travail</b><small>Départ du logement vers le travail · '+esc(time)+'</small>'+people.map(person=>{
+ return '<div class="commute-panel"><b>Trajets domicile–travail</b><small>Départ du logement vers le travail · '+esc(time)+'</small><small>Le calcul transmet les adresses aux services cartographiques externes.</small>'+people.map(person=>{
   const cached=p.commuteResults?.[person.index],valid=cached?.key===commuteKey(destination,person.address,time);
   const route=valid?'<div class="commute-result"><strong>'+Math.round(cached.duration/60)+' min</strong><small>'+(cached.transfers===0?"Sans correspondance":cached.transfers+" correspondance(s)")+' · actualisé '+esc(cached.checkedAt||"")+'</small></div>':'';
   const car=p.carResults?.[person.index],carValid=car?.key===commuteKey(destination,person.address,time);
