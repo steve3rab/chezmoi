@@ -196,3 +196,9 @@ footer{font-size:11px;line-height:1.5;background:#fafbf9}
  .commute-person{align-items:flex-start;flex-direction:column;gap:7px}
  .commute-links{justify-content:flex-start}
 }
+
+.commute-result{display:inline-flex;flex-direction:column;gap:2px;margin-right:8px;vertical-align:middle}
+.commute-result strong{font-size:13px;color:var(--green)}
+.commute-result small{font-size:10px;color:var(--muted)}
+.commute-links{align-items:center}
+.commute-links button{font:inherit}
