@@ -1,35 +1,55 @@
 # Maison & Projet
 
-Application web personnelle pour préparer un achat immobilier : budget, estimation de financement, biens repérés, visites, checklist et notes.
+Assistant web personnel pour préparer un achat immobilier en France, en résidence principale, secondaire ou investissement locatif.
+
+## Fonctionnalités
+
+- Comparateur d'annonces : prix/m², DPE, taxe foncière, charges, travaux et coût d'acquisition provisionné.
+- Simulateur de crédit : mensualité, assurance, intérêts, apport, frais, taux d'effort indicatif et durée.
+- Comparaison des propositions de banques et courtiers : TAEG, mensualité, frais de courtage, dossier et garantie.
+- Investissement locatif : rendement brut, rendement simplifié après charges renseignées et cash-flow avant impôt.
+- Repères réglementaires : HCSF, TAEG, taux d'usure, DPE, audit énergétique, diagnostics, PTZ, frais d'acquisition et fiscalité locative.
+- Parcours d'achat et checklist personnalisable.
+- Export/import JSON des données.
 
 ## Démarrer
 
-Aucune dépendance ni compilation n'est nécessaire. Depuis la racine du dépôt :
+Aucune dépendance ni compilation n'est nécessaire. Pour un lancement local fiable, depuis la racine du dépôt :
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Ouvrir http://localhost:8000. Vous pouvez aussi utiliser l'extension Live Server de VS Code.
+Ouvrir http://localhost:8000. Vous pouvez aussi utiliser Live Server dans VS Code. L'ouverture directe de index.html peut fonctionner, mais le serveur local évite les restrictions de certains navigateurs sur les modules JavaScript.
 
-## Fonctionnalités
+## Données
 
-- Tableau de bord et progression du projet
-- Budget global et estimation indicative de mensualité (crédit + assurance)
-- Liste des biens avec prix, surface, statut, lien d'annonce et notes
-- Agenda des visites
-- Checklist des démarches
-- Carnet de notes avec sauvegarde automatique locale
+Toutes les données sont conservées dans le localStorage du navigateur. Il n'y a pas de compte, backend, synchronisation ou sauvegarde distante. Exportez régulièrement votre projet en JSON. Ne stockez pas de documents sensibles.
 
-## Données et limites
+Les annonces préremplies sont fictives. L'application n'extrait pas automatiquement les données des portails immobiliers : les liens sont enregistrés, mais la lecture automatisée dépend des protections et conditions d'utilisation de chaque site.
 
-Les données sont stockées dans le localStorage du navigateur, sur l'appareil utilisé. Il n'y a pas de compte, de serveur, de synchronisation ni de sauvegarde distante. Effacer les données du navigateur peut supprimer le projet. Évitez d'y enregistrer des documents sensibles.
+## Méthodes et limites
 
-Les annonces et chiffres initiaux sont fictifs et servent d'exemples.
+- Crédit : amortissement mensuel à taux nominal constant ; assurance approximée par un taux annuel appliqué au capital initial. Les prêts à paliers, différés, PTZ amortissable, taux variables et quotités d'assurance nécessitent une simulation détaillée.
+- HCSF : le repère de 35 % inclut en principe l'assurance et la maturité de référence est de 25 ans, sous réserve des marges de flexibilité et cas prévus. L'indicateur de l'application est simplifié et ne reproduit pas l'analyse bancaire.
+- TAEG : recopier les données de la FISE et de l'offre bancaire. Le taux d'usure est trimestriel : vérifier la valeur applicable auprès de la Banque de France.
+- Frais d'acquisition : provision configurable, non calcul notarial exact. Le montant dépend notamment du neuf/ancien, du département, du prix et de la situation.
+- Fiscalité locative : le rendement et le cash-flow sont des indicateurs avant impôt. Les régimes micro-foncier, réel, micro-BIC, LMNP/LMP, meublés de tourisme, prélèvements sociaux, amortissements et plus-values dépendent de la situation et des règles de l'année. Aucun impôt personnalisé n'est calculé.
+- DPE, diagnostics et audit : le référentiel donne des points de vigilance, mais ne valide pas juridiquement un dossier. Les règles peuvent évoluer et comporter des exceptions.
 
-## Estimation financière
+## Sources officielles de départ
 
-La simulation utilise une formule d'amortissement mensuel et ajoute une estimation simple de l'assurance. Les frais d'acquisition sont paramétrables : ils varient selon le type de bien, le département et la situation. Les frais de garantie et de dossier ne sont pas inclus par défaut. Les estimations ne constituent ni une offre de prêt, ni un conseil financier, fiscal ou juridique. Confirmez les paramètres auprès d'une banque et d'un notaire.
+- HCSF : https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers
+- Crédit immobilier et TAEG : https://www.economie.gouv.fr/particuliers/gerer-mon-argent/emprunter-et-sassurer/credit-immobilier-quelles-informations-la-banque-doit-elle-vous-fournir
+- Taux d'usure : https://www.economie.gouv.fr/particuliers/gerer-mon-argent/emprunter-et-sassurer/pret-ce-quil-faut-savoir-sur-le-taux-dusure
+- Audit énergétique : https://www.ecologie.gouv.fr/politiques-publiques/audit-energetique-reglementaire
+- DPE : https://www.service-public.gouv.fr/particuliers/actualites/A14608
+- Frais d'acquisition (simulateur ANIL) : https://www.service-public.gouv.fr/particuliers/vosdroits/R54267
+- PTZ : https://www.service-public.gouv.fr/particuliers/vosdroits/F34966
+- Fiscalité location nue : https://www.impots.gouv.fr/particulier/jinvestis-dans-la-location-nue
+- Fiscalité location meublée : https://www.impots.gouv.fr/particulier/jinvestis-dans-la-location-meublee
+
+Les liens ci-dessus sont des points de départ. Vérifier la version applicable à la date de la transaction auprès des organismes compétents.
 
 ## Structure
 
@@ -37,5 +57,3 @@ La simulation utilise une formule d'amortissement mensuel et ajoute une estimati
 - assets/css/styles.css
 - assets/js/app.js
 - assets/js/data.js
-
-Pistes d'évolution : export de sauvegarde, comparateur de coût de détention, espace documentaire sécurisé, synchronisation multi-appareils et tests automatisés.
