@@ -43,9 +43,27 @@ window.MaisonServices=(()=>{
   const route=journeys[0];
   return {duration:Number(route.duration),transfers:Number(route.nb_transfers)||0,departure:route.departure_date_time||"",arrival:route.arrival_date_time||"",provider:"Navitia"};
  }
+
+ async function geocodeAddress(query){
+  const url="https://photon.komoot.io/api/?"+new URLSearchParams({q:clean(query),limit:"1",lang:"fr"});
+  let response;try{response=await fetch(url,{headers:{Accept:"application/json"},mode:"cors",credentials:"omit"});}catch(error){throw new Error("Géocodage OpenStreetMap indisponible. Vérifie ta connexion Internet.");}
+  if(!response.ok)throw new Error("Le service cartographique a répondu avec une erreur HTTP "+response.status+".");
+  const data=await response.json(),coords=data.features?.[0]?.geometry?.coordinates;
+  if(!Array.isArray(coords)||coords.length<2)throw new Error("Adresse introuvable. Essaie une adresse plus précise.");
+  return {lon:Number(coords[0]),lat:Number(coords[1])};
+ }
+ async function carRoute({origin,destination}){
+  const [from,to]=await Promise.all([geocodeAddress(origin),geocodeAddress(destination)]);
+  const url="https://router.project-osrm.org/route/v1/driving/"+from.lon+","+from.lat+";"+to.lon+","+to.lat+"?overview=false&steps=false";
+  let response;try{response=await fetch(url,{headers:{Accept:"application/json"},mode:"cors",credentials:"omit"});}catch(error){throw new Error("Calcul automobile indisponible. Ouvre l’itinéraire dans Google Maps.");}
+  if(!response.ok)throw new Error("Le calculateur automobile a répondu avec une erreur HTTP "+response.status+".");
+  const data=await response.json(),route=data.routes?.[0];
+  if(!route||!Number.isFinite(Number(route.duration)))throw new Error("Aucun itinéraire automobile trouvé.");
+  return {duration:Number(route.duration),distance:Number(route.distance),provider:"OpenStreetMap / OSRM",traffic:false};
+ }
  async function pasteClipboard(){
   if(!navigator.clipboard?.readText)throw new Error("Le presse-papiers n’est pas disponible dans ce contexte.");
   return navigator.clipboard.readText();
  }
- return {transitRoute,pasteClipboard};
+ return {transitRoute,carRoute,pasteClipboard};
 })();
