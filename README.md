@@ -8,7 +8,7 @@ Assistant web personnel pour préparer un achat immobilier en France, en réside
 - Carnet de prospection Leboncoin : mémorisation de l'URL de recherche, ouverture du site, ajout manuel assisté des annonces (lien, prix, surface, pièces, chambres, DPE, charges, taxe foncière, travaux, description et notes), comparaison et suivi du statut.
 - Critères de recherche enregistrés par défaut : budget de 120 000 à 280 000 €, au moins 2 chambres, priorité à Palaiseau et aux communes voisines ; les annonces d'Île-de-France restent admissibles.
 - Bien actif partagé : un bien sélectionné alimente les hypothèses du financement et de l'analyse locative, pour éviter de ressaisir le prix et les travaux.
-- Simulateur de crédit : mensualité, assurance, intérêts, apport, frais, taux d'effort indicatif, capacité d’emprunt et échéancier d’amortissement annuel et des 12 premiers mois.
+- Simulateur de crédit : mensualité, assurance, intérêts, apport, frais, taux d'effort indicatif, capacité d’emprunt et échéancier d’amortissement mensuel complet et récapitulatif annuel.
 - Comparaison des propositions de banques et courtiers : taux nominal, TAEG, assurance, durée, mensualité, frais de courtage, dossier et garantie ; classement indicatif par coût du crédit estimé.
 - Repères de taux du marché datés et sourcés (baromètre national hors assurance), à distinguer des offres personnalisées de chaque banque.
 - Parcours de vente / revente : checklist par étape, échéances et progression, en complément du parcours d’achat.
