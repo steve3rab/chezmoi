@@ -90,7 +90,8 @@ function parseListingText(raw){
  const dpe=find([/DPE[^A-G]{0,20}([A-G])\b/i,/classe énergie[^A-G]{0,20}([A-G])\b/i]).toUpperCase();
  const city=find([/(?:ville|localisation|situé à|adresse)\s*[:：-]\s*([^\n,;]{2,60})/i]);
  const tax=toNum(find([/(?:taxe foncière)[^\d]{0,25}([\d\s\u202f]+)\s*€/i]));
- const charges=toNum(find([/(?:charges(?: de copropriété)?)[^\d]{0,25}([\d\s\u202f]+)\s*€/i]));
+ const chargesRaw=toNum(find([/(?:charges(?: de copropriété)?)[^\d]{0,25}([\d\s\u202f]+)\s*€/i]));
+ const charges=chargesRaw*(/mois/i.test(text.match(/(?:charges(?: de copropriété)?)[^\n]{0,50}/i)?.[0]||"")?12:1);
  const url=(text.match(/https?:\/\/[^\s)]+/i)||[])[0]||"";
  const title=(text.split("\n").map(x=>x.trim()).find(x=>x.length>8&&x.length<100&&!/https?:|leboncoin/i.test(x))||"Annonce Leboncoin").slice(0,100);
  return {title,city,kind:/maison/i.test(text)?"Maison":"Appartement",price,area,rooms,bedrooms,dpe,tax,charges,url,description:text.slice(0,12000),notes:"Données préremplies depuis le texte copié : vérifiez chaque champ avec l’annonce originale.",savedAt:new Date().toISOString().slice(0,10),status:"Repéré"};
