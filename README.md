@@ -68,3 +68,8 @@ Les liens ci-dessus sont des points de départ. Vérifier la version applicable 
 - assets/css/styles.css
 - assets/js/app.js
 - assets/js/data.js
+
+
+### Graphiques dynamiques
+
+La page Financement affiche des graphiques générés localement (sans bibliothèque externe) : évolution du capital restant dû, répartition annuelle capital/intérêts, composition du coût du crédit, mensualités et coûts comparés des offres, et capacité mensuelle disponible/utilisée. Ils sont recalculés à chaque rendu après modification des hypothèses ou des offres. Les graphiques sont indicatifs et reflètent uniquement les données saisies.
