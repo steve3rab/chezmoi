@@ -1,7 +1,7 @@
 import {initial} from "./data.js";
 const KEY="maison-projet-v2";
 const clone=x=>JSON.parse(JSON.stringify(x));
-let state;try{const old=JSON.parse(localStorage.getItem(KEY)||"null");state=old?{...clone(initial),...old,settings:{...initial.settings,...old.settings},finances:{...initial.finances,...old.finances}}:clone(initial);if(!state.properties)state.properties=clone(initial.properties);if(!state.offers)state.offers=[];if(!state.tasks)state.tasks=clone(initial.tasks)}catch{state=clone(initial)}
+let state;try{const current=JSON.parse(localStorage.getItem(KEY)||"null");const legacy=JSON.parse(localStorage.getItem("maison-projet-v1")||"null");const old=current||legacy;state=old?{...clone(initial),...old,settings:{...initial.settings,...old.settings},finances:{...initial.finances,...old.finances}}:clone(initial);if(!state.properties)state.properties=clone(initial.properties);if(!state.offers)state.offers=[];if(!state.tasks)state.tasks=clone(initial.tasks);localStorage.setItem(KEY,JSON.stringify(state))}catch{state=clone(initial)}
 const app=document.querySelector("#app"),modal=document.querySelector("#modal"),content=document.querySelector("#modal-content");
 const money=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(Number(n)||0);
 const num=n=>Number(n)||0,esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
