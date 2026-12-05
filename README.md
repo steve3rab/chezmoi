@@ -35,12 +35,13 @@ Dans les paramètres, renseigne les lieux de travail, l’heure habituelle de d�
 
 L’application reste statique et locale : aucun serveur applicatif ni compte Maison & Projet n’est nécessaire. Les appels externes sont déclenchés uniquement quand l’utilisateur clique sur un bouton. Pour permettre ces appels depuis le navigateur, lance l’application via un serveur HTTP local (par exemple `python3 -m http.server 8000` puis `http://localhost:8000`) plutôt que par double-clic sur le fichier : les navigateurs peuvent bloquer les requêtes réseau depuis une origine `file://`.
 
-### Trajets domicile–travail
+### Trajets domicile–travail : Google Maps en priorité
 
-- **Transports en commun :** connecteur Navitia, couverture Île-de-France. Obtiens un jeton d’accès Navitia autorisé pour la couverture `fr-idf`, puis renseigne-le dans Données & paramètres. Le calcul utilise l’adresse du logement, le lieu de travail et l’heure de départ habituelle ; il affiche la durée et les correspondances du meilleur itinéraire retourné. Le résultat dépend de la disponibilité des données, des horaires et du jeton.
-- **Voiture :** géocodage Photon (OpenStreetMap) et calcul d’itinéraire OSRM. La durée et la distance sont indicatives et **ne tiennent pas compte du trafic**. Google Maps reste disponible pour consulter un itinéraire tenant compte de ses propres informations de circulation.
-- Les adresses du logement et du lieu de travail sont transmises au fournisseur choisi au moment du calcul. Les services publics peuvent appliquer des quotas, des limites d’usage ou être indisponibles. L’application affiche une erreur et conserve les liens de secours Google Maps.
-- Le jeton Navitia est enregistré dans le stockage local du navigateur. Il n’est pas inclus dans les exports JSON ; il faut le ressaisir après restauration d’une sauvegarde. Ne le partage pas et surveille les quotas associés à ton compte.
+- Pour chaque personne, l’application propose deux liens directs : **Google Maps – Transports** et **Google Maps – Voiture**.
+- Google Maps affiche l’itinéraire, les horaires et, selon les données disponibles, les conditions de circulation directement sur son site ou dans son application.
+- Aucun compte Navitia, jeton API ni clé Google n’est nécessaire : l’application utilise les liens publics Google Maps Directions.
+- Les adresses du logement et des lieux de travail sont transmises à Google lorsque tu ouvres un itinéraire. Tu peux modifier ou supprimer ces adresses dans les paramètres.
+- L’application n’importe pas automatiquement les durées Google Maps dans son tableau de comparaison. Cela nécessiterait l’API Google Routes, une clé API et une configuration de facturation/quota distincte.
 
 ### Leboncoin
 
