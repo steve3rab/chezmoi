@@ -1,4 +1,3 @@
-import {initial} from "./data.js";
 const KEY="maison-projet-v2";
 const clone=x=>JSON.parse(JSON.stringify(x));
 const uid=()=>globalThis.crypto?.randomUUID?.()||("id-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2));
