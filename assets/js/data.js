@@ -1,5 +1,6 @@
 export const initial={
  activePropertyId:"sample1",
+ search:{minPrice:120000,maxPrice:280000,minBedrooms:2,preferredAreas:"Palaiseau, Massy, Igny, Villebon-sur-Yvette, Orsay"},
  settings:{buyerType:"principal",propertyType:"ancien",department:"",notaryRate:7.8,brokerFee:1500,bankFee:1000,guaranteeFee:2500,ptz:0,ptzYears:20},
  finances:{savings:45000,income:5200,expenses:1850,debt:250,deposit:35000,target:280000,rate:3.5,insurance:.30,years:25,works:5000,agency:0},
  properties:[
