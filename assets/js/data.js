@@ -1,4 +1,4 @@
-export const initial={
+const initial={
  activePropertyId:"sample1",
  search:{minPrice:120000,maxPrice:280000,minBedrooms:2,preferredAreas:"Palaiseau, Massy, Igny, Villebon-sur-Yvette, Orsay",url:""},
  marketRates:{source:"Empruntis",asOf:"2026-12-04",url:"https://www.empruntis.com/financement/taux-immobilier/barometre-national/",rows:[{years:15,market:3.87,best:3.45},{years:20,market:3.96,best:3.55},{years:25,market:4.03,best:3.70}]},
