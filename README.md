@@ -73,3 +73,14 @@ Les liens ci-dessus sont des points de départ. Vérifier la version applicable 
 ### Graphiques dynamiques
 
 La page Financement affiche des graphiques générés localement (sans bibliothèque externe) : évolution du capital restant dû, répartition annuelle capital/intérêts, composition du coût du crédit, mensualités et coûts comparés des offres, et capacité mensuelle disponible/utilisée. Ils sont recalculés à chaque rendu après modification des hypothèses ou des offres. Les graphiques sont indicatifs et reflètent uniquement les données saisies.
+
+
+### Lancement local
+
+L'application charge désormais ses scripts JavaScript classiques dans l'ordre depuis `index.html`. Elle peut être ouverte directement en ouvrant `index.html` dans un navigateur moderne. Pour un comportement plus homogène du stockage local, il reste recommandé de lancer le serveur local depuis le dossier du projet :
+
+```bash
+python3 -m http.server 8000
+```
+
+Puis ouvrir `http://localhost:8000`. Aucun compte, backend ou service distant n'est nécessaire.
