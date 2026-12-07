@@ -1,14 +1,23 @@
-const priceInput=document.querySelector('#price');
-const carrezOutput=document.querySelector('#sqmCarrez');
-const sellerOutput=document.querySelector('#sqmSeller');
-function updatePrice(){const price=Number(priceInput.value);if(!price||price<0){carrezOutput.textContent='—';sellerOutput.textContent='—';return;}carrezOutput.textContent=(price/48).toLocaleString('fr-FR',{maximumFractionDigits:0})+' €/m²';sellerOutput.textContent=(price/58).toLocaleString('fr-FR',{maximumFractionDigits:0})+' €/m²';}
-priceInput.addEventListener('input',updatePrice);
-const checklist=document.querySelector('#checklist');
-const checks=[...checklist.querySelectorAll('input[type="checkbox"]')];
-const progressText=document.querySelector('#progressText');
-const progressBar=document.querySelector('#progressBar');
-function updateChecklist(){const done=checks.filter(c=>c.checked).length;progressText.textContent=done+' / '+checks.length+' documents vérifiés';progressBar.style.width=(done/checks.length*100)+'%';checks.forEach(c=>c.closest('label').classList.toggle('done',c.checked));try{localStorage.setItem('igny-checklist',JSON.stringify(checks.map(c=>c.checked)));}catch(e){}}
-try{const saved=JSON.parse(localStorage.getItem('igny-checklist')||'null');if(Array.isArray(saved))checks.forEach((c,i)=>c.checked=Boolean(saved[i]));}catch(e){}
-checks.forEach(c=>c.addEventListener('change',updateChecklist));updateChecklist();
-document.querySelector('#copyMessage').addEventListener('click',async()=>{const text=document.querySelector('#sellerMessage').value;const status=document.querySelector('#copyStatus');try{await navigator.clipboard.writeText(text);status.textContent='Message copié.';}catch(e){const area=document.querySelector('#sellerMessage');area.select();status.textContent='Sélectionnez le texte puis copiez-le.';}});
-document.querySelectorAll('.tabs a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));link.setAttribute('aria-current','location');}));
+const money=n=>Number.isFinite(n)?n.toLocaleString('fr-FR',{maximumFractionDigits:0})+' €':'—';
+const ids=['loanPrice','notary','extraFees','works','deposit','rate','years','insurance'];
+function val(id){return Math.max(0,Number(document.getElementById(id)?.value)||0);}
+function calculateLoan(){
+ const price=val('loanPrice'),notary=val('notary'),fees=val('extraFees'),works=val('works'),deposit=val('deposit');
+ const total=price+notary+fees+works,capital=Math.max(0,total-deposit),annual=val('rate')/100,months=Math.max(1,Math.round(val('years')*12));
+ const r=annual/12,monthly=r===0?capital/months:capital*r/(1-Math.pow(1+r,-months));
+ const insurance=capital*val('insurance')/100/12;
+ document.getElementById('projectTotal').textContent=money(total);
+ document.getElementById('borrowed').textContent=money(capital);
+ document.getElementById('monthly').textContent=money(monthly);
+ document.getElementById('monthlyInsurance').textContent=money(insurance);
+ document.getElementById('monthlyAll').textContent=money(monthly+insurance);
+}
+ids.forEach(id=>document.getElementById(id)?.addEventListener('input',calculateLoan));
+calculateLoan();
+const checklist=document.getElementById('checklist');
+if(checklist){
+ const checks=[...checklist.querySelectorAll('input[type="checkbox"]')],text=document.getElementById('progressText'),bar=document.getElementById('progressBar');
+ function update(){const done=checks.filter(c=>c.checked).length;text.textContent=done+' / '+checks.length+' vérifications';bar.style.width=(done/checks.length*100)+'%';try{localStorage.setItem('igny-checklist-v2',JSON.stringify(checks.map(c=>c.checked)));}catch(e){}}
+ try{const saved=JSON.parse(localStorage.getItem('igny-checklist-v2')||'null');if(Array.isArray(saved))checks.forEach((c,i)=>c.checked=Boolean(saved[i]));}catch(e){}
+ checks.forEach(c=>c.addEventListener('change',update));update();
+}
