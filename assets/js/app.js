@@ -17,7 +17,7 @@ calculateLoan();
 const checklist=document.getElementById('checklist');
 if(checklist){
  const checks=[...checklist.querySelectorAll('input[type="checkbox"]')],text=document.getElementById('progressText'),bar=document.getElementById('progressBar');
- function update(){const done=checks.filter(c=>c.checked).length;text.textContent=done+' / '+checks.length+' vérifications';bar.style.width=(done/checks.length*100)+'%';try{localStorage.setItem('igny-checklist-v2',JSON.stringify(checks.map(c=>c.checked)));}catch(e){}}
- try{const saved=JSON.parse(localStorage.getItem('igny-checklist-v2')||'null');if(Array.isArray(saved))checks.forEach((c,i)=>c.checked=Boolean(saved[i]));}catch(e){}
+ function update(){const done=checks.filter(c=>c.checked).length;text.textContent=done+' / '+checks.length+' vérifications';bar.style.width=(done/checks.length*100)+'%';try{localStorage.setItem('palaiseau-checklist-v1',JSON.stringify(checks.map(c=>c.checked)));}catch(e){}}
+ try{const saved=JSON.parse(localStorage.getItem('palaiseau-checklist-v1')||'null');if(Array.isArray(saved))checks.forEach((c,i)=>c.checked=Boolean(saved[i]));}catch(e){}
  checks.forEach(c=>c.addEventListener('change',update));update();
 }
