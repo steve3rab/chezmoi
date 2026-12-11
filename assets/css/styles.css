@@ -22,3 +22,28 @@ body.lean{background:#f7f7f3;color:#202923;font-family:"DM Sans",sans-serif}
 .lean-table{border:1px solid #e1e6de;border-radius:10px;overflow:hidden;background:#fff}.lean-table div{display:flex;justify-content:space-between;gap:16px;padding:13px 16px;border-bottom:1px solid #edf0eb;font-size:13px}.lean-table div:last-child{border:0}.lean-table strong{text-align:right}.lean-table .table-total{background:#e8eee6;font-weight:700}
 .lean-footer{max-width:940px;margin:20px auto;padding:24px 28px 40px;color:#788279;font-size:11px}
 @media(max-width:650px){.lean-header{padding:18px 16px}.lean-main{padding:0 16px}.lean-section.alt{margin:0 -16px;padding:32px 16px}.lean-stats{grid-template-columns:1fr 1fr}.lean-checks,.loan-grid,.loan-results{grid-template-columns:1fr}.loan-results .loan-total{grid-column:auto}.lean-hero{padding-top:42px}.lean-section h2{font-size:28px}.lean-table div{font-size:12px;padding:12px}}
+
+/* Simulateur travaux : cartes compactes et lisibles */
+#worksSimulator{background:#f0f3ed}
+#worksSimulator .eyebrow{color:#66806a}
+#worksSimulator h2{margin-bottom:10px}
+#worksSimulator .lean-intro{max-width:660px;margin:0 0 25px}
+.works-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.works-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:82px;padding:15px 16px;background:#fff;border:1px solid #dfe6dc;border-radius:12px;box-shadow:0 2px 7px #263b2b08;transition:border-color .18s,background .18s,transform .18s}
+.works-row:hover{border-color:#9caf9b;transform:translateY(-1px)}
+.works-row:has(.work-check:checked){background:#e5eee3;border-color:#789477}
+.works-row>span{display:flex;align-items:center;gap:11px;flex:1;font-size:13px;font-weight:600;line-height:1.35;color:#2d3b31}
+.work-check{appearance:none;flex:none;width:21px;height:21px;margin:0;border:1.5px solid #aeb9ad;border-radius:6px;background:#fff;cursor:pointer;display:grid;place-items:center}
+.work-check:checked{background:#3e6448;border-color:#3e6448}
+.work-check:checked:after{content:"✓";font-size:14px;line-height:1;color:white;font-weight:700}
+.work-check:focus-visible,.work-cost:focus-visible{outline:3px solid #b8cfb7;outline-offset:2px}
+.work-cost{width:112px;flex:none;padding:9px 10px;border:1px solid #dce3da;border-radius:8px;background:#fafbf8;color:#27372c;font:600 13px "DM Sans",sans-serif;text-align:right}
+.work-cost:after{content:"€"}
+#worksSimulator .loan-results{grid-template-columns:1.5fr 1fr;margin-top:18px}
+#worksSimulator .loan-results>div{border-radius:12px;padding:17px 19px}
+#worksSimulator .loan-results>div:first-child{background:#263e30;border-color:#263e30}
+#worksSimulator .loan-results>div:first-child small{color:#c8d6ca}
+#worksSimulator .loan-results>div:first-child strong{font:600 27px "Playfair Display",serif;color:#fff}
+#worksSimulator .loan-results>div:last-child strong{font:600 24px "Playfair Display",serif;color:#34533a}
+#worksSimulator .lean-note{max-width:760px;margin-top:15px}
+@media(max-width:650px){.works-list{grid-template-columns:1fr;gap:9px}.works-row{min-height:74px;padding:12px}.works-row>span{font-size:12px}.work-cost{width:98px;padding:8px 7px;font-size:12px}#worksSimulator .loan-results{grid-template-columns:1fr 1fr}}
