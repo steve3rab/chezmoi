@@ -21,3 +21,17 @@ if(checklist){
  try{const saved=JSON.parse(localStorage.getItem('palaiseau-checklist-v1')||'null');if(Array.isArray(saved))checks.forEach((c,i)=>c.checked=Boolean(saved[i]));}catch(e){}
  checks.forEach(c=>c.addEventListener('change',update));update();
 }
+const workChecks=[...document.querySelectorAll('.work-check')];
+const workCosts=[...document.querySelectorAll('.work-cost')];
+function calculateSelectedWorks(){
+ let total=0,count=0;
+ workChecks.forEach(check=>{
+  if(check.checked){const field=document.querySelector('[data-cost-for="'+check.dataset.cost+'"]');total+=Math.max(0,Number(field?.value)||0);count++;}
+ });
+ const totalNode=document.getElementById('worksSelectedTotal'),countNode=document.getElementById('worksSelectedCount'),loanWorks=document.getElementById('works');
+ if(totalNode)totalNode.textContent=money(total);
+ if(countNode)countNode.textContent=String(count);
+ if(loanWorks){loanWorks.value=String(total);calculateLoan();}
+}
+[...workChecks,...workCosts].forEach(el=>el.addEventListener('input',calculateSelectedWorks));
+calculateSelectedWorks();
