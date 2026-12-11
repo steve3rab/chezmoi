@@ -214,6 +214,12 @@ Ne pas établir de budget définitif sans visite approfondie et devis. Prioriser
 
 Distinguer les travaux privatifs des travaux de copropriété : les seconds peuvent entraîner des appels de fonds supplémentaires.
 
+## Simulateur de travaux
+
+Le site propose un simulateur par postes : cocher uniquement les travaux à budgéter (peintures, sols, cuisine, salle de bain, électricité, fenêtres, plomberie/ventilation, humidité) et modifier librement l'enveloppe de chaque poste. Le total des postes cochés est calculé automatiquement et reporté dans le champ « Travaux et équipements » du simulateur d'emprunt.
+
+Les valeurs préremplies sont des hypothèses de travail indicatives, pas des prix garantis ni des devis. Les remplacer par des devis d'artisans après visite et diagnostics. Un poste non coché n'entre pas dans le total ; le traitement d'humidité reste à chiffrer après identification de sa cause. Les travaux de copropriété et appels de fonds ne sont pas inclus dans ce total.
+
 ## Calculs pour le financement
 
 Le simulateur du site permet de modifier le prix, les frais de notaire, les autres frais, les travaux, l'apport, le taux, la durée et l'assurance. Les paramètres sont indicatifs et ne constituent pas une offre bancaire.
