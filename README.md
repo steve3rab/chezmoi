@@ -19,6 +19,109 @@ Dossier de préparation à l'achat de l'appartement de 58 m² situé à Palaisea
 
 Ces informations sont celles de l'annonce et restent à confirmer par les documents officiels, le vendeur et le syndic.
 
+
+
+## Analyse du dossier de diagnostics techniques (DDT) transmis
+
+Document analysé : **DDT n° SPE2026032812**, concernant le 5 résidence du Val, 91120 Palaiseau, appartement lot 112 au rez-de-chaussée et cave lot 467. Diagnostics réalisés principalement le **9 mars 2026** ; DPE établi le **25 mars 2026**. Le rapport identifie une surface **Carrez de 57,49 m²** et une surface au sol de **60,50 m²**. Cela remplace la surface approximative de 58 m² de l'annonce pour les calculs au m², sous réserve de cohérence avec l'acte.
+
+### Synthèse des points majeurs
+
+| Sujet | Résultat du DDT | Lecture pour l'acheteur |
+|---|---|---|
+| DPE | **E**, 241 kWhEP/m²/an ; GES **E**, 53 kg CO₂/m²/an | Performance moyenne-faible ; ne pas confondre classe énergie et GES. |
+| Coût énergie conventionnel | **1 120 à 1 550 €/an** | Estimation DPE sur usages réglementaires, pas une facture réelle ni tous les usages domestiques. |
+| Amiante | Présence repérée dans des plaques en entrée/cuisine et cellier | Travaux sur ces zones à encadrer ; demander repérage avant travaux. |
+| Gaz | **3 anomalies A2** en cuisine | Réparation à faire dans les meilleurs délais par un professionnel qualifié. |
+| Électricité | Anomalies, dont connexions avec parties actives nues accessibles dans WC et salle de bain | Mise en sécurité à traiter prioritairement ; contrôle incomplet car logement non alimenté. |
+| Surface | **57,49 m² Carrez** ; 60,50 m² au sol | Retenir la surface Carrez pour le prix au m². |
+
+### 1. Amiante — vigilance importante avant rénovation
+
+Le repérage amiante du 9 mars 2026 conclut à la présence de matériaux contenant de l'amiante, identifiés par jugement de l'opérateur sous forme de **plaques** :
+- rez-de-chaussée — **cellier** ;
+- rez-de-chaussée — **entrée et cuisine**.
+
+La recommandation indiquée est une **évaluation périodique**. Le rapport précise qu'il s'agit d'un repérage avant-vente limité aux éléments visibles et accessibles, sans démontage ; il ne constitue **pas** un repérage amiante avant travaux ou avant démolition. Aucun prélèvement en laboratoire n'a été réalisé pour ces éléments : l'identification est portée par jugement de l'opérateur.
+
+**Conséquence concrète :** ne pas percer, poncer, découper, déposer ou dégrader ces plaques ni leurs revêtements sans avis adapté. Avant toute rénovation de cuisine, entrée ou cellier impliquant les parois/plafonds/plaques, commander un **repérage amiante avant travaux (RAAT)** couvrant précisément le programme de travaux. Demander au vendeur les rapports antérieurs, les éventuelles évaluations périodiques et la localisation exacte des plaques sur le croquis. Faire chiffrer séparément les contraintes de protection, retrait ou encapsulage si les travaux le rendent nécessaire. La présence d'amiante ne signifie pas automatiquement qu'il faut retirer les matériaux : leur état et les travaux prévus déterminent la conduite à tenir.
+
+### 2. Gaz — trois anomalies A2 en cuisine
+
+Le diagnostic gaz du 9 mars 2026 indique qu'aucun appareil gaz n'a été recensé comme raccordé/contrôlé ; il signale un **robinet en attente dans la cuisine**. Trois anomalies de type **A2** sont listées :
+- extrémité de l'organe de coupure ou tuyauterie en attente non obturée ;
+- dispositif d'amenée d'air du local obturé ;
+- dispositif d'amenée d'air obturable.
+
+Le rapport définit A2 comme une anomalie qui ne justifie pas une coupure immédiate, mais dont la réparation doit être réalisée **dans les meilleurs délais**. Il ne s'agit pas d'une conclusion « sans anomalie ».
+
+**À faire :** demander au vendeur si le gaz est encore utilisé, pourquoi le robinet est en attente et si l'installation doit être conservée. Faire intervenir un professionnel gaz pour obturer correctement l'attente et traiter les défauts de ventilation avant toute remise en service ou utilisation d'un appareil. Obtenir une attestation/facture de réparation. Vérifier si une hotte ou une plaque gaz envisagée est compatible avec la ventilation du local.
+
+### 3. Électricité — mise en sécurité et diagnostic incomplet
+
+Le diagnostic électrique du 9 mars 2026 relève notamment :
+- au moins une prise sans broche de terre dans l'entrée (le rapport indique une mesure compensatoire) ;
+- au moins une connexion avec **partie active nue sous tension accessible**, localisée dans les WC et la salle de bain ; le diagnostiqueur recommande de faire intervenir un électricien qualifié pour remplacer les matériels concernés ;
+- au moins une prise sans puits de 15 mm (information complémentaire).
+
+Point positif mentionné : l'ensemble de l'installation est protégé par au moins un dispositif différentiel haute sensibilité ≤ 30 mA et les socles de prises sont de type à obturateurs.
+
+**Limite importante :** l'installation n'était pas alimentée le jour du diagnostic. Le diagnostiqueur n'a donc pas pu vérifier le fonctionnement des différentiels, leur bouton test, certains points de mise à la terre et les protections contre les surintensités. Le rapport ne permet donc pas de conclure que l'installation est globalement sûre ou conforme.
+
+**À faire :** obtenir un devis d'électricien pour supprimer les parties actives accessibles et contrôler le tableau, la terre, les différentiels, les protections et les circuits. Demander une nouvelle vérification sous tension avant la vente si possible, ou prévoir ce contrôle et le budget correspondant avant emménagement. Ne pas réduire le budget à un simple remplacement de prises : le diagnostic ne couvre pas une remise aux normes complète.
+
+### 4. DPE — classe E et caractéristiques thermiques
+
+Le DPE n° **2691E0842409B**, établi le 25 mars 2026 et valable jusqu'au 24 mars 2036, classe le logement :
+- **Énergie : E — 241 kWhEP/m²/an** ;
+- **GES : E — 53 kg CO₂/m²/an** ;
+- émissions estimées : 3 048 kg CO₂/an ;
+- coûts annuels conventionnels : **1 120 à 1 550 €**.
+
+Répartition estimée :
+- chauffage au gaz naturel : 680 à 930 €/an ;
+- eau chaude au gaz naturel : 380 à 520 €/an ;
+- éclairage et auxiliaires électriques : 60 à 100 €/an au total.
+
+Le DPE décrit :
+- murs en béton banché, non isolés ;
+- plancher bas inconnu, non isolé, donnant sur un sous-sol non chauffé ;
+- dalle béton donnant sur un local chauffé au-dessus ;
+- portes-fenêtres coulissantes métal à rupture de pont thermique, double vitrage avec argon ; fenêtres PVC double vitrage avec argon ;
+- chauffage collectif au gaz par chaudière à condensation installée à partir de 2016, avec plancher chauffant et régulation collective ;
+- eau chaude sanitaire combinée au chauffage ;
+- ventilation naturelle par conduit.
+
+Le DPE propose :
+- travaux essentiels : isolation des murs par l'intérieur, estimation **1 100 à 1 600 €** ; vérifier impérativement l'absence d'humidité avant isolation ;
+- travaux à envisager : solution solaire pour l'eau chaude, estimation **5 700 à 8 600 €**, à réaliser par la copropriété.
+
+Ces montants sont des estimations conventionnelles du DPE, non des devis. Le projet solaire relève de la copropriété et ne doit pas être budgété comme un chantier privatif sans décision collective. Demander au syndic si cette piste a été étudiée, votée ou abandonnée, et si des appels de fonds sont envisagés. Clarifier également ce qui est inclus dans les charges (chauffage, eau chaude, eau froide, entretien de la chaufferie).
+
+### 5. Conséquences sur la négociation et le budget
+
+Le DDT renforce la nécessité de chiffrer les travaux avant de fixer une offre :
+1. **Sécurité gaz et électricité** : demander les devis et privilégier une réparation par le vendeur avant vente ou une baisse de prix documentée.
+2. **Amiante** : obtenir le RAAT avant de chiffrer les travaux touchant entrée, cuisine et cellier. Les coûts éventuels ne peuvent pas être évalués sérieusement à partir du seul DDT avant-vente.
+3. **Rénovation esthétique** : cuisine, salle de bain, peintures et sols restent à chiffrer séparément, en tenant compte des contraintes amiante.
+4. **Énergie/copropriété** : vérifier les charges de chauffage collectif et les éventuels travaux collectifs liés à l'eau chaude ou à l'isolation.
+5. **Humidité au rez-de-chaussée** : le DPE recommande de vérifier l'humidité avant isolation intérieure ; faire contrôler les murs et le plancher bas pendant la visite.
+
+Ne pas additionner mécaniquement les montants du DPE à un budget travaux : le pack solaire est collectif, les estimations ne sont pas des devis et les interventions peuvent se recouper. Prévoir une marge jusqu'à obtention de devis écrits.
+
+### 6. Questions et documents à demander immédiatement
+
+- Le vendeur a-t-il fait traiter les trois anomalies gaz A2 ? Fournir facture et attestation du professionnel.
+- Le vendeur a-t-il fait corriger les connexions électriques dangereuses dans les WC et la salle de bain ? Fournir facture et rapport de contrôle.
+- Peut-on remettre l'électricité sous tension et faire contrôler les différentiels, la terre et le tableau par un électricien ?
+- Fournir le croquis amiante précis, les évaluations périodiques éventuelles et tout rapport de repérage avant travaux déjà effectué.
+- Avant devis de cuisine/entrée/cellier, faire établir un RAAT correspondant aux travaux projetés.
+- Les charges de copropriété incluent-elles chauffage et eau chaude ? Demander les décomptes individuels et les trois derniers relevés.
+- Le syndic a-t-il étudié ou voté une installation solaire collective pour l'eau chaude ou des travaux d'isolation ?
+- Confirmer par écrit la surface Carrez de 57,49 m² dans le dossier de vente.
+
+**Avis provisoire après lecture du DDT :** le dossier ne justifie pas d'abandonner automatiquement le bien, mais il révèle trois sujets techniques non négligeables : amiante localisé dans des zones à rénover, anomalies gaz A2 et défauts électriques avec contrôle partiellement impossible. Je ne ferais pas d'offre ferme sans avoir obtenu les explications du vendeur, les devis de mise en sécurité et un cadrage du repérage amiante avant travaux. Ces éléments constituent des arguments objectifs de négociation, à chiffrer plutôt qu'à transformer en décote arbitraire.
+
 ## Analyse visuelle détaillée des photos et du plan
 
 Analyse réalisée à partir des 11 images de l'annonce accessibles et du plan publié. Elle décrit uniquement ce qui est visible ; une photographie ne permet pas de confirmer l'état technique, les dimensions exactes ou l'absence de désordres.
