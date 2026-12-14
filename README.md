@@ -21,6 +21,52 @@ Ces informations sont celles de l'annonce et restent à confirmer par les docume
 
 
 
+## Analyse de la fiche commerciale Capifrance (réf. 947707)
+
+Document complémentaire : **fiche PLUS commerciale Capifrance**, référence **947707**, datée du **3 juin 2025** (version V 2025-06-03), prix affiché **180 000 €**. Le document précise qu'il est **non contractuel**. Il reprend la présentation commerciale du bien et apporte surtout un tableau de surfaces par pièce, des caractéristiques de chauffage et des photos supplémentaires.
+
+### Caractéristiques précisées
+
+- Appartement de **3 pièces**, **2 chambres**, niveau **0**, immeuble construit en **1963**.
+- Entrée, séjour, cuisine indépendante, deux chambres, salle de bains, WC séparés, rangements/cellier, balcon et cave.
+- La fiche indique **sans vis-à-vis** et **rez-de-jardin**, mais précise aussi **jardin : non** et **terrasse : non**. Il faut distinguer le rez-de-chaussée avec balcon des espaces verts visibles, dont le caractère privatif n'est pas établi.
+- **Chauffage collectif**, type **gaz, sol** (plancher chauffant), cohérent avec le DPE qui décrit une chaudière collective au gaz et un plancher chauffant.
+- Exposition **Est** ; taxe foncière **1 015 €** ; charges **216 €/mois** ; copropriété **289 lots**.
+- Pas de garage, pas de parking intérieur ni extérieur. Honoraires annoncés à la charge du vendeur.
+
+### Surfaces détaillées figurant page 2
+
+| Pièce | Surface annoncée |
+|---|---:|
+| Entrée | 5,03 m² |
+| Dressing | 1,51 m² |
+| Salle de bains | 3,86 m² |
+| WC | 1,11 m² |
+| Cuisine | 11,00 m² |
+| Séjour | 14,13 m² |
+| Chambre 1 | 10,73 m² |
+| Chambre 2 | 10,59 m² |
+| Cellier | 1,35 m² (indiqué séparément) |
+| Balcon | 1,60 m² (indiqué séparément) |
+
+La somme des huit surfaces intérieures détaillées (hors cellier et balcon) est de **57,96 m²**. Elle ne correspond pas exactement aux **57,49 m² Carrez** du DDT, soit un écart de **0,47 m²**. Cela peut tenir aux arrondis, aux modalités de mesurage ou à une différence de périmètre, mais la fiche ne l'explique pas. **Le certificat de mesurage Carrez et le plan annexé à l'acte doivent faire foi** ; demander à l'agent de réconcilier par écrit le tableau de surfaces avec les 57,49 m² du DDT. Le cellier (1,35 m²) et le balcon (1,60 m²) sont présentés séparément : ne pas les ajouter à la surface Carrez sans vérification de leur statut et de leur mesurage.
+
+### Lecture des visuels (pages 1 à 3)
+
+- Page 1 : vue du séjour carrelé et porte-fenêtre ; une seconde image du séjour est meublée et ressemble à une mise en scène. Ne pas considérer le mobilier comme inclus.
+- Pages 2 et 3 : vues complémentaires de la cuisine, des deux chambres et de la salle de bains ; elles confirment la distribution générale, mais ne permettent pas de vérifier l'état caché des réseaux, l'humidité ou la conformité des installations.
+- Page 3 : plan schématique montrant entrée/rangement, salle de bains, WC séparés, cuisine, séjour, deux chambres, cellier et balcon. Le plan n'est pas coté et ne suffit pas à valider les surfaces ni les possibilités de modification des cloisons.
+
+### Points à ajouter à la visite et à la négociation
+
+1. Faire confirmer le **statut juridique du cellier, du balcon, de la cave** et des espaces verts attenants : lots privatifs, parties communes à jouissance privative ou parties communes.
+2. Demander le **certificat Carrez** et une explication de l'écart entre 57,96 m² additionnés dans la fiche et 57,49 m² au DDT.
+3. Confirmer que le chauffage au sol est bien collectif, ce qu'incluent exactement les 216 €/mois de charges et comment sont réparties les consommations.
+4. Faire préciser l'affirmation « sans vis-à-vis » lors d'une visite à hauteur réelle.
+5. Conserver la mention « honoraires à la charge du vendeur » comme élément de la fiche, et faire confirmer par écrit que le prix de 180 000 € est bien le prix FAI demandé à l'acquéreur.
+
+**Appréciation :** le point nouveau le plus concret est le tableau de surfaces détaillées, qui fait apparaître un écart de 0,47 m² avec la surface Carrez du DDT et justifie une clarification documentaire avant offre. Cette fiche commerciale ne remplace ni le DDT ni les documents de copropriété.
+
 ## Analyse du dossier de diagnostics techniques (DDT) transmis
 
 Document analysé : **DDT n° SPE2026032812**, concernant le 5 résidence du Val, 91120 Palaiseau, appartement lot 112 au rez-de-chaussée et cave lot 467. Diagnostics réalisés principalement le **9 mars 2026** ; DPE établi le **25 mars 2026**. Le rapport identifie une surface **Carrez de 57,49 m²** et une surface au sol de **60,50 m²**. Cela remplace la surface approximative de 58 m² de l'annonce pour les calculs au m², sous réserve de cohérence avec l'acte.
