@@ -13,13 +13,11 @@ Guide : [INSTALLATION.md](./INSTALLATION.md). Installation officielle : https://
 
 ## Fonctionnalités
 
-- Fiches de référence pour Kaïro et Varkhan.
-- Verrouillage de l'identité visuelle, empreinte SHA-256 et prompts négatifs anti-régression.
-- Guide de continuité des personnages dans [CHARACTER_CONSISTENCY.md](./CHARACTER_CONSISTENCY.md).
-- Création et export de prompts TXT et profils JSON.
-- Dossier complet de préproduction de l'épisode 1 : bible de production, scénario dialogué, découpage technique de 20 plans, prompts visuels plan par plan, plan sonore/montage et checklist des éléments.
-- Planches graphiques simples de référence via Pillow.
-- Envoi facultatif d'un workflow API JSON vers ComfyUI.
+- Un seul bouton assemble automatiquement le pack complet de préproduction en ZIP.
+- Scénario, dialogues, bible de production et continuité des personnages.
+- Découpage technique des 20 plans et prompts visuels prêts à utiliser.
+- Profils JSON et prompts positifs/négatifs verrouillés pour Kaïro et Varkhan.
+- Plan sonore, consignes de montage et checklist de production.
 
 ## Personnages
 
