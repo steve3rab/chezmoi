@@ -17,7 +17,7 @@ Guide : [INSTALLATION.md](./INSTALLATION.md). Installation officielle : https://
 - Verrouillage de l'identité visuelle, empreinte SHA-256 et prompts négatifs anti-régression.
 - Guide de continuité des personnages dans [CHARACTER_CONSISTENCY.md](./CHARACTER_CONSISTENCY.md).
 - Création et export de prompts TXT et profils JSON.
-- Storyboard de six scènes.
+- Dossier complet de préproduction de l'épisode 1 : bible de production, scénario dialogué, découpage technique de 20 plans, prompts visuels plan par plan, plan sonore/montage et checklist des éléments.
 - Planches graphiques simples de référence via Pillow.
 - Envoi facultatif d'un workflow API JSON vers ComfyUI.
 
