@@ -1,37 +1,40 @@
-# TITAN AI STUDIO
+# TITAN AI STUDIO — application locale
 
-Application locale pour préparer des images de personnages manga et composer des vidéos verticales.
+Application Python de bureau/web locale pour préparer l'univers manga **LE CHOC DES TITANS**.
 
-## Compatibilité du poste
+## Fonctions disponibles
+- Fiches de référence pour Kaïro et Varkhan.
+- Création et export de prompts en texte.
+- Export des profils de personnages en JSON.
+- Préparation d'un storyboard de six scènes.
+- Cartes de référence graphiques simples générées localement avec Pillow.
+- Vérification de la disponibilité de ComfyUI et envoi d'un workflow API JSON fourni par l'utilisateur.
 
-Cible initiale : Windows, 8 Go de RAM, GPU intégré. Les modèles de génération d'images lourds ne sont pas inclus ni lancés automatiquement : le logiciel fonctionne d'abord en mode léger avec modèles locaux optionnels via ComfyUI. Sur ce matériel, la génération par diffusion peut être lente ou échouer ; l'interface reste utilisable pour préparer les prompts et composer des planches.
+## Installation rapide (Windows)
 
-## Installation
+1. Installe Python 3.11 ou 3.12 64 bits depuis https://www.python.org/downloads/windows/.
+2. Ouvre ce dossier dans l'Explorateur Windows.
+3. Double-clique sur `launch.bat`.
+4. Ouvre l'adresse locale indiquée dans le terminal (par défaut http://127.0.0.1:7861).
 
-1. Installer Python 3.11+ depuis https://www.python.org/downloads/windows/
-2. Depuis ce dossier :
-   ```powershell
-   py -3.11 -m venv .venv
-   .venv\Scripts\Activate.ps1
-   python -m pip install --upgrade pip
-   pip install -r requirements.txt
-   python app.py
-   ```
-3. Ouvrir http://127.0.0.1:7860
+Si le lanceur ne trouve pas Python, réinstalle Python en cochant **Add Python to PATH**, puis ferme et rouvre le terminal.
 
-Si PowerShell bloque l'activation, utiliser CMD :
+## Installation manuelle
+
+Dans CMD, depuis ce dossier :
+
 ```bat
-.venv\Scripts\activate.bat
+py -3 -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python app.py
 ```
 
-## Génération d'images
+## Génération IA : ce qui est réellement inclus
 
-- Mode intégré : crée une planche de référence visuelle typographique/simple à partir des profils de Kaïro et Varkhan, sans appeler de service externe.
-- Mode ComfyUI : si ComfyUI tourne localement sur http://127.0.0.1:8188 et expose un workflow API configuré, la version future pourra demander une génération à un checkpoint compatible.
-- Cette première intégration prépare des prompts et exporte les profils JSON/texte. Elle ne prétend pas faire du text-to-image neuronal sans modèle installé.
+Cette version ne contient pas de modèle de diffusion et ne génère pas encore d'illustrations neuronales de façon autonome. Les visuels intégrés sont des cartes de référence simples. Pour une génération IA réelle, installer et démarrer ComfyUI séparément, ajouter un checkpoint compatible, puis fournir un workflow au format API dans l'application.
 
-Pour connecter une génération locale réelle, installer séparément ComfyUI et un checkpoint de modèle autorisé dont la taille et la licence conviennent. Un GPU intégré et 8 Go de RAM ne sont pas une configuration recommandée pour une génération diffusion confortable.
+Un ordinateur avec 8 Go de RAM et un GPU intégré n'est pas adapté aux gros modèles de diffusion et encore moins à la génération vidéo locale. Les performances peuvent être très faibles ou insuffisantes.
 
-## Protection du site existant
-
-Le studio est dans son propre sous-dossier ; le site immobilier à la racine du dépôt reste inchangé.
+Voir [INSTALLATION.md](./INSTALLATION.md) pour les détails.
