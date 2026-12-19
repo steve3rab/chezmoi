@@ -8,6 +8,7 @@ import re
 import tempfile
 import unicodedata
 import uuid
+import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -291,57 +292,98 @@ def generate_character(name, style, pose, extra):
     return image_path, prompt, text_path, json_path
 
 
+def create_complete_production():
+    """Assemble automatiquement tous les documents et profils du premier épisode."""
+    output = ensure_output_dir()
+    package_dir = output / f"LE_CHOC_DES_TITANS_{uuid.uuid4().hex[:8]}"
+    package_dir.mkdir(parents=True, exist_ok=True)
+    assets_dir = package_dir / "PERSONNAGES"
+    assets_dir.mkdir()
+    style = "anime japonais 2D cinématique, fantasy sombre, encrage précis, éclairage dramatique, palette contrastée"
+    pose = "pose héroïque de trois-quarts, regard déterminé"
+    generated = []
+    for name in CHARACTERS:
+        prompt = build_prompt(name, style, pose, "design constant sur tous les plans")
+        profile = {
+            "schema_version": 1, "name": name, **CHARACTERS[name],
+            "style": style, "pose": pose, "positive_prompt": prompt,
+            "negative_prompt": build_negative_prompt(name),
+            "character_lock": {
+                "enabled": True, "version": 1,
+                "fingerprint_sha256": canonical_fingerprint(name),
+                "canonical_identity": character_lock_text(name),
+            },
+            "aspect_ratio": "9:16",
+        }
+        stem = safe_name(name)
+        (assets_dir / f"{stem}_prompt.txt").write_text(prompt + "\n", encoding="utf-8")
+        (assets_dir / f"{stem}_negative_prompt.txt").write_text(build_negative_prompt(name) + "\n", encoding="utf-8")
+        (assets_dir / f"{stem}_profile.json").write_text(json.dumps(profile, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        generated.append(name)
+
+    required_docs = [
+        "PRODUCTION_BIBLE.md", "SCRIPT_EPISODE_01.md", "SHOT_LIST_EPISODE_01.md",
+        "VISUAL_PROMPTS_EPISODE_01.md", "SOUND_AND_EDIT_PLAN.md",
+        "ASSET_CHECKLIST.md", "CHARACTER_CONSISTENCY.md", "PROJECT_MANIFEST.json",
+    ]
+    missing = [name for name in required_docs if not (APP_DIR / name).is_file()]
+    if missing:
+        raise gr.Error("Fichiers de production manquants dans le dépôt : " + ", ".join(missing))
+    for name in required_docs:
+        (package_dir / name).write_bytes((APP_DIR / name).read_bytes())
+
+    storyboard = "\n\n".join(
+        f"SCÈNE {i} — {title}\nVisuel : {description}\nTexte écran : {caption}"
+        for i, (title, description, caption) in enumerate(SCENES, start=1)
+    )
+    (package_dir / "STORYBOARD_RESUME.txt").write_text(storyboard + "\n", encoding="utf-8")
+    readme = (
+        "LE CHOC DES TITANS — PACK DE PRÉPRODUCTION\n\n"
+        "Tout le dossier de préparation de l'épisode 1 est regroupé ici. "
+        "Les profils, prompts, scénario, plans, bible, sons et consignes de montage sont inclus.\n"
+        "Les images IA finales, les voix, l'animation et le montage vidéo restent à produire.\n"
+    )
+    (package_dir / "COMMENCER_ICI.txt").write_text(readme, encoding="utf-8")
+
+    archive = output / "LE_CHOC_DES_TITANS_PREPRODUCTION.zip"
+    temp_archive = output / f".production_{uuid.uuid4().hex}.zip"
+    try:
+        with zipfile.ZipFile(temp_archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
+            for path in package_dir.rglob("*"):
+                if path.is_file():
+                    bundle.write(path, path.relative_to(package_dir))
+        os.replace(temp_archive, archive)
+    except OSError:
+        try:
+            temp_archive.unlink(missing_ok=True)
+        except OSError:
+            pass
+        LOG.exception("Échec de création du pack de production")
+        raise gr.Error("Impossible de créer le pack ZIP. Vérifie l'espace disque.") from None
+    return str(archive), (
+        "Pack de préproduction prêt : scénario, découpage, prompts des 20 plans, "
+        "profils verrouillés de Kaïro et Varkhan, bible, checklist et plan de montage regroupés. "
+        "Il restera à créer les images, les voix, l'animation et le montage vidéo."
+    )
+
+
 def build_ui():
     with gr.Blocks(title="TITAN AI STUDIO", theme=gr.themes.Soft()) as demo:
         gr.Markdown(
-            "# ⚡ TITAN AI STUDIO\n### Atelier manga — personnages, références et storyboard vertical\n"
-            "Mode léger pour préparer ton univers. Les planches intégrées sont des schémas graphiques, pas des images IA."
+            "# ⚡ TITAN AI STUDIO — LE CHOC DES TITANS\n"
+            "### Préparation automatique du film\n"
+            "Un clic. Le dossier complet de production est assemblé automatiquement."
         )
-        with gr.Tab("Personnages"):
-            with gr.Row():
-                with gr.Column():
-                    character = gr.Dropdown(list(CHARACTERS), value="Kaïro", label="Personnage")
-                    lock_preview = gr.Textbox(label="Bible du personnage — identité verrouillée", value=character_lock_text("Kaïro"), lines=5, interactive=False)
-                    negative_preview = gr.Textbox(label="Prompt négatif anti-régression", value=build_negative_prompt("Kaïro"), lines=3, interactive=False)
-                    character.change(lambda name: (character_lock_text(name), build_negative_prompt(name)), inputs=character, outputs=[lock_preview, negative_preview])
-                    art_style = gr.Textbox(label="Direction artistique", value="anime japonais 2D cinématique, fantasy sombre, encrage précis, éclairage dramatique, palette contrastée")
-                    pose = gr.Textbox(label="Pose / expression", value="pose héroïque de trois-quarts, regard déterminé")
-                    extra = gr.Textbox(label="Détails supplémentaires", value="décor minimal, silhouette lisible", lines=2)
-                    generate = gr.Button("Créer la fiche de référence", variant="primary")
-                with gr.Column():
-                    reference_image = gr.Image(label="Planche de référence locale", type="filepath")
-                    prompt_out = gr.Textbox(label="Prompt positif avec identité verrouillée", lines=10)
-                    gr.Markdown("Le verrouillage renforce la cohérence des prompts, mais ne garantit pas une identité pixel-identique : utilise aussi la même image de référence, le même modèle et une graine fixe dans ton moteur IA.")
-                    prompt_file = gr.File(label="Prompt TXT")
-                    profile_file = gr.File(label="Profil personnage JSON")
-            generate.click(generate_character, [character, art_style, pose, extra], [reference_image, prompt_out, prompt_file, profile_file])
-        with gr.Tab("Storyboard"):
-            gr.Markdown("## Le Choc des Titans — Épisode 1 : La naissance du chaos")
-            storyboard_text = gr.Textbox(lines=20, label="Storyboard")
-            storyboard_file = gr.File(label="Storyboard TXT")
-            gr.Button("Préparer les 6 scènes").click(create_storyboard, outputs=[storyboard_text, storyboard_file])
-        with gr.Tab("Génération locale ComfyUI"):
-            gr.Markdown(
-                "Installe ComfyUI séparément, télécharge un modèle compatible et exporte un workflow au format API JSON. "
-                "Par défaut, TITAN AI STUDIO cherche ComfyUI sur http://127.0.0.1:8188. "
-                "L'URL peut être changée avec la variable d'environnement TITAN_COMFYUI_URL."
-            )
-            status = gr.Textbox(label="État du moteur", interactive=False)
-            gr.Button("Vérifier ComfyUI").click(check_comfyui, outputs=status)
-            workflow_json = gr.Code(label="Workflow ComfyUI — API JSON", language="json", lines=18)
-            gr.Button("Envoyer le workflow", variant="primary").click(submit_comfyui_workflow, inputs=workflow_json, outputs=status)
-        with gr.Tab("Aide / capacité du PC"):
-            gr.Markdown(
-                "### Capacités actuelles\n"
-                "- Préparer prompts, profils et storyboards : oui.\n"
-                "- Créer des planches graphiques simples : oui.\n"
-                "- Générer de vraies images IA : via ComfyUI installé et configuré séparément.\n"
-                "- Générer des vidéos : non implémenté dans cette version.\n\n"
-                "Avec 8 Go de RAM et un GPU intégré, les modèles de diffusion seront généralement très lents ou impossibles à exécuter."
-            )
-        gr.Markdown("TITAN AI STUDIO · Prototype local · Fichiers enregistrés dans outputs/.")
+        create_button = gr.Button("⚡ TOUT PRÉPARER AUTOMATIQUEMENT", variant="primary", size="lg")
+        status = gr.Markdown("Prêt à préparer l'épisode 1.")
+        archive = gr.File(label="Pack complet de préproduction")
+        create_button.click(create_complete_production, outputs=[archive, status])
+        gr.Markdown(
+            "Le pack contient le scénario, les 20 plans, les prompts visuels, les personnages verrouillés, "
+            "les dialogues, le plan sonore et les consignes de montage. "
+            "La génération des images/voix et la fabrication de la vidéo restent des étapes de création."
+        )
     return demo
-
 
 if __name__ == "__main__":
     logging.basicConfig(level=os.getenv("TITAN_LOG_LEVEL", "INFO").upper(), format="%(asctime)s %(levelname)s %(name)s: %(message)s")
