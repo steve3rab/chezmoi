@@ -38,7 +38,7 @@ Avec 8 Go de RAM et un GPU intégré, la génération locale par diffusion sera 
 - Validation des champs et limitation de taille des workflows.
 - Délais réseau explicites et messages d'erreur contrôlés.
 - Interface liée par défaut à `127.0.0.1` (non exposée au réseau local).
-- Tests unitaires et intégration continue GitHub Actions.
+- Tests unitaires exécutables localement avec `python -m unittest discover -s tests -v`.
 
 Configuration facultative :
 - `TITAN_COMFYUI_URL` : URL racine de ComfyUI (défaut `http://127.0.0.1:8188`).
