@@ -183,6 +183,17 @@ def save_character_json(name: str, style: str, pose: str, extra: str):
     return str(path)
 
 
+def configured_port() -> int:
+    raw = os.getenv("TITAN_PORT", "7861").strip()
+    try:
+        port = int(raw)
+    except ValueError as exc:
+        raise ValueError("TITAN_PORT doit être un nombre entre 1 et 65535.") from exc
+    if not 1 <= port <= 65535:
+        raise ValueError("TITAN_PORT doit être compris entre 1 et 65535.")
+    return port
+
+
 def check_comfyui():
     try:
         response = requests.get(f"{comfy_url()}/system_stats", timeout=REQUEST_TIMEOUT)
@@ -218,7 +229,10 @@ def submit_comfyui_workflow(workflow_json: str):
         if not response.ok:
             detail = response.text[:500].replace("\n", " ")
             raise gr.Error(f"ComfyUI a refusé le workflow (HTTP {response.status_code}) : {detail}")
-        payload = response.json()
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise gr.Error("ComfyUI a renvoyé une réponse qui n'est pas un JSON valide.") from exc
         prompt_id = payload.get("prompt_id") if isinstance(payload, dict) else None
         if not prompt_id:
             raise gr.Error("ComfyUI a répondu, mais aucun prompt_id n'a été retourné.")
@@ -300,6 +314,6 @@ if __name__ == "__main__":
     app = build_ui()
     app.queue(max_size=16).launch(
         server_name=os.getenv("TITAN_HOST", "127.0.0.1"),
-        server_port=int(os.getenv("TITAN_PORT", "7861")),
+        server_port=configured_port(),
         show_error=False,
     )
