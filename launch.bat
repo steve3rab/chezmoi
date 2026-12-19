@@ -13,8 +13,11 @@ if errorlevel 1 (
 
 if not exist ".venv\Scripts\python.exe" (
   echo [INFO] Creation de l'environnement virtuel...
-  py -3 -m venv .venv
-  if errorlevel 1 goto :error
+  py -3.12 -m venv .venv
+  if errorlevel 1 (
+    py -3.11 -m venv .venv
+    if errorlevel 1 goto :error
+  )
 )
 
 echo [INFO] Verification des dependances...
