@@ -1,6 +1,6 @@
 {
   "project": "TITAN AI STUDIO — LE CHOC DES TITANS",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "language": "fr",
   "episode": {
     "number": 1,
@@ -11,15 +11,28 @@
     "fps": 24,
     "shot_count": 20
   },
+  "asset_source": {
+    "name": "Broadside 50 Free 3D Anime Characters",
+    "url": "https://broadside2037.itch.io/free-3d-anime-characters",
+    "license": "CC0-1.0",
+    "formats": ["GLB", "FBX", "VRM 0.x"],
+    "animations_included": false
+  },
   "characters": {
     "Kairo": {
       "display_name": "Kaïro",
-      "signature": ["cheveux blancs argentés", "yeux bleu électrique", "manteau samouraï noir bleu et or", "katana", "foudre céleste bleue"],
+      "source_model": "Virgil #43",
+      "source_url": "https://broadside2037.com/vrchat-avatars/anime-blue-hair-virgil-43",
+      "signature": ["cheveux bleu/aqua en dégradé", "visage anime expressif", "t-shirt streetwear CULTure CULT", "électricité bleu cyan"],
+      "role": "Combattant agile maître de la foudre",
       "ultimate": "Éclair du Néant"
     },
     "Varkhan": {
       "display_name": "Varkhan",
-      "signature": ["cheveux rouge sombre", "yeux rouges", "armure d'obsidienne cramoisie", "flammes rouges"],
+      "source_model": "Itzel #5459",
+      "source_url": "https://broadside2037.com/free-vrchat-avatars/anime-demon-helmet-itzel-5459",
+      "signature": ["casque démoniaque Skull Devil", "hoodie", "masque et épaules à pointes", "flammes rouge cramoisi"],
+      "role": "Antagoniste, seigneur des flammes",
       "ultimate": "Annihilation Écarlate"
     }
   },
@@ -30,11 +43,12 @@
     "VISUAL_PROMPTS_EPISODE_01.md",
     "SOUND_AND_EDIT_PLAN.md",
     "ASSET_CHECKLIST.md",
-    "CHARACTER_CONSISTENCY.md"
+    "CHARACTER_CONSISTENCY.md",
+    "CHARACTER_ASSET_CATALOG.md"
   ],
   "video_generation": {
     "implemented": false,
-    "status": "preproduction_package_ready",
-    "note": "The project contains the script, shot list, prompts, continuity bible, and audio/edit plan. Images, voice tracks, and final video still need to be created."
+    "status": "character_assets_selected_animation_and_local_render_pending",
+    "note": "The project identifies existing CC0 rigged character assets. The asset files, compatible animation clips, voice tracks and final film still need to be downloaded/imported/rendered locally."
   }
 }
