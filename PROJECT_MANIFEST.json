@@ -1,0 +1,40 @@
+{
+  "project": "TITAN AI STUDIO — LE CHOC DES TITANS",
+  "version": "1.0.0",
+  "language": "fr",
+  "episode": {
+    "number": 1,
+    "title": "La naissance du chaos",
+    "target_duration_seconds": 80,
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "fps": 24,
+    "shot_count": 20
+  },
+  "characters": {
+    "Kairo": {
+      "display_name": "Kaïro",
+      "signature": ["cheveux blancs argentés", "yeux bleu électrique", "manteau samouraï noir bleu et or", "katana", "foudre céleste bleue"],
+      "ultimate": "Éclair du Néant"
+    },
+    "Varkhan": {
+      "display_name": "Varkhan",
+      "signature": ["cheveux rouge sombre", "yeux rouges", "armure d'obsidienne cramoisie", "flammes rouges"],
+      "ultimate": "Annihilation Écarlate"
+    }
+  },
+  "production_files": [
+    "PRODUCTION_BIBLE.md",
+    "SCRIPT_EPISODE_01.md",
+    "SHOT_LIST_EPISODE_01.md",
+    "VISUAL_PROMPTS_EPISODE_01.md",
+    "SOUND_AND_EDIT_PLAN.md",
+    "ASSET_CHECKLIST.md",
+    "CHARACTER_CONSISTENCY.md"
+  ],
+  "video_generation": {
+    "implemented": false,
+    "status": "preproduction_package_ready",
+    "note": "The project contains the script, shot list, prompts, continuity bible, and audio/edit plan. Images, voice tracks, and final video still need to be created."
+  }
+}
