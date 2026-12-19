@@ -1,70 +1,32 @@
 # TITAN AI STUDIO — LE CHOC DES TITANS
 
-Atelier local de création et de préparation de l'univers manga *Le Choc des Titans*.
+Studio local de préproduction et de création du court-métrage *Le Choc des Titans*.
 
-## Démarrage rapide — Windows
+## Démarrage
+- Interface de production : `launch.bat` (Python 3.15.3).
+- Aperçu 3D sans Blender : `launch_godot.bat` (Godot 4.x).
+- Guide : [INSTALLATION.md](./INSTALLATION.md).
 
-1. Installe Python 3.15.3 en 64 bits.
-2. Télécharge ou clone ce dépôt.
-3. Double-clique sur `launch.bat`.
-4. Ouvre http://127.0.0.1:7861.
+## Personnages basés sur des ressources existantes
+- **Kaïro** : avatar anime Virgil #43, cheveux bleus/aqua et t-shirt streetwear ; pouvoir de foudre cyan.
+- **Varkhan** : avatar anime Itzel #5459, casque démoniaque et hoodie ; pouvoir de flammes cramoisies.
+- Catalogue et licences : [CHARACTER_ASSET_CATALOG.md](./CHARACTER_ASSET_CATALOG.md).
 
-Guide : [INSTALLATION.md](./INSTALLATION.md). Installation officielle : https://www.python.org/downloads/release/python-3153/.
+Les modèles GLB ne sont pas redistribués dans Git. Après téléchargement depuis le pack référencé, placer :
+- `assets/characters/Kairo/Virgil_43.glb`
+- `assets/characters/Varkhan/Itzel_5459.glb`
 
-## Fonctionnalités
+## Moteur 3D sans Blender
+Le projet utilise Godot 4 et son import glTF/GLB natif. Aucun Blender n'est nécessaire. Le projet Godot charge les deux fichiers GLB, lit les animations intégrées si elles existent et ajoute un éclairage de scène avec les auras de couleur correspondantes. Godot est un moteur gratuit et open source.
 
-- Un seul bouton orchestre la production cloud de l'épisode.
-- Génération des images des plans par fal.ai (modèle configurable).
-- Génération de deux voix distinctes par ElevenLabs (identifiants de voix configurables).
-- Assemblage automatique d'un MP4 vertical avec zooms, images et dialogues via FFmpeg.
-- Scénario, découpage, prompts et continuité des personnages conservés dans le dépôt.
+Le projet Godot est actuellement un visualiseur/scène de base : les animations de combat, le retargeting, la synchronisation des voix et l'export MP4 automatisé ne sont pas encore implémentés.
 
-## Personnages
+## Production automatique actuelle
+Le bouton de l'interface Python utilise encore l'ancien pipeline fal.ai + ElevenLabs + FFmpeg. Il nécessite des clés API et n'est pas encore remplacé par le pipeline Godot local. Le moteur Godot est une étape sans Blender, pas encore un remplacement complet du générateur d'épisode.
 
-**Kaïro — guerrier de la foudre** : cheveux blancs argentés, yeux bleus, manteau samouraï noir/bleu/or, katana, foudre céleste bleue, ultime **Éclair du Néant**.
+## Liens
+- Godot : https://godotengine.org/
+- Documentation formats GLB/glTF : https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/available_formats.html
+- Pack de personnages : https://broadside2037.itch.io/free-3d-anime-characters
 
-**Varkhan — roi des flammes** : cheveux rouge sombre, yeux rouges, armure d'obsidienne/cramoisie, flammes rouges, ultime **Annihilation Écarlate**.
-
-## État réel des capacités
-
-La production utilise des services cloud et ne dépend pas de la puissance du GPU local. L'export actuel fabrique un montage MP4 à partir des images fixes générées, avec un léger mouvement de caméra et les dialogues audio. Il ne génère pas encore de véritables séquences animées image-par-image ni de musique originale. Les appels aux API sont payants selon les tarifs et quotas de chaque fournisseur.
-
-Prérequis de production : une clé fal.ai, une clé ElevenLabs, un identifiant de voix pour Kaïro, un identifiant de voix pour Varkhan et FFmpeg installé localement. Voir la section Configuration cloud dans INSTALLATION.md.
-
-## Fiabilité et sécurité
-
-- Environnement Python isolé dans `.venv/`.
-- Écritures de fichiers atomiques et dossier de sortie ignoré par Git.
-- Validation des champs et limitation de taille des workflows.
-- Délais réseau explicites et messages d'erreur contrôlés.
-- Interface liée par défaut à `127.0.0.1` (non exposée au réseau local).
-- Tests unitaires exécutables localement avec `python -m unittest discover -s tests -v`.
-
-Configuration facultative :
-- `FAL_KEY` : clé API fal.ai.
-- `TITAN_FAL_IMAGE_MODEL` : modèle image (défaut `fal-ai/flux/schnell`).
-- `ELEVENLABS_API_KEY` : clé API ElevenLabs.
-- `TITAN_KAIRO_VOICE_ID` et `TITAN_VARKHAN_VOICE_ID` : identifiants des deux voix.
-- `TITAN_ELEVENLABS_MODEL` : modèle vocal (défaut `eleven_multilingual_v2`).
-- `TITAN_FFMPEG` : exécutable FFmpeg (défaut `ffmpeg`).
-- `TITAN_HOST` : adresse d'écoute de l'interface (défaut `127.0.0.1`).
-- `TITAN_PORT` : port de l'interface (défaut `7861`).
-- `TITAN_LOG_LEVEL` : niveau de journalisation (défaut `INFO`).
-
-## Structure
-
-```text
-.
-├── tests/test_app.py
-├── app.py
-├── launch.bat
-├── requirements.txt
-├── README.md
-├── INSTALLATION.md
-└── CHARACTER_CONSISTENCY.md
-```
-
-Les fichiers générés sont stockés dans `outputs/`, qui n'est pas versionné.
-
----
-*TITAN AI STUDIO — Imagine. Crée. Fais entrer les titans dans l'arène.*
+Les ressources externes doivent être utilisées conformément à leurs licences. Conserver les notices de licence avec les fichiers téléchargés.
