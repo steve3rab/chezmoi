@@ -1,6 +1,6 @@
 # Installer TITAN AI STUDIO sous Windows
 
-Ce guide concerne l'application Python locale située dans `titan-ai-studio/`. Le site web principal est le fichier `index.html) à la racine du dépôt.
+Ce guide concerne l'application Python locale située dans `titan-ai-studio/`. Le site web principal est le fichier [index.html](../index.html) à la racine du dépôt.
 
 ## Prérequis
 
