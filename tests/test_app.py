@@ -16,6 +16,21 @@ class TitanAppTests(unittest.TestCase):
         self.assertIn("foudre céleste bleue", prompt)
         self.assertIn("Éclair du Néant", prompt)
 
+    def test_character_lock_fingerprint_is_stable(self):
+        first = app.canonical_fingerprint("Kaïro")
+        second = app.canonical_fingerprint("Kaïro")
+        self.assertEqual(first, second)
+        self.assertEqual(len(first), 64)
+
+    def test_prompt_contains_continuity_lock(self):
+        prompt = app.build_prompt("Varkhan", "anime", "stance", "")
+        self.assertIn("CHARACTER CONTINUITY LOCK", prompt)
+        self.assertIn("obsidienne", prompt)
+
+    def test_negative_prompt_blocks_cross_character_traits(self):
+        self.assertIn("red hair", app.build_negative_prompt("Kaïro"))
+        self.assertIn("blue eyes", app.build_negative_prompt("Varkhan"))
+
     def test_unknown_character_is_rejected(self):
         with self.assertRaises(Exception):
             app.build_prompt("../unknown", "anime", "stance", "")
