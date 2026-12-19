@@ -4,12 +4,12 @@ Atelier local de création et de préparation de l'univers manga *Le Choc des Ti
 
 ## Démarrage rapide — Windows
 
-1. Installe Python 3.11 ou 3.12 en 64 bits.
+1. Installe Python 3.15.3 en 64 bits.
 2. Télécharge ou clone ce dépôt.
 3. Double-clique sur `launch.bat`.
 4. Ouvre http://127.0.0.1:7861.
 
-Guide : [INSTALLATION.md](./INSTALLATION.md).
+Guide : [INSTALLATION.md](./INSTALLATION.md). Installation officielle : https://www.python.org/downloads/release/python-3153/.
 
 ## Fonctionnalités
 
