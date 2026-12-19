@@ -25,7 +25,7 @@ La première commande doit afficher `Python 3.15.3` et la seconde `64 bits`.
 3. Le script vérifie la version exacte et l'architecture 64 bits, crée ou recrée `.venv` si nécessaire, met pip à jour, installe les dépendances en privilégiant les roues binaires et démarre l'application.
 4. Ouvre http://127.0.0.1:7861.
 
-Le projet utilise Gradio 6.x et Pandas 3.x : Gradio 5 imposait `pandas<3`, incompatible avec le choix de Pandas 3 pour Python 3.15. Gradio 6 accepte Pandas jusqu'à la version 4.
+Le projet utilise Gradio 6.x et Pandas 3.x. Pillow est fixé à la version 13.x, qui prend officiellement en charge Python 3.15 et fournit des binaires Windows. Cela évite de tenter une compilation locale nécessitant notamment les bibliothèques zlib.
 
 ## Installation manuelle
 
@@ -61,13 +61,8 @@ python -m compileall -q app.py tests
 ## Dépannage
 
 - **Python 3.15.3 introuvable :** installe-le depuis le lien officiel ci-dessus ou exécute `py install 3.15.3`, puis relance.
-- **Erreur `No matching distribution found for pandas` :** vérifie que Python 3.15.3 est bien en 64 bits. Vérifie également que le fichier `requirements.txt` contient `gradio>=6.34,<7.0` et `pandas>=3.0.6,<4.0`. Supprime ensuite l'environnement virtuel pour repartir proprement :
-
-  ```bat
-  rmdir /s /q .venv
-  launch.bat
-  ```
-
+- **Erreur Pillow / zlib / `Failed building wheel for Pillow` :** vérifie que `requirements.txt` contient `Pillow>=13.0,<14.0`, que Python 3.15.3 est en 64 bits et que pip est à jour. Supprime ensuite `.venv` et relance `launch.bat` afin de repartir proprement.
+- **Erreur Pandas :** vérifie que `requirements.txt` contient `gradio>=6.34,<7.0` et `pandas>=3.0.6,<4.0`.
 - **L'environnement virtuel est ancien :** supprime `.venv` puis relance `launch.bat`.
 - **Installation interrompue :** relance `launch.bat`; lis la première erreur affichée. Vérifie Internet et l'espace disque.
 - **Port 7861 occupé :** ferme l'autre application ou définis `TITAN_PORT` avec un autre port.
