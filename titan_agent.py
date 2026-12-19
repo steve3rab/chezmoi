@@ -30,7 +30,7 @@ def _shot_prompts() -> list[tuple[str, str]]:
     if not SHOT_PROMPTS.is_file():
         raise gr.Error("VISUAL_PROMPTS_EPISODE_01.md est introuvable.")
     content = SHOT_PROMPTS.read_text(encoding="utf-8")
-    matches = list(re.finditer(r"(?m)^### (P\\d{2}) — ([^\\n]+)\\n", content))
+    matches = list(re.finditer(r"(?m)^### (P\d{2}) — ([^\n]+)\n", content))
     shots = []
     for index, match in enumerate(matches):
         end = matches[index + 1].start() if index + 1 < len(matches) else len(content)
@@ -123,7 +123,7 @@ def _generate_voice(work_dir: Path) -> Path:
             detail = exc.response.text[:300] if exc.response is not None else str(exc)
             raise gr.Error(f"Génération de la voix {index} impossible : {detail}") from None
     concat_file = work_dir / "audio_list.txt"
-    concat_file.write_text("".join(f"file '{p.as_posix()}'\\n" for p in clips), encoding="utf-8")
+    concat_file.write_text("".join(f"file '{p.as_posix()}'\n" for p in clips), encoding="utf-8")
     audio_path = work_dir / "dialogues.mp3"
     _run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(concat_file), "-c", "copy", str(audio_path)])
     return audio_path
@@ -159,7 +159,7 @@ def run_full_production():
 
     # Diaporama cinématique animé par un léger zoom, puis piste de dialogues.
     concat_file = work_dir / "video_list.txt"
-    concat_file.write_text("".join(f"file '{p.as_posix()}'\\nduration 4\\n" for p in images) + f"file '{images[-1].as_posix()}'\\n", encoding="utf-8")
+    concat_file.write_text("".join(f"file '{p.as_posix()}'\nduration 4\n" for p in images) + f"file '{images[-1].as_posix()}'\n", encoding="utf-8")
     silent_video = work_dir / "visuals.mp4"
     _run_ffmpeg([
         "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
