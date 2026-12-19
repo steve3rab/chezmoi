@@ -20,7 +20,16 @@ TITAN AI STUDIO utilise **Godot 4.x** pour charger les personnages 3D. Il n'est 
 
 Le pack annonce une licence CC0 1.0, des rigs humanoïdes et des expressions faciales ; les animations ne sont pas incluses. Conserver le fichier de licence du pack. Voir [CHARACTER_ASSET_CATALOG.md](./CHARACTER_ASSET_CATALOG.md).
 
-## 3. Ce que fait le moteur Godot à ce stade
+## 3. Installer la bibliothèque d'animations gratuite
+Depuis le dossier du dépôt, exécuter dans PowerShell :
+```powershell
+.\\setup_animations.ps1
+```
+Le script télécharge la release GLB officielle de KinemIQ et extrait les fichiers dans `godot/assets/animations/`. Licence annoncée : CC0 1.0. Détails : [godot/ANIMATIONS_LICENSE.md](./godot/ANIMATIONS_LICENSE.md).
+
+Important : les animations fournies sont sur un mannequin humanoïde commun. Elles ne sont pas encore transférées automatiquement aux avatars Virgil et Itzel ; cela nécessite un retargeting propre à leurs squelettes.
+
+## 4. Ce que fait le moteur Godot à ce stade
 - Charge les fichiers GLB sans conversion Blender.
 - Affiche les deux modèles dans une scène 3D verticale.
 - Ajoute éclairage bleu/cyan à Kaïro et rouge à Varkhan.
