@@ -1,39 +1,63 @@
 # Bible de continuité des personnages — TITAN AI STUDIO
 
-Cette bible définit les éléments qui ne doivent pas changer entre les images. Les poses, expressions, cadrages et décors peuvent varier ; l'identité visuelle reste canonique.
+Version 2.0 — Identités adaptées à des modèles 3D existants et téléchargeables.
 
-## Kaïro — guerrier de la foudre
+## Source commune des modèles
 
-- Cheveux : blancs argentés, mèches hérissées.
-- Yeux : bleus / bleu électrique.
-- Vêtement signature : long manteau samouraï noir, bleu et doré.
-- Accessoire : katana.
-- Pouvoir : foudre céleste bleue.
-- Attaque ultime : Éclair du Néant.
-- Palette de référence : nuit bleu-noir, bleu électrique, argent lumineux.
+Les deux personnages reposent sur le pack **50 Free 3D Anime Characters (CC0)** de Broadside2037 / Vector Meldrew :
+- Catalogue et aperçu : https://broadside2037.com/free-3d-anime-characters
+- Téléchargement du pack : https://broadside2037.itch.io/free-3d-anime-characters
+- Licence annoncée : CC0 1.0.
+- Formats : GLB, FBX et VRM 0.x.
+- Modèles humanoïdes riggés, 67 à 69 os et 17 expressions faciales.
+- Les modèles du pack ne contiennent pas d'animations ; les mouvements devront être ajoutés séparément.
 
-## Varkhan — roi des flammes
+Les modèles sont des ressources externes : le dépôt ne les redistribue pas. Télécharger le pack depuis sa source, conserver le fichier de licence et placer les fichiers choisis dans `assets/characters/`.
 
-- Cheveux : rouge sombre, ébouriffés.
-- Yeux : rouges incandescents.
-- Vêtement signature : armure d'obsidienne noire avec accents cramoisis.
-- Silhouette : masculine, puissante et imposante.
-- Pouvoir : flammes destructrices rouges.
-- Attaque ultime : Annihilation Écarlate.
-- Palette de référence : obsidienne, cramoisi, braise.
+## Kaïro — avatar Virgil #43
 
-## Protocole anti-régression
+**Modèle source :** Virgil #43, avatar anime CC0 de Broadside2037.  
+**Fiche :** https://broadside2037.com/vrchat-avatars/anime-blue-hair-virgil-43
 
-1. Ne jamais mélanger les attributs des deux personnages.
-2. Conserver le même modèle IA et la même version de modèle pour une série.
-3. Réutiliser la même image de référence validée pour le personnage (image-to-image, IP-Adapter ou ControlNet Reference selon les outils disponibles).
-4. Garder une graine fixe pour les variations d'une même scène ; changer la graine uniquement pour explorer une nouvelle composition.
-5. Conserver le prompt positif et le prompt négatif exportés par TITAN AI STUDIO.
-6. Comparer chaque nouvelle image à la référence canonique : visage, cheveux, yeux, costume, accessoires, silhouette et couleurs.
-7. Si un trait dérive, revenir à la référence canonique et régénérer. Ne pas modifier la bible pour justifier une dérive accidentelle.
+Identité adaptée au modèle réellement disponible :
+- Base : avatar anime Virgil #43, morphologie anime standard.
+- Cheveux : coupe courte dégradée bleu/aqua.
+- Visage : regard anime calme et assuré ; expressions faciales fournies par le rig.
+- Tenue de base : t-shirt streetwear CULTure CULT.
+- Rôle narratif : combattant agile, tactique et protecteur, maître de la foudre.
+- Signature visuelle ajoutée au rendu : aura électrique bleu cyan, arcs lumineux et reflets froids.
+- Arme : aucune arme n'est incluse dans le modèle de base ; ne pas représenter de katana tant qu'un accessoire sous licence compatible n'a pas été ajouté.
+- Attaque ultime : **Éclair du Néant**.
 
-## Ce que le verrouillage fait — et ne fait pas
+## Varkhan — avatar Itzel #5459
 
-L'application injecte une consigne de continuité, un prompt négatif propre à chaque personnage et une empreinte SHA-256 des attributs canoniques dans le profil JSON. Cela rend les profils traçables et les prompts plus stricts.
+**Modèle source :** Itzel #5459, avatar anime avec casque démoniaque CC0 de Broadside2037.  
+**Fiche :** https://broadside2037.com/free-vrchat-avatars/anime-demon-helmet-itzel-5459
 
-Un prompt seul ne peut pas garantir une identité parfaite : le résultat dépend du modèle, de la graine, du workflow et des références visuelles. Pour une cohérence forte, utiliser une image de référence stable et les outils de référence du moteur IA.
+Identité adaptée au modèle réellement disponible :
+- Base : avatar anime Itzel #5459, morphologie anime standard.
+- Tête : casque 3D Skull Devil / démon, élément distinctif principal.
+- Tenue de base : hoodie Goblintown, masque/balaclava et éléments d'épaule à pointes.
+- Rôle narratif : antagoniste intimidant, seigneur des braises et des flammes.
+- Signature visuelle ajoutée au rendu : palette rouge sombre/cramoisie, flammes rouges, braises et reflets chauds.
+- Ne pas inventer de cheveux visibles ou d'armure intégrale absente du modèle.
+- Attaque ultime : **Annihilation Écarlate**.
+
+## Règles d'utilisation des modèles
+
+1. Télécharger les deux modèles depuis le pack officiel et conserver les fichiers originaux.
+2. Préférer GLB pour l'import direct dans Blender ; FBX est également fourni.
+3. Ne pas modifier les maillages de base dans le pipeline automatique ; appliquer les effets de couleur et d'énergie au rendu.
+4. Garder les modèles et leurs proportions identiques dans tous les plans.
+5. Les animations doivent être retargetées sur le squelette humanoïde ; vérifier chaque mouvement avant le rendu final.
+6. Les deux modèles du pack sont riggés mais sans animations incluses : importer des animations compatibles séparément.
+7. Le pack est annoncé CC0 1.0 ; conserver le README/licence livré avec les fichiers et vérifier la licence au moment du téléchargement.
+8. Ne pas réintroduire les anciens cheveux blancs, le manteau samouraï, le katana ou l'armure d'obsidienne : ces éléments ne correspondent pas aux modèles sélectionnés.
+
+## Continuité
+
+- Kaïro : Virgil #43, énergie bleue/cyan uniquement.
+- Varkhan : Itzel #5459, énergie rouge/cramoisie uniquement.
+- Kaïro reste à gauche et Varkhan à droite jusqu'au choc central.
+- Les effets d'énergie ne doivent pas altérer les textures ou la silhouette des modèles.
+- Les modèles externes ne sont pas inclus dans Git ; leurs chemins locaux sont référencés dans le catalogue d'assets.
