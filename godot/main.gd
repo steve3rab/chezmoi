@@ -97,11 +97,16 @@ func _play_first_animation(root: Node) -> void:
         var names := player.get_animation_list()
         if names.size() > 0:
             var preferred := ""
-            for clip in ["idle", "Idle", "mixamo.com", "walk", "Walk"]:
+            for clip in ["idle", "Idle", "Idle_01", "walk", "Walk", "run", "Run"]:
                 if names.has(clip):
                     preferred = clip
                     break
-            player.play(preferred if preferred != "" else names[0])
+            if preferred == "":
+                preferred = names[0]
+            var animation := player.get_animation(preferred)
+            if animation != null:
+                animation.loop_mode = Animation.LOOP_LINEAR
+            player.play(preferred)
         break
 
 func _add_placeholder(at: Vector3, tint: Color, message: String) -> void:
