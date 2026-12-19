@@ -31,7 +31,7 @@ Ce catalogue référence des modèles 3D existants retenus pour TITAN AI STUDIO.
 3. Placer les fichiers dans :
    - `assets/characters/Kairo/Virgil_43.glb`
    - `assets/characters/Varkhan/Itzel_5459.glb`
-4. Importer dans Blender et vérifier matériaux, squelette et expressions.
+4. Ouvrir les GLB directement dans Godot 4 et vérifier matériaux, squelette et expressions (aucun Blender requis).
 5. Conserver les notices de licence à côté des fichiers.
 6. Récupérer séparément des animations humanoïdes compatibles et vérifier leurs licences avant usage.
 
@@ -43,4 +43,4 @@ Ce catalogue référence des modèles 3D existants retenus pour TITAN AI STUDIO.
 - [ ] Scènes Blender automatisées.
 - [ ] Rendu local complet relié au bouton principal.
 
-Les fichiers modèles ne sont pas téléchargés automatiquement par le dépôt et ne doivent pas être copiés dans Git sans nécessité. Le pipeline actuel de génération d'images/voix n'est pas encore remplacé par le rendu 3D local.
+Les fichiers modèles ne sont pas téléchargés automatiquement par le dépôt et ne doivent pas être copiés dans Git sans nécessité. Voir aussi [ANIMATION_RETARGETING.md](./godot/ANIMATION_RETARGETING.md) pour le protocole de retargeting sans Blender. Le pipeline actuel de génération d'images/voix n'est pas encore remplacé par le rendu 3D local.
