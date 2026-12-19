@@ -16,6 +16,11 @@ Les modèles GLB ne sont pas redistribués dans Git. Après téléchargement dep
 - `assets/characters/Kairo/Virgil_43.glb`
 - `assets/characters/Varkhan/Itzel_5459.glb`
 
+## Animations 3D réutilisées
+La bibliothèque KinemIQ fournit 35 animations humanoïdes GLB annoncées CC0 1.0. Pour les récupérer automatiquement, exécuter `setup_animations.ps1`. Les fichiers sont installés dans `godot/assets/animations/`. Inventaire et licence : [godot/ANIMATIONS_LICENSE.md](./godot/ANIMATIONS_LICENSE.md).
+
+Ces clips utilisent le mannequin/squelette commun KinemIQ. Ils ne sont pas encore retargetés sur Virgil #43 et Itzel #5459 ; le visualiseur lit les animations intégrées aux modèles personnages quand elles existent.
+
 ## Moteur 3D sans Blender
 Le projet utilise Godot 4 et son import glTF/GLB natif. Aucun Blender n'est nécessaire. Le projet Godot charge les deux fichiers GLB, lit les animations intégrées si elles existent et ajoute un éclairage de scène avec les auras de couleur correspondantes. Godot est un moteur gratuit et open source.
 
