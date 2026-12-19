@@ -1,62 +1,64 @@
 # DOSSIER DE PRODUCTION — LE CHOC DES TITANS
-Version 1.0 · Préproduction · TITAN AI STUDIO
+Version 2.0 · Personnages fondés sur des modèles 3D CC0 existants · TITAN AI STUDIO
 
 ## Concept
-Un court-métrage manga vertical 9:16, fantasy d'action, centré sur le duel entre Kaïro, guerrier de la foudre céleste bleue, et Varkhan, roi des flammes rouges. Ton épique, dramatique et lisible. Le premier épisode installe la rivalité et se termine sur un suspense : aucun vainqueur n'est révélé.
+Un court-métrage d'action anime 3D vertical 9:16 centré sur le duel entre Kaïro, avatar anime agile associé à la foudre bleue, et Varkhan, avatar au casque démoniaque associé aux flammes rouges. L'épisode installe leur rivalité et se termine sans vainqueur.
+
+## Ressources personnages retenues
+Les personnages ne sont pas recréés de zéro. Ils utilisent deux modèles du pack 50 Free 3D Anime Characters de Broadside2037, annoncé sous licence CC0 1.0 :
+- Kaïro : Virgil #43 — https://broadside2037.com/vrchat-avatars/anime-blue-hair-virgil-43
+- Varkhan : Itzel #5459 — https://broadside2037.com/free-vrchat-avatars/anime-demon-helmet-itzel-5459
+- Pack et téléchargements : https://broadside2037.itch.io/free-3d-anime-characters
+
+Les modèles sont fournis en GLB, FBX et VRM. Ils sont humanoïdes, riggés et possèdent des expressions faciales. Les animations ne sont pas incluses dans le pack ; elles seront récupérées séparément et retargetées.
 
 ## Format cible
 - Master : 1080 × 1920, 9:16, 24 images/s.
 - Durée cible : 75 à 90 secondes.
 - Langue : français pour les dialogues et textes écran.
-- Style : animation manga 2D cinématique, encrage net, silhouettes lisibles, éclairage contrasté.
-- Structure : ouverture atmosphérique, montée de tension, échange, transformation, choc des ultimes, cliffhanger.
+- Style : animation anime 3D stylisée, personnages réutilisés, effets d'énergie et éclairage cinématique.
+- Structure : ouverture atmosphérique, montée de tension, échange, transformation visuelle, choc des ultimes, cliffhanger.
 
 ## Logline
-Dans une cité japonaise dévastée, Kaïro et Varkhan se retrouvent face à face. La foudre céleste bleue répond aux flammes écarlates ; leur affrontement menace d'engloutir le champ de bataille.
+Dans une cité futuriste ravagée, Kaïro et Varkhan se retrouvent face à face. La foudre cyan répond aux flammes cramoisies ; leur affrontement menace d'engloutir le champ de bataille.
 
-## Promesse narrative
-Un duel spectaculaire, mais surtout deux identités visuelles immédiatement reconnaissables. La scène doit toujours permettre de distinguer le bleu électrique de Kaïro du rouge incandescent de Varkhan.
-
-## Personnages canoniques
-### Kaïro
-- Guerrier de la foudre, 24 ans, athlétique.
-- Cheveux blancs argentés hérissés ; yeux bleu électrique.
-- Long manteau samouraï noir avec détails bleus et dorés ; katana dans le dos.
-- Aura : foudre céleste bleue.
+## Personnages canoniques adaptés aux ressources
+### Kaïro — Virgil #43
+- Avatar anime à cheveux bleu/aqua en coupe dégradée.
+- Morphologie anime standard ; visage expressif.
+- T-shirt streetwear CULTure CULT conservé comme tenue de base du modèle.
+- Rôle : combattant agile et tactique, maître de la foudre.
+- Aura : arcs électriques bleu cyan.
 - Ultime : « Éclair du Néant ».
-- Interdits : cheveux/yeux rouges, flammes rouges, armure d'obsidienne.
+- Aucun katana ou manteau samouraï dans le design de base.
 
-### Varkhan
-- Roi des flammes, 30 ans, puissant et imposant.
-- Cheveux rouge sombre ébouriffés ; yeux rouges incandescents.
-- Armure d'obsidienne noire aux accents cramoisis.
-- Aura : flammes destructrices rouges.
+### Varkhan — Itzel #5459
+- Avatar anime au casque démoniaque 3D Skull Devil.
+- Hoodie, masque/balaclava et éléments d'épaule à pointes conservés comme base.
+- Rôle : antagoniste intimidant, seigneur des flammes.
+- Aura : flammes rouges/cramoisies.
 - Ultime : « Annihilation Écarlate ».
-- Interdits : cheveux/yeux blancs ou bleus, foudre bleue, manteau samouraï.
-
-## Continuité
-1. Utiliser une image de référence approuvée par personnage comme référence de toutes les prises.
-2. Conserver modèle, LoRA éventuelle, ratio, style et paramètres entre les plans d'un même personnage.
-3. Enregistrer prompt positif, prompt négatif, graine et version du modèle avec chaque image.
-4. Ne jamais inverser les couleurs d'aura.
-5. Les blessures, poussières et dommages de costume progressent ; ils ne disparaissent pas entre deux plans consécutifs.
-6. Pas de texte généré dans les images : titres et sous-titres seront ajoutés au montage.
+- Ne pas inventer de cheveux visibles ni d'armure intégrale absente du modèle.
 
 ## Direction artistique
-- Décor : ancienne cité japonaise, rue pavée fissurée, torii brisé, façades bois/pierre, poussière et fumée.
-- Palette de décor : gris charbon, bleu nuit et braises discrètes.
-- Kaïro : accents bleus froids et reflets argent.
-- Varkhan : accents rouges chauds, braises et reflets cramoisis.
-- Caméra : plans larges pour la géographie, gros plans pour les émotions, mouvements courts et motivés pendant l'action.
-- Effets : éclairs ramifiés et rapides ; flammes épaisses et organiques. Garder les deux effets séparés jusqu'au choc final.
+- Décor : quartier urbain japonais-futuriste en ruines, néons cassés, chaussée fissurée, fumée et poussière.
+- Kaïro : éclairage bleu/cyan, éclairs ramifiés, reflets froids.
+- Varkhan : éclairage rouge/cramoisi, braises, chaleur et fumée.
+- Les modèles 3D doivent rester identiques d'un plan à l'autre ; effets et accessoires ne doivent pas déformer leur silhouette.
+- Caméra : plans larges pour la géographie, gros plans sur les expressions disponibles, mouvements motivés pendant l'action.
 
 ## Règles de mise en scène
 - Toujours établir où se trouve chaque combattant avant un échange rapide.
-- Une action majeure par plan ; éviter les poses impossibles ou les membres supplémentaires.
-- Maintenir l'axe gauche/droite : Kaïro à gauche, Varkhan à droite lors de la confrontation initiale.
-- Le katana reste dans le dos jusqu'à son dégainage explicite.
-- Varkhan ne brandit aucune arme dans cette version.
+- Une action majeure par plan ; retargeter uniquement des animations compatibles avec le rig.
+- Axe gauche/droite : Kaïro à gauche, Varkhan à droite lors de la confrontation initiale.
+- Ne pas ajouter d'arme non présente dans les assets validés.
 - Pas de vainqueur à la fin de l'épisode.
 
+## Continuité et licences
+- Réutiliser les fichiers maîtres Virgil #43 et Itzel #5459 dans chaque scène.
+- Conserver les licences et notices fournies avec les téléchargements.
+- Le pack sélectionné est annoncé CC0 1.0 ; les assets téléchargés ne sont pas committés dans ce dépôt.
+- Toute animation, musique, voix ou accessoire externe doit être vérifié séparément pour sa licence.
+
 ## Livrables de préproduction
-Voir SCRIPT_EPISODE_01.md, SHOT_LIST_EPISODE_01.md, VISUAL_PROMPTS_EPISODE_01.md, SOUND_AND_EDIT_PLAN.md et ASSET_CHECKLIST.md.
+Voir SCRIPT_EPISODE_01.md, SHOT_LIST_EPISODE_01.md, VISUAL_PROMPTS_EPISODE_01.md, SOUND_AND_EDIT_PLAN.md, ASSET_CHECKLIST.md et CHARACTER_ASSET_CATALOG.md.
