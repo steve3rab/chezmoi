@@ -14,6 +14,8 @@ Guide : [INSTALLATION.md](./INSTALLATION.md). Installation officielle : https://
 ## Fonctionnalités
 
 - Fiches de référence pour Kaïro et Varkhan.
+- Verrouillage de l'identité visuelle, empreinte SHA-256 et prompts négatifs anti-régression.
+- Guide de continuité des personnages dans [CHARACTER_CONSISTENCY.md](./CHARACTER_CONSISTENCY.md).
 - Création et export de prompts TXT et profils JSON.
 - Storyboard de six scènes.
 - Planches graphiques simples de référence via Pillow.
@@ -50,13 +52,13 @@ Configuration facultative :
 
 ```text
 .
-├── .github/workflows/tests.yml
 ├── tests/test_app.py
 ├── app.py
 ├── launch.bat
 ├── requirements.txt
 ├── README.md
-└── INSTALLATION.md
+├── INSTALLATION.md
+└── CHARACTER_CONSISTENCY.md
 ```
 
 Les fichiers générés sont stockés dans `outputs/`, qui n'est pas versionné.
