@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-"""Pipeline cloud TITAN : fal.ai (images), ElevenLabs (voix), FFmpeg (montage)."""
+"""Pipeline de production TITAN. Les personnages de référence sont les modèles CC0 Virgil #43 et Itzel #5459."""
 
 import os
 import re
@@ -69,9 +69,9 @@ def _generate_images(work_dir: Path, prompts: list[tuple[str, str]]) -> list[Pat
         "Original Japanese 2D anime cinematic film frame, premium hand-drawn animation, "
         "precise clean lineart, expressive faces, detailed fabric and armor, dramatic volumetric lighting, "
         "consistent anatomy, cinematic composition, vertical 9:16. "
-        "Kaïro: silver-white spiky hair, electric blue eyes, black samurai coat with blue and gold details, "
-        "blue lightning only. Varkhan: dark red hair, glowing red eyes, black obsidian armor with crimson accents, "
-        "red fire only. Preserve left/right geography and never mix character traits. No text, logo or watermark."
+        "Kaïro uses the existing Broadside Virgil #43 anime avatar: blue/aqua fade haircut, original anime face and CULTure CULT streetwear T-shirt; add blue-cyan lightning only. "
+        "Varkhan uses the existing Broadside Itzel #5459 anime avatar: Skull Devil demon helmet, original hoodie, face covering and spiked shoulder details; add crimson-red fire only. "
+        "Do not invent a samurai coat, katana, white hair, obsidian full armor or visible hair under the demon helmet. Preserve left/right geography and never mix character traits. No text, logo or watermark."
     )
     for shot_id, shot_prompt in prompts:
         prompt = f"{global_style} Shot {shot_id}: {shot_prompt}"
