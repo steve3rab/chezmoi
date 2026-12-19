@@ -1,17 +1,18 @@
 extends Node3D
 
-# Godot loads GLB/glTF directly; Blender is not required.
 const KAIRO_MODEL := "res://assets/characters/Kairo/Virgil_43.glb"
 const VARKHAN_MODEL := "res://assets/characters/Varkhan/Itzel_5459.glb"
 
 var status_label: Label
 var animation_players: Array[AnimationPlayer] = []
+var character_status: Dictionary = {}
 
 func _ready() -> void:
     _build_stage()
     _build_ui()
     _load_character(KAIRO_MODEL, Vector3(-1.35, 0.0, 0.0), Color(0.10, 0.75, 1.0), "KAIRO")
     _load_character(VARKHAN_MODEL, Vector3(1.35, 0.0, 0.0), Color(1.0, 0.12, 0.06), "VARKHAN")
+    _refresh_status()
 
 func _build_stage() -> void:
     var world := WorldEnvironment.new()
@@ -53,31 +54,36 @@ func _build_ui() -> void:
     panel.anchor_left = 0.04
     panel.anchor_right = 0.96
     panel.anchor_top = 0.02
-    panel.anchor_bottom = 0.11
+    panel.anchor_bottom = 0.16
     layer.add_child(panel)
     var label := Label.new()
-    label.text = "TITAN AI STUDIO  |  MOTEUR 3D LOCAL GODOT\nKaïro : foudre cyan   •   Varkhan : flammes cramoisies"
+    label.name = "StatusLabel"
+    label.text = "TITAN AI STUDIO | APERÇU 3D\nChargement des personnages et de leurs clips..."
     label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     panel.add_child(label)
+    status_label = label
 
 func _load_character(path: String, position_3d: Vector3, aura: Color, character_name: String) -> void:
     if not ResourceLoader.exists(path):
-        push_warning("%s absent : télécharge le modèle et place-le ici : %s" % [character_name, path])
+        push_warning("%s absent : %s" % [character_name, path])
         _add_placeholder(position_3d, aura, character_name + " — MODÈLE À INSTALLER")
+        character_status[character_name] = "modèle absent"
         return
 
     var packed := load(path) as PackedScene
     if packed == null:
         push_error("Le fichier GLB de %s n'a pas pu être importé." % character_name)
+        character_status[character_name] = "erreur d'import"
         return
 
     var actor := packed.instantiate()
     actor.position = position_3d
-    actor.scale = Vector3.ONE * 1.0
     add_child(actor)
     _apply_aura(actor, aura)
-    _play_first_animation(actor)
+    var clips := _play_available_animations(actor)
+    character_status[character_name] = "%d clip(s) embarqué(s)" % clips
 
 func _apply_aura(root: Node, aura: Color) -> void:
     var light := OmniLight3D.new()
@@ -87,27 +93,37 @@ func _apply_aura(root: Node, aura: Color) -> void:
     light.position = Vector3(0, 1.5, 0)
     root.add_child(light)
 
-func _play_first_animation(root: Node) -> void:
+func _play_available_animations(root: Node) -> int:
     var players := root.find_children("*", "AnimationPlayer", true, false)
+    var total_clips := 0
     for candidate in players:
         var player := candidate as AnimationPlayer
         if player == null:
             continue
         animation_players.append(player)
         var names := player.get_animation_list()
-        if names.size() > 0:
-            var preferred := ""
-            for clip in ["idle", "Idle", "Idle_01", "walk", "Walk", "run", "Run"]:
-                if names.has(clip):
-                    preferred = clip
-                    break
-            if preferred == "":
-                preferred = names[0]
-            var animation := player.get_animation(preferred)
-            if animation != null:
-                animation.loop_mode = Animation.LOOP_LINEAR
-            player.play(preferred)
-        break
+        total_clips += names.size()
+        if names.is_empty():
+            continue
+        var selected := ""
+        for clip in ["idle", "Idle", "Idle_01", "mixamo.com", "walk", "Walk", "run", "Run"]:
+            if names.has(clip):
+                selected = clip
+                break
+        if selected.is_empty():
+            selected = names[0]
+        var animation := player.get_animation(selected)
+        if animation != null and animation.loop_mode == Animation.LOOP_NONE:
+            animation.loop_mode = Animation.LOOP_LINEAR
+        player.play(selected)
+    return total_clips
+
+func _refresh_status() -> void:
+    if status_label == null:
+        return
+    var kairo := str(character_status.get("KAIRO", "en attente"))
+    var varkhan := str(character_status.get("VARKHAN", "en attente"))
+    status_label.text = "TITAN AI STUDIO | APERÇU 3D\nKaïro : %s   •   Varkhan : %s" % [kairo, varkhan]
 
 func _add_placeholder(at: Vector3, tint: Color, message: String) -> void:
     var body := MeshInstance3D.new()
