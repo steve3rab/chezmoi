@@ -3,29 +3,46 @@
 ## Prérequis
 
 - Windows 10 ou 11.
-- Python 3.11 ou 3.12 en version 64 bits.
+- **Python 3.15.3 en version 64 bits**.
+- Python Install Manager / commande `py`.
 - Connexion Internet lors de la première installation.
+
+Téléchargement officiel : https://www.python.org/downloads/release/python-3153/
+
+Après installation, vérifie la version dans CMD :
+
+```bat
+py -3.15 --version
+```
+
+Elle doit afficher `Python 3.15.3`. Si nécessaire, avec Python Install Manager :
+
+```bat
+py install 3.15.3
+```
 
 ## Lancement recommandé
 
 1. Télécharge ou clone le dépôt.
 2. Double-clique sur `launch.bat`.
-3. Le script crée `.venv`, installe les dépendances et démarre l'application.
+3. Le script vérifie la version exacte, crée ou recrée `.venv` si nécessaire, installe les dépendances et démarre l'application.
 4. Ouvre http://127.0.0.1:7861.
 
-Le script ne modifie pas l'installation Python globale. Il vérifie les erreurs d'installation avant de démarrer.
+L'environnement virtuel du projet est isolé de l'installation Python globale. Si tu changes de version Python, le lanceur reconstruit automatiquement `.venv`.
 
 ## Installation manuelle
 
 Dans CMD, à la racine du dépôt :
 
 ```bat
-py -3 -m venv .venv
+py -3.15 -m venv .venv
 .venv\Scripts\activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python app.py
 ```
+
+Vérifie que `.venv` utilise bien Python 3.15.3 avant d'installer les dépendances.
 
 ## ComfyUI
 
@@ -44,11 +61,12 @@ python -m unittest discover -s tests -v
 python -m compileall -q app.py tests
 ```
 
-Les mêmes contrôles sont exécutés automatiquement par GitHub Actions à chaque push et pull request.
+Les mêmes contrôles sont exécutés automatiquement par GitHub Actions sous Python 3.15.3.
 
 ## Dépannage
 
-- **Python introuvable :** installe Python 3.11/3.12 64 bits et coche l'option d'ajout au PATH.
+- **Python 3.15.3 introuvable :** installe-le depuis le lien officiel ci-dessus ou exécute `py install 3.15.3`, puis relance.
+- **L'environnement virtuel est ancien :** `launch.bat` détecte une version différente et recrée `.venv`.
 - **Installation interrompue :** relance `launch.bat`; lis la première erreur affichée. Vérifie Internet et l'espace disque.
 - **Port 7861 occupé :** ferme l'autre application ou définis `TITAN_PORT` avec un autre port.
 - **ComfyUI hors ligne :** démarre-le et vérifie l'URL configurée.
