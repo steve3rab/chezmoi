@@ -13,9 +13,7 @@ TITAN AI STUDIO utilise **Godot 4.x** pour charger les personnages 3D. Il n'est 
 2. Lancer `launch_godot.bat` ou ouvrir le dossier `godot/` dans Godot.
 3. Télécharger le pack de personnages depuis https://broadside2037.itch.io/free-3d-anime-characters.
 4. Extraire les modèles Virgil #43 et Itzel #5459 au format GLB.
-5. Les placer exactement ici :
-   - `assets/characters/Kairo/Virgil_43.glb`
-   - `assets/characters/Varkhan/Itzel_5459.glb`
+5. Exécuter `setup_characters.ps1` et sélectionner le GLB de Virgil puis celui d'Itzel. Le script les copie dans les bons dossiers Godot.
 6. Relancer `launch_godot.bat`. Godot importe directement les fichiers GLB et affiche les modèles dans la scène.
 
 Le pack annonce une licence CC0 1.0, des rigs humanoïdes et des expressions faciales ; les animations ne sont pas incluses. Conserver le fichier de licence du pack. Voir [CHARACTER_ASSET_CATALOG.md](./CHARACTER_ASSET_CATALOG.md).
