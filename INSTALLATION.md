@@ -16,7 +16,7 @@ py -3.15 --version
 py -3.15 -c "import struct,platform; print(platform.machine(), struct.calcsize('P')*8, 'bits')"
 ```
 
-La première commande doit afficher `Python 3.15.3` et la seconde `64 bits`. Les paquets scientifiques requis, dont Pandas, ne sont pas disponibles pour toutes les architectures Python. Si nécessaire, installe Python 3.15.3 Windows 64 bits depuis le lien officiel ou utilise `py install 3.15.3` avec le Python Install Manager.
+La première commande doit afficher `Python 3.15.3` et la seconde `64 bits`.
 
 ## Lancement recommandé
 
@@ -25,7 +25,7 @@ La première commande doit afficher `Python 3.15.3` et la seconde `64 bits`. Les
 3. Le script vérifie la version exacte et l'architecture 64 bits, crée ou recrée `.venv` si nécessaire, met pip à jour, installe les dépendances en privilégiant les roues binaires et démarre l'application.
 4. Ouvre http://127.0.0.1:7861.
 
-L'environnement virtuel du projet est isolé de l'installation Python globale. Si tu changes de version Python ou d'architecture, le lanceur reconstruit automatiquement `.venv`.
+Le projet utilise Gradio 6.x et Pandas 3.x : Gradio 5 imposait `pandas<3`, incompatible avec le choix de Pandas 3 pour Python 3.15. Gradio 6 accepte Pandas jusqu'à la version 4.
 
 ## Installation manuelle
 
@@ -61,15 +61,14 @@ python -m compileall -q app.py tests
 ## Dépannage
 
 - **Python 3.15.3 introuvable :** installe-le depuis le lien officiel ci-dessus ou exécute `py install 3.15.3`, puis relance.
-- **Erreur `No matching distribution found for pandas` ou `ResolutionImpossible` :** vérifie que Python 3.15.3 est bien en 64 bits avec la commande de diagnostic ci-dessus. Supprime ensuite l'environnement virtuel pour repartir proprement :
+- **Erreur `No matching distribution found for pandas` :** vérifie que Python 3.15.3 est bien en 64 bits. Vérifie également que le fichier `requirements.txt` contient `gradio>=6.34,<7.0` et `pandas>=3.0.6,<4.0`. Supprime ensuite l'environnement virtuel pour repartir proprement :
 
   ```bat
   rmdir /s /q .venv
   launch.bat
   ```
 
-  Si l'erreur persiste, copie le résultat des deux commandes de diagnostic ainsi que les lignes précédant `ResolutionImpossible`.
-- **L'environnement virtuel est ancien :** `launch.bat` détecte une version ou architecture différente et recrée `.venv`.
+- **L'environnement virtuel est ancien :** supprime `.venv` puis relance `launch.bat`.
 - **Installation interrompue :** relance `launch.bat`; lis la première erreur affichée. Vérifie Internet et l'espace disque.
 - **Port 7861 occupé :** ferme l'autre application ou définis `TITAN_PORT` avec un autre port.
 - **ComfyUI hors ligne :** démarre-le et vérifie l'URL configurée.
