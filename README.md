@@ -13,11 +13,11 @@ Guide : [INSTALLATION.md](./INSTALLATION.md). Installation officielle : https://
 
 ## Fonctionnalités
 
-- Un seul bouton assemble automatiquement le pack complet de préproduction en ZIP.
-- Scénario, dialogues, bible de production et continuité des personnages.
-- Découpage technique des 20 plans et prompts visuels prêts à utiliser.
-- Profils JSON et prompts positifs/négatifs verrouillés pour Kaïro et Varkhan.
-- Plan sonore, consignes de montage et checklist de production.
+- Un seul bouton orchestre la production cloud de l'épisode.
+- Génération des images des plans par fal.ai (modèle configurable).
+- Génération de deux voix distinctes par ElevenLabs (identifiants de voix configurables).
+- Assemblage automatique d'un MP4 vertical avec zooms, images et dialogues via FFmpeg.
+- Scénario, découpage, prompts et continuité des personnages conservés dans le dépôt.
 
 ## Personnages
 
@@ -27,9 +27,9 @@ Guide : [INSTALLATION.md](./INSTALLATION.md). Installation officielle : https://
 
 ## État réel des capacités
 
-L'application prépare les prompts, profils et storyboards. Les planches locales sont des schémas graphiques, pas des illustrations générées par IA. La génération d'images nécessite ComfyUI, un modèle compatible et un workflow API configurés séparément. La génération vidéo n'est pas implémentée.
+La production utilise des services cloud et ne dépend pas de la puissance du GPU local. L'export actuel fabrique un montage MP4 à partir des images fixes générées, avec un léger mouvement de caméra et les dialogues audio. Il ne génère pas encore de véritables séquences animées image-par-image ni de musique originale. Les appels aux API sont payants selon les tarifs et quotas de chaque fournisseur.
 
-Avec 8 Go de RAM et un GPU intégré, la génération locale par diffusion sera très limitée.
+Prérequis de production : une clé fal.ai, une clé ElevenLabs, un identifiant de voix pour Kaïro, un identifiant de voix pour Varkhan et FFmpeg installé localement. Voir la section Configuration cloud dans INSTALLATION.md.
 
 ## Fiabilité et sécurité
 
@@ -41,7 +41,12 @@ Avec 8 Go de RAM et un GPU intégré, la génération locale par diffusion sera 
 - Tests unitaires exécutables localement avec `python -m unittest discover -s tests -v`.
 
 Configuration facultative :
-- `TITAN_COMFYUI_URL` : URL racine de ComfyUI (défaut `http://127.0.0.1:8188`).
+- `FAL_KEY` : clé API fal.ai.
+- `TITAN_FAL_IMAGE_MODEL` : modèle image (défaut `fal-ai/flux/schnell`).
+- `ELEVENLABS_API_KEY` : clé API ElevenLabs.
+- `TITAN_KAIRO_VOICE_ID` et `TITAN_VARKHAN_VOICE_ID` : identifiants des deux voix.
+- `TITAN_ELEVENLABS_MODEL` : modèle vocal (défaut `eleven_multilingual_v2`).
+- `TITAN_FFMPEG` : exécutable FFmpeg (défaut `ffmpeg`).
 - `TITAN_HOST` : adresse d'écoute de l'interface (défaut `127.0.0.1`).
 - `TITAN_PORT` : port de l'interface (défaut `7861`).
 - `TITAN_LOG_LEVEL` : niveau de journalisation (défaut `INFO`).
