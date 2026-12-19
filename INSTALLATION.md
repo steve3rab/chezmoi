@@ -1,56 +1,60 @@
-# Installer TITAN AI STUDIO sous Windows
-
-Tous les fichiers nécessaires sont directement à la racine du dépôt.
+# Installation et dépannage — TITAN AI STUDIO
 
 ## Prérequis
 
-- Windows 10 ou Windows 11.
+- Windows 10 ou 11.
 - Python 3.11 ou 3.12 en version 64 bits.
 - Connexion Internet lors de la première installation.
-- 8 Go de RAM suffisent pour l'interface et les outils légers, mais pas pour garantir une génération d'images IA locale.
 
-## Installation en un clic
+## Lancement recommandé
 
 1. Télécharge ou clone le dépôt.
 2. Double-clique sur `launch.bat`.
-3. Le script crée l'environnement Python `.venv`, installe les dépendances et démarre l'application.
-4. Ouvre http://127.0.0.1:7861 dans ton navigateur.
+3. Le script crée `.venv`, installe les dépendances et démarre l'application.
+4. Ouvre http://127.0.0.1:7861.
 
-Si Windows ne trouve pas Python, installe-le depuis https://www.python.org/downloads/windows/ en cochant **Add Python to PATH**, puis ferme et rouvre ta session de terminal.
+Le script ne modifie pas l'installation Python globale. Il vérifie les erreurs d'installation avant de démarrer.
 
 ## Installation manuelle
 
-Ouvre CMD dans le dossier du dépôt, puis exécute :
+Dans CMD, à la racine du dépôt :
 
 ```bat
 py -3 -m venv .venv
 .venv\Scripts\activate
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-## Fonctions disponibles
+## ComfyUI
 
-- Fiches Kaïro et Varkhan.
-- Prompts et profils JSON exportables.
-- Storyboard de six scènes.
-- Cartes graphiques simples de référence.
-- Connexion facultative à ComfyUI et envoi d'un workflow API JSON fourni.
+Installe ComfyUI séparément, télécharge un checkpoint compatible et configure un workflow exporté au format API JSON. Par défaut, l'application contacte `http://127.0.0.1:8188`.
 
-Les fichiers créés sont enregistrés dans `outputs/` à la racine.
+Pour utiliser une autre adresse racine HTTP(S), définis `TITAN_COMFYUI_URL` avant de lancer l'application. L'adresse ne doit contenir ni identifiants, ni chemin, ni paramètres.
 
-## Génération d'images et de vidéos : limites
+Les workflows sont limités à 2 Mo et les requêtes réseau ont un délai maximal. N'expose pas ComfyUI ou l'interface sur Internet sans protection adaptée.
 
-L'application ne contient pas de modèle IA et ne réalise pas encore de génération text-to-image autonome. Les cartes produites localement sont des schémas graphiques de référence, pas des illustrations de diffusion.
+## Tests
 
-Pour générer de vraies images, il faut installer ComfyUI séparément, télécharger un modèle compatible et configurer un workflow API. L'application peut transmettre ce workflow à ComfyUI lorsqu'il est lancé sur `http://127.0.0.1:8188`.
+Avec les dépendances installées :
 
-La génération vidéo n'est pas implémentée dans cette version. Avec 8 Go de RAM et un GPU intégré, les modèles de diffusion seront généralement très lents ou impossibles à exécuter.
+```bat
+python -m unittest discover -s tests -v
+python -m compileall -q app.py tests
+```
+
+Les mêmes contrôles sont exécutés automatiquement par GitHub Actions à chaque push et pull request.
 
 ## Dépannage
 
-- **Python introuvable :** réinstaller Python 3.11/3.12 en activant l'option PATH.
-- **Port 7861 déjà utilisé :** fermer l'autre application qui utilise ce port.
-- **ComfyUI hors ligne :** vérifier qu'il est démarré sur `http://127.0.0.1:8188`.
-- **Erreur de workflow :** vérifier qu'il s'agit d'un workflow au format API ComfyUI et que les modèles référencés sont installés.
+- **Python introuvable :** installe Python 3.11/3.12 64 bits et coche l'option d'ajout au PATH.
+- **Installation interrompue :** relance `launch.bat`; lis la première erreur affichée. Vérifie Internet et l'espace disque.
+- **Port 7861 occupé :** ferme l'autre application ou définis `TITAN_PORT` avec un autre port.
+- **ComfyUI hors ligne :** démarre-le et vérifie l'URL configurée.
+- **Workflow refusé :** exporte le workflow depuis l'interface ComfyUI en mode API et vérifie que tous les modèles référencés sont installés.
+- **Dossier outputs inaccessible :** vérifie les droits d'écriture du dossier du projet.
+
+## Limites fonctionnelles
+
+L'application n'embarque aucun modèle IA. Les planches graphiques générées par Pillow ne sont pas des images IA. La génération d'images est déléguée à ComfyUI lorsque celui-ci est installé et configuré. La génération vidéo n'est pas encore disponible.
