@@ -373,8 +373,8 @@ def build_ui():
     with gr.Blocks(title="TITAN AI STUDIO", theme=gr.themes.Soft()) as demo:
         gr.Markdown(
             "# ⚡ TITAN AI STUDIO — LE CHOC DES TITANS\n"
-            "### Préparation automatique du film\n"
-            "Un clic. Le dossier complet de production est assemblé automatiquement."
+            "### Fabrication automatique de l’épisode\n"
+            "Un clic. L’agent génère les images, les voix et le montage vidéo."
         )
         create_button = gr.Button("⚡ FABRIQUER L’ÉPISODE AUTOMATIQUEMENT", variant="primary", size="lg")
         status = gr.Markdown("Prêt à fabriquer l’épisode 1. Configure les clés API et FFmpeg avant le lancement.")
