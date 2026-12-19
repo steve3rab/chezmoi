@@ -61,7 +61,7 @@ python -m unittest discover -s tests -v
 python -m compileall -q app.py tests
 ```
 
-Les mêmes contrôles sont exécutés automatiquement par GitHub Actions sous Python 3.15.3.
+
 
 ## Dépannage
 
