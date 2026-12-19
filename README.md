@@ -13,8 +13,10 @@ Studio local de préproduction et de création du court-métrage *Le Choc des Ti
 - Catalogue et licences : [CHARACTER_ASSET_CATALOG.md](./CHARACTER_ASSET_CATALOG.md).
 
 Les modèles GLB ne sont pas redistribués dans Git. Après téléchargement depuis le pack référencé, placer :
-- `assets/characters/Kairo/Virgil_43.glb`
-- `assets/characters/Varkhan/Itzel_5459.glb`
+- `godot/assets/characters/Kairo/Virgil_43.glb`
+- `godot/assets/characters/Varkhan/Itzel_5459.glb`
+
+Pour éviter de déplacer les fichiers manuellement, exécuter `setup_characters.ps1` et sélectionner successivement les deux GLB téléchargés.
 
 ## Animations 3D réutilisées
 La bibliothèque KinemIQ fournit 35 animations humanoïdes GLB annoncées CC0 1.0. Pour les récupérer automatiquement, exécuter `setup_animations.ps1`. Les fichiers sont installés dans `godot/assets/animations/`. Inventaire et licence : [godot/ANIMATIONS_LICENSE.md](./godot/ANIMATIONS_LICENSE.md).
