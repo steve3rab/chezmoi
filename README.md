@@ -21,6 +21,13 @@ La bibliothèque KinemIQ fournit 35 animations humanoïdes GLB annoncées CC0 1.
 
 Ces clips utilisent le mannequin/squelette commun KinemIQ. Ils ne sont pas encore retargetés sur Virgil #43 et Itzel #5459 ; le visualiseur lit les animations intégrées aux modèles personnages quand elles existent.
 
+## Préparation animation sans Blender
+- Télécharger et vérifier la bibliothèque de 35 clips GLB CC0 : `setup_animations.ps1`.
+- Inspecter les clips et les rigs : `python tools/inspect_glb_animations.py`.
+- Protocole de retargeting Godot : [godot/ANIMATION_RETARGETING.md](./godot/ANIMATION_RETARGETING.md).
+
+Le dépôt prépare la récupération et l'audit des animations ; leur retargeting sur les avatars reste à valider après téléchargement des modèles.
+
 ## Moteur 3D sans Blender
 Le projet utilise Godot 4 et son import glTF/GLB natif. Aucun Blender n'est nécessaire. Le projet Godot charge les deux fichiers GLB, lit les animations intégrées si elles existent et ajoute un éclairage de scène avec les auras de couleur correspondantes. Godot est un moteur gratuit et open source.
 
