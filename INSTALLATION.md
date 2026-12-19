@@ -25,7 +25,7 @@ La première commande doit afficher `Python 3.15.3` et la seconde `64 bits`.
 3. Le script vérifie la version exacte et l'architecture 64 bits, crée ou recrée `.venv` si nécessaire, met pip à jour, installe les dépendances en privilégiant les roues binaires et démarre l'application.
 4. Ouvre http://127.0.0.1:7861.
 
-Le projet utilise Gradio 6.x et Pandas 3.x. Pillow est fixé à la version 13.x, qui prend officiellement en charge Python 3.15 et fournit des binaires Windows. Cela évite de tenter une compilation locale nécessitant notamment les bibliothèques zlib.
+Le projet utilise Gradio 6.x, Pandas 3.x, Pillow 13.x et fal-client. Les images et les voix sont générées dans le cloud ; FFmpeg effectue le montage vidéo local.
 
 ## Installation manuelle
 
@@ -40,6 +40,26 @@ python app.py
 ```
 
 Vérifie que `.venv` utilise bien Python 3.15.3 en 64 bits avant d'installer les dépendances.
+
+## Configuration cloud — obligatoire pour fabriquer un épisode
+
+1. Crée une clé API sur [fal.ai](https://fal.ai/) et une clé API sur [ElevenLabs](https://elevenlabs.io/).
+2. Dans ElevenLabs, choisis deux voix et copie leurs identifiants : une pour Kaïro, une pour Varkhan.
+3. Installe FFmpeg pour Windows et ajoute son dossier `bin` à la variable système `PATH`. Vérifie dans CMD avec `ffmpeg -version`.
+4. Définis les variables d'environnement Windows ci-dessous, puis ferme et relance TITAN AI STUDIO.
+
+Exemple dans PowerShell (remplace les valeurs par tes vraies clés et identifiants) :
+
+```powershell
+[Environment]::SetEnvironmentVariable("FAL_KEY", "TA_CLE_FAL", "User")
+[Environment]::SetEnvironmentVariable("ELEVENLABS_API_KEY", "TA_CLE_ELEVENLABS", "User")
+[Environment]::SetEnvironmentVariable("TITAN_KAIRO_VOICE_ID", "ID_VOIX_KAIRO", "User")
+[Environment]::SetEnvironmentVariable("TITAN_VARKHAN_VOICE_ID", "ID_VOIX_VARKHAN", "User")
+```
+
+Ferme puis rouvre le terminal et lance `launch.bat`. Les clés ne doivent jamais être ajoutées au dépôt GitHub. Le fichier `.env.example` est un modèle sans secret réel ; l'application lit les variables d'environnement Windows.
+
+Au clic, l'agent génère les images des plans via fal.ai, les dialogues via ElevenLabs, puis assemble un MP4 vertical avec FFmpeg. Les générations peuvent prendre du temps et sont facturées par les fournisseurs. L'export actuel est un montage d'images fixes avec mouvements de caméra et dialogues ; il ne s'agit pas encore d'une animation complète de personnages.
 
 ## ComfyUI
 
@@ -72,4 +92,4 @@ python -m compileall -q app.py tests
 
 ## Limites fonctionnelles
 
-L'application n'embarque aucun modèle IA. Les planches graphiques générées par Pillow ne sont pas des images IA. La génération d'images est déléguée à ComfyUI lorsque celui-ci est installé et configuré. La génération vidéo n'est pas encore disponible.
+L'application n'embarque aucun modèle IA. Elle appelle fal.ai et ElevenLabs avec tes clés API, puis utilise FFmpeg pour produire le MP4. Les images fixes sont animées par un léger mouvement de caméra ; la génération de véritables séquences vidéo reste une évolution future.
