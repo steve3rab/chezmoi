@@ -16,6 +16,8 @@ import gradio as gr
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
+from titan_agent import run_full_production
+
 APP_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = APP_DIR / "outputs"
 DEFAULT_COMFY_URL = "http://127.0.0.1:8188"
@@ -374,14 +376,13 @@ def build_ui():
             "### Préparation automatique du film\n"
             "Un clic. Le dossier complet de production est assemblé automatiquement."
         )
-        create_button = gr.Button("⚡ TOUT PRÉPARER AUTOMATIQUEMENT", variant="primary", size="lg")
-        status = gr.Markdown("Prêt à préparer l'épisode 1.")
-        archive = gr.File(label="Pack complet de préproduction")
-        create_button.click(create_complete_production, outputs=[archive, status])
+        create_button = gr.Button("⚡ FABRIQUER L’ÉPISODE AUTOMATIQUEMENT", variant="primary", size="lg")
+        status = gr.Markdown("Prêt à fabriquer l’épisode 1. Configure les clés API et FFmpeg avant le lancement.")
+        archive = gr.File(label="Épisode MP4 final")
+        create_button.click(run_full_production, outputs=[archive, status])
         gr.Markdown(
-            "Le pack contient le scénario, les 20 plans, les prompts visuels, les personnages verrouillés, "
-            "les dialogues, le plan sonore et les consignes de montage. "
-            "La génération des images/voix et la fabrication de la vidéo restent des étapes de création."
+            "Production cloud : images via fal.ai, voix via ElevenLabs et montage via FFmpeg. "
+            "Les clés API sont lues depuis les variables d’environnement et ne sont jamais intégrées au dépôt."
         )
     return demo
 
