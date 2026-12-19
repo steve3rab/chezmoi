@@ -25,7 +25,13 @@ Depuis le dossier du dépôt, exécuter dans PowerShell :
 ```powershell
 .\\setup_animations.ps1
 ```
-Le script télécharge la release GLB officielle de KinemIQ et extrait les fichiers dans `godot/assets/animations/`. Licence annoncée : CC0 1.0. Détails : [godot/ANIMATIONS_LICENSE.md](./godot/ANIMATIONS_LICENSE.md).
+Le script télécharge la release GLB officielle de KinemIQ, vérifie son SHA-256 et extrait les fichiers dans `godot/assets/animations/`. Licence annoncée : CC0 1.0. Détails : [godot/ANIMATIONS_LICENSE.md](./godot/ANIMATIONS_LICENSE.md).
+
+Après téléchargement, générer l'inventaire réel des clips et des os :
+```powershell
+python tools/inspect_glb_animations.py
+```
+Le rapport est écrit dans `godot/assets/animations/manifest.json`.
 
 Important : les animations fournies sont sur un mannequin humanoïde commun. Elles ne sont pas encore transférées automatiquement aux avatars Virgil et Itzel ; cela nécessite un retargeting propre à leurs squelettes.
 
