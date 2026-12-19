@@ -163,7 +163,7 @@ def run_full_production():
     silent_video = work_dir / "visuals.mp4"
     _run_ffmpeg([
         "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
-        "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,zoompan=z='min(zoom+0.0008,1.08)':d=96:s=1080x1920:fps=24,format=yuv420p",
+        "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,zoompan=z='min(zoom+0.0008,1.08)':d=1:s=1080x1920:fps=24,format=yuv420p",
         "-r", "24", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", str(silent_video),
     ])
     final_video = OUTPUT_DIR / "LE_CHOC_DES_TITANS_EPISODE_01.mp4"
