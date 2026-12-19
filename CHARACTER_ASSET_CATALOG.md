@@ -27,8 +27,8 @@ Ce catalogue référence des modèles 3D existants retenus pour TITAN AI STUDIO.
 
 ## Installation locale prévue
 1. Télécharger le pack depuis la page itch.io officielle.
-2. Exécuter `setup_characters.ps1` pour copier les deux fichiers GLB dans le projet Godot.
-3. Extraire uniquement Virgil #43 et Itzel #5459 en GLB ou FBX.
+2. Extraire uniquement Virgil #43 et Itzel #5459 au format GLB.
+3. Exécuter `setup_characters.ps1` et sélectionner successivement les deux fichiers.
 4. Vérifier les fichiers dans :
    - `godot/assets/characters/Kairo/Virgil_43.glb`
    - `godot/assets/characters/Varkhan/Itzel_5459.glb`
@@ -41,7 +41,7 @@ Ce catalogue référence des modèles 3D existants retenus pour TITAN AI STUDIO.
 - [x] Bible, scénario, découpage et prompts adaptés à leurs apparences.
 - [ ] Fichiers 3D téléchargés sur le PC de production.
 - [ ] Animations compatibles importées et retargetées.
-- [ ] Scènes Blender automatisées.
+- [ ] Scènes Godot et retargeting automatisés.
 - [ ] Rendu local complet relié au bouton principal.
 
 Les fichiers modèles ne sont pas téléchargés automatiquement par le dépôt et ne doivent pas être copiés dans Git sans nécessité. Voir aussi [ANIMATION_RETARGETING.md](./godot/ANIMATION_RETARGETING.md) pour le protocole de retargeting sans Blender. Le pipeline actuel de génération d'images/voix n'est pas encore remplacé par le rendu 3D local.
