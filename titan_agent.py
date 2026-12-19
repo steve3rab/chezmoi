@@ -78,7 +78,7 @@ def _generate_images(work_dir: Path, prompts: list[tuple[str, str]]) -> list[Pat
         try:
             result = fal_client.subscribe(
                 os.getenv("TITAN_FAL_IMAGE_MODEL", "fal-ai/flux/schnell"),
-                arguments={"prompt": prompt, "image_size": "portrait_4_3", "num_images": 1},
+                arguments={"prompt": prompt, "image_size": "portrait_16_9", "num_images": 1, "output_format": "png"},
             )
             images = result.get("images", []) if isinstance(result, dict) else []
             image_url = images[0].get("url") if images and isinstance(images[0], dict) else None
