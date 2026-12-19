@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import logging
 import os
 import re
@@ -100,6 +101,34 @@ def atomic_write(path: Path, content: str) -> None:
         raise gr.Error("Impossible d'enregistrer le fichier. Vérifie les droits et l'espace disque.") from None
 
 
+
+def canonical_fingerprint(name: str) -> str:
+    """Empreinte stable des attributs visuels canoniques du personnage."""
+    if name not in CHARACTERS:
+        raise gr.Error("Personnage inconnu.")
+    canonical = {key: CHARACTERS[name][key] for key in ("role", "age", "appearance", "power", "ultimate", "palette")}
+    payload = json.dumps(canonical, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def character_lock_text(name: str) -> str:
+    if name not in CHARACTERS:
+        raise gr.Error("Personnage inconnu.")
+    char = CHARACTERS[name]
+    return (f"IDENTITÉ VERROUILLÉE — {name}\nRôle : {char['role']}\nApparence canonique : {char['appearance']}\n"
+            f"Pouvoir : {char['power']}\nAttaque ultime : {char['ultimate']}\n"
+            f"Empreinte canonique : {canonical_fingerprint(name)[:16]}")
+
+
+def build_negative_prompt(name: str) -> str:
+    if name not in CHARACTERS:
+        raise gr.Error("Personnage inconnu.")
+    common = "different character, changed face, changed hairstyle, changed hair color, changed eye color, changed costume, missing signature accessories, inconsistent proportions, alternate outfit, text, watermark, logo, low quality, blurry face, extra limbs, extra fingers, deformed hands"
+    if name == "Kaïro":
+        return common + ", red hair, red eyes, red fire aura, obsidian armor"
+    return common + ", silver hair, white hair, blue eyes, blue lightning aura, samurai coat"
+
+
 def build_prompt(name: str, style: str, pose: str, extra: str) -> str:
     if name not in CHARACTERS:
         raise gr.Error("Personnage inconnu. Choisis Kaïro ou Varkhan.")
@@ -110,6 +139,7 @@ def build_prompt(name: str, style: str, pose: str, extra: str) -> str:
     return (
         f"Original Japanese anime character concept art, {char['role']}, {char['age']}. "
         f"{char['appearance']}. Power theme: {char['power']}. "
+        f"CHARACTER CONTINUITY LOCK: preserve this exact established identity in every image: face, hairstyle, hair color, eye color, body proportions, signature costume, accessories and color palette. Do not redesign, reinterpret, age-shift or swap traits. "
         f"Pose and expression: {pose}. Art direction: {style}. "
         f"Full body, clean readable silhouette, detailed face, consistent costume design, "
         f"studio anime key visual, strong composition, vertical 9:16. {extra}. "
@@ -175,7 +205,8 @@ def save_character_json(name: str, style: str, pose: str, extra: str):
         "pose": validate_text(pose, "Pose / expression", required=True),
         "extra_prompt": validate_text(extra, "Détails supplémentaires"),
         "positive_prompt": prompt,
-        "negative_prompt": "text, watermark, logo, low quality, blurry face, inconsistent costume, extra limbs, extra fingers, deformed hands",
+        "negative_prompt": build_negative_prompt(name),
+        "character_lock": {"enabled": True, "version": 1, "fingerprint_sha256": canonical_fingerprint(name), "canonical_identity": character_lock_text(name)},
         "aspect_ratio": "9:16",
     }
     path = ensure_output_dir() / f"{safe_name(name)}_profile_{uuid.uuid4().hex[:8]}.json"
@@ -270,13 +301,17 @@ def build_ui():
             with gr.Row():
                 with gr.Column():
                     character = gr.Dropdown(list(CHARACTERS), value="Kaïro", label="Personnage")
+                    lock_preview = gr.Textbox(label="Bible du personnage — identité verrouillée", value=character_lock_text("Kaïro"), lines=5, interactive=False)
+                    negative_preview = gr.Textbox(label="Prompt négatif anti-régression", value=build_negative_prompt("Kaïro"), lines=3, interactive=False)
+                    character.change(lambda name: (character_lock_text(name), build_negative_prompt(name)), inputs=character, outputs=[lock_preview, negative_preview])
                     art_style = gr.Textbox(label="Direction artistique", value="anime japonais 2D cinématique, fantasy sombre, encrage précis, éclairage dramatique, palette contrastée")
                     pose = gr.Textbox(label="Pose / expression", value="pose héroïque de trois-quarts, regard déterminé")
                     extra = gr.Textbox(label="Détails supplémentaires", value="décor minimal, silhouette lisible", lines=2)
                     generate = gr.Button("Créer la fiche de référence", variant="primary")
                 with gr.Column():
                     reference_image = gr.Image(label="Planche de référence locale", type="filepath")
-                    prompt_out = gr.Textbox(label="Prompt prêt à utiliser dans un modèle IA", lines=8)
+                    prompt_out = gr.Textbox(label="Prompt positif avec identité verrouillée", lines=10)
+                    gr.Markdown("Le verrouillage renforce la cohérence des prompts, mais ne garantit pas une identité pixel-identique : utilise aussi la même image de référence, le même modèle et une graine fixe dans ton moteur IA.")
                     prompt_file = gr.File(label="Prompt TXT")
                     profile_file = gr.File(label="Profil personnage JSON")
             generate.click(generate_character, [character, art_style, pose, extra], [reference_image, prompt_out, prompt_file, profile_file])
