@@ -38,7 +38,7 @@ Dans CMD, à la racine du dépôt :
 py -3.15 -m venv .venv
 .venv\Scripts\activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install --prefer-binary -r requirements.txt
 python app.py
 ```
 
