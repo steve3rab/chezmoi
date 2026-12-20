@@ -29,13 +29,13 @@ LOG = logging.getLogger("titan_ai_studio")
 CHARACTERS = {
     "Kaïro": {
         "role": "Guerrier de la foudre", "age": "24 ans",
-        "appearance": "jeune homme athlétique, cheveux blancs argentés en mèches hérissées, yeux bleu électrique, marques lumineuses en forme d'éclair sur les joues, long manteau de samouraï noir avec détails bleus et dorés, katana dans le dos",
+        "appearance": "avatar anime Virgil #43, cheveux bleu/aqua, visage anime expressif, t-shirt streetwear CULTure CULT ; conserver exactement le modèle GLB source",
         "power": "foudre céleste bleue", "ultimate": "Éclair du Néant",
         "palette": ["#101b2c", "#267bd6", "#d9efff"],
     },
     "Varkhan": {
         "role": "Roi des flammes", "age": "30 ans",
-        "appearance": "guerrier masculin puissant, longs cheveux rouge sombre ébouriffés, yeux rouge incandescent, marques démoniaques discrètes, armure d'obsidienne noire avec accents cramoisis, silhouette imposante",
+        "appearance": "avatar anime Golden #3866, casque Skull Devil et hoodie ; conserver exactement le modèle GLB source, sans ajouter d'accessoires absents",
         "power": "flammes destructrices rouges", "ultimate": "Annihilation Écarlate",
         "palette": ["#241015", "#aa2633", "#ffd0a1"],
     },
@@ -374,10 +374,10 @@ def build_ui():
         gr.Markdown(
             "# ⚡ TITAN AI STUDIO — LE CHOC DES TITANS\n"
             "### Fabrication automatique de l’épisode\n"
-            "Un clic. Godot met en scène les modèles 3D existants et FFmpeg assemble le rendu local."
+            "Un clic. Le studio prépare et vérifie les assets locaux, contrôle les animations, puis lance Godot et FFmpeg si les personnages peuvent réellement bouger."
         )
         create_button = gr.Button("⚡ FABRIQUER L’ÉPISODE AUTOMATIQUEMENT", variant="primary", size="lg")
-        status = gr.Markdown("Prêt. Installe Godot 4, les deux modèles 3D et FFmpeg avant le rendu local.")
+        status = gr.Markdown("Prêt. TITAN vérifie les modèles, récupère les animations libres et contrôle les rigs avant tout export.")
         archive = gr.File(label="Épisode MP4 final")
         create_button.click(run_full_production, outputs=[archive, status])
         gr.Markdown(
