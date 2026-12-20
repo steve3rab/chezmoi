@@ -152,10 +152,10 @@ func _attach_external_animations(actor: Node3D) -> int:
                 for candidate in names:
                     var lowered := candidate.to_lower()
                     if lowered.contains("idle") or lowered.contains("walk") or lowered.contains("run"):
-                        selected = key + "/" + candidate
+                        selected = candidate
                         break
                 if selected.is_empty():
-                    selected = key + "/" + names[0]
+                    selected = names[0]
                 if player.has_animation(selected):
                     player.play(selected)
     return total
