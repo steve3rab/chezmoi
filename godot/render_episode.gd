@@ -34,6 +34,11 @@ func _render_episode() -> void:
     await process_frame
     await process_frame
 
+    if not _has_playing_retarget(stage):
+        push_error("Aucune animation retargetée ne joue sur les avatars. Export annulé pour éviter un épisode figé.")
+        quit(4)
+        return
+
     var camera := _find_camera(stage)
     if camera == null:
         push_error("Caméra 3D introuvable dans la scène.")
@@ -84,3 +89,13 @@ func _find_camera(node: Node) -> Camera3D:
         if found != null:
             return found
     return null
+
+func _has_playing_retarget(node: Node) -> bool:
+    if node is AnimationPlayer:
+        var player := node as AnimationPlayer
+        if player.name == "TitanRetargetPlayer" and player.is_playing():
+            return true
+    for child in node.get_children():
+        if _has_playing_retarget(child):
+            return true
+    return false
