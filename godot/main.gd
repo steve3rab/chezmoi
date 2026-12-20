@@ -79,6 +79,7 @@ func _load_character(path: String, position_3d: Vector3, aura: Color, character_
         return
 
     var actor := packed.instantiate()
+    actor.name = character_name + "Actor"
     actor.position = position_3d
     add_child(actor)
     _apply_aura(actor, aura)
