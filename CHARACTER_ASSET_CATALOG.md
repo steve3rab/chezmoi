@@ -20,8 +20,8 @@ Ce catalogue référence des modèles 3D existants retenus pour TITAN AI STUDIO.
 
 ## Personnage 2 — Varkhan
 - Modèle : Golden #3866
-- Fiche directe : https://broadside2037.com/vrchat-avatars/anime-demon-helmet-golden-3866
-- Traits du modèle : casque Skull Devil, hoodie, masque/balaclava, épaules à pointes.
+- Fiche directe : https://broadside2037.com/vrchat-avatars/anime-skull-helmet-golden-3866
+- Traits du modèle : casque Skull Devil et hoodie.
 - Identité dans le film : antagoniste démoniaque, flammes rouge cramoisi.
 - Ultime : Annihilation Écarlate.
 
