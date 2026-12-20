@@ -6,7 +6,7 @@ if (-not (Test-Path $Downloads)) { $Downloads = Join-Path $env:USERPROFILE "Tél
 $SourceFolder = Join-Path $Downloads "anime\glb"
 $Targets = @(
     @{ Label = "Virgil #43 (Kaïro)"; Folder = "godot/assets/characters/Kairo"; Name = "Virgil_43.glb"; Tokens = @("virgil", "43") },
-    @{ Label = "Itzel #5459 (Varkhan)"; Folder = "godot/assets/characters/Varkhan"; Name = "Itzel_5459.glb"; Tokens = @("itzel", "5459") }
+    @{ Label = "Golden #3866 (Varkhan)"; Folder = "godot/assets/characters/Varkhan"; Name = "Golden_3866.glb"; Tokens = @("golden", "3866") }
 )
 foreach ($target in $Targets) {
     $source = $null
