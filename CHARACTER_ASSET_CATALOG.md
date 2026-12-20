@@ -19,19 +19,19 @@ Ce catalogue référence des modèles 3D existants retenus pour TITAN AI STUDIO.
 - Ultime : Éclair du Néant.
 
 ## Personnage 2 — Varkhan
-- Modèle : Itzel #5459
-- Fiche directe : https://broadside2037.com/free-vrchat-avatars/anime-demon-helmet-itzel-5459
+- Modèle : Golden #3866
+- Fiche directe : https://broadside2037.com/vrchat-avatars/anime-demon-helmet-golden-3866
 - Traits du modèle : casque Skull Devil, hoodie, masque/balaclava, épaules à pointes.
 - Identité dans le film : antagoniste démoniaque, flammes rouge cramoisi.
 - Ultime : Annihilation Écarlate.
 
 ## Installation locale prévue
 1. Télécharger le pack depuis la page itch.io officielle.
-2. Extraire uniquement Virgil #43 et Itzel #5459 au format GLB.
-3. Placer les deux fichiers dans `Téléchargements/anime/glb` (ou `Downloads/anime/glb`). Les noms doivent contenir `Virgil` et `43` pour Kaïro, `Itzel` et `5459` pour Varkhan. Sinon, exécuter `setup_characters.ps1` et les sélectionner manuellement.
+2. Extraire uniquement Virgil #43 et Golden #3866 au format GLB.
+3. Placer les deux fichiers dans `Téléchargements/anime/glb` (ou `Downloads/anime/glb`). Les noms doivent contenir `Virgil` et `43` pour Kaïro, `Golden` et `3866` pour Varkhan. Sinon, exécuter `setup_characters.ps1` et les sélectionner manuellement.
 4. Le script ou le lancement de production copie les fichiers dans :
    - `godot/assets/characters/Kairo/Virgil_43.glb`
-   - `godot/assets/characters/Varkhan/Itzel_5459.glb`
+   - `godot/assets/characters/Varkhan/Golden_3866.glb`
 5. Ouvrir les GLB directement dans Godot 4 et vérifier matériaux, squelette et expressions (aucun Blender requis).
 6. Conserver les notices de licence à côté des fichiers.
 7. Récupérer séparément des animations humanoïdes compatibles et vérifier leurs licences avant usage.
