@@ -8,7 +8,7 @@ Durée cible : 80 secondes · Vertical 9:16 · Dialogues français
 **Varkhan :** « Alors approche, guerrier de la foudre. »
 
 ## 00:10–00:22 — SCÈNE 2 : LA MONTÉE DE PUISSANCE
-**Image :** gros plan sur le visage de Virgil #43, arcs électriques cyan autour de sa main. Coupe sur le casque Skull Devil d'Itzel #5459 ; braises et flammes rouges montent derrière lui.
+**Image :** gros plan sur le visage de Virgil #43, arcs électriques cyan autour de sa main. Coupe sur le casque Skull Devil d'Golden #3866 ; braises et flammes rouges montent derrière lui.
 **Son :** impulsions électriques à gauche, grondement de braises à droite, basse qui monte.
 **Kaïro :** « La foudre ne tremble jamais. »
 **Varkhan :** « Le feu dévore même les dieux. »
