@@ -89,8 +89,9 @@ def main() -> int:
             if "golden_3866" in p: report["characters"]["Varkhan"] = item
         except Exception as exc:
             report.setdefault("errors", []).append({"file": str(path), "error": str(exc)})
-    report["ready_for_character_animation"] = all(
-        report["characters"].get(k, {}).get("animation_count", 0) > 0 for k in ("Kairo", "Varkhan"))
+    report["characters_have_skeletons"] = all(
+        bool(report["characters"].get(k, {}).get("skins")) for k in ("Kairo", "Varkhan"))
+    report["ready_for_character_animation"] = report["animation_library_clip_count"] > 0 and report["characters_have_skeletons"]
     output = ASSET_DIR / "asset_manifest.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
