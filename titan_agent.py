@@ -140,4 +140,4 @@ def run_full_production():
     _run([ffmpeg, "-y", "-framerate", "24", "-i", str(frames / "frame_%05d.png"),
           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "20",
           "-movflags", "+faststart", str(video)], "Encodage MP4 FFmpeg", 1800)
-    return str(video), "Épisode exporté. Les clips présents dans les deux avatars ont été détectés avant le rendu."
+    return str(video), "Épisode exporté après vérification des animations retargetées sur les deux avatars."
