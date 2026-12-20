@@ -3,7 +3,7 @@ Utiliser les modèles 3D locaux validés, et non redessiner les personnages par 
 
 ## Références de modèles obligatoires
 - Kaïro : Virgil #43, Broadside2037 CC0 — https://broadside2037.com/vrchat-avatars/anime-blue-hair-virgil-43
-- Varkhan : Golden #3866, Broadside2037 CC0 — https://broadside2037.com/vrchat-avatars/anime-demon-helmet-golden-3866
+- Varkhan : Golden #3866, Broadside2037 CC0 — https://broadside2037.com/vrchat-avatars/anime-skull-helmet-golden-3866
 - Pack GLB/FBX/VRM : https://broadside2037.itch.io/free-3d-anime-characters
 
 ## Style global
@@ -14,7 +14,7 @@ Stylized 3D anime cinematic film frame, reuse the exact imported rigged characte
 Use the exact Virgil #43 model. Preserve its blue/aqua fade haircut, anime face, standard proportions and CULTure CULT streetwear T-shirt. Add only blue-cyan lightning effects, cool rim light and subtle electric particles. Do not replace the model's hair, face or outfit. No katana or samurai coat.
 
 ### Varkhan — modèle Golden #3866
-Use the exact Golden #3866 model. Preserve its Skull Devil demon helmet, hoodie, face covering, spiked shoulder details, original face/body proportions and textures. Add only crimson-red fire effects, ember particles and warm rim light. Do not remove or redesign the demon helmet or invent visible hair or full plate armor.
+Use the exact Golden #3866 model. Preserve its Skull Devil demon helmet, hoodie, original face/body proportions and textures. Add only crimson-red fire effects, ember particles and warm rim light. Do not remove or redesign the demon helmet or invent visible hair or full plate armor.
 
 ## Négatif global
 different model, changed face, changed proportions, replacement outfit, changed helmet, missing helmet, invented hair, invented weapon, samurai armor, photorealistic human, extra limbs, extra fingers, deformed hands, duplicate character, text, letters, logo, watermark.
@@ -27,7 +27,7 @@ A deserted futuristic Japanese urban street after a cataclysm, broken neon signs
 Place the exact Virgil #43 model on the LEFT side of the ruined street, three-quarter full shot, original blue/aqua hair and streetwear T-shirt unchanged, calm determined expression, blue-cyan sparks only.
 
 ### P03 — Varkhan
-Place the exact Golden #3866 model on the RIGHT side of the same street, demon skull helmet and original hoodie/spiked details unchanged, imposing stance, restrained red embers only.
+Place the exact Golden #3866 model on the RIGHT side of the same street, demon skull helmet and original hoodie unchanged, imposing stance, restrained red embers only.
 
 ### P04 — Regard de Kaïro
 Close-up using Virgil #43's original face and expressions, cool cyan lightning reflected in the eyes, preserve the original model exactly.
@@ -63,7 +63,7 @@ Close-up of Golden #3866's demon helmet, use an appropriate original face/expres
 Heroic close shot, Virgil #43 gathers concentrated celestial blue lightning around one raised hand, original outfit and model unchanged.
 
 ### P15 — Ultime de Varkhan
-Heroic close shot, Golden #3866 gathers a massive crimson-red fire sphere, preserve Skull Devil helmet and spiked shoulder details.
+Heroic close shot, Golden #3866 gathers a massive crimson-red fire sphere, preserve Skull Devil helmet and hoodie.
 
 ### P16 — Départ simultané
 Centered symmetrical composition, Kaïro on left launches a focused blue lightning beam, Varkhan on right launches a dense crimson fire blast, both attacks move toward center.
