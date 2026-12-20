@@ -54,21 +54,20 @@ def _find_ffmpeg() -> str | None:
 def _find_godot() -> str | None:
     program_files = Path(os.getenv("ProgramFiles", r"C:\Program Files"))
     local = Path(os.getenv("LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
-    downloads = Path.home() / "Downloads"
-    if not downloads.is_dir():
-        downloads = Path.home() / "Téléchargements"
+    download_roots = [Path.home() / "Téléchargements", Path.home() / "Downloads"]
     candidates = [
         program_files / "Godot" / "Godot_v4.exe",
         program_files / "Godot" / "Godot.exe",
         local / "Programs" / "Godot" / "Godot.exe",
-        downloads / "Godot.exe",
     ]
-    if downloads.is_dir():
-        try:
-            candidates.extend(downloads.glob("Godot_v4*.exe"))
-            candidates.extend(downloads.glob("Godot*.exe"))
-        except OSError:
-            pass
+    for downloads in download_roots:
+        candidates.extend([
+            downloads / "Godot.exe",
+            downloads / "Godot" / "Godot.exe",
+        ])
+        for pattern in ("Godot_v4*.exe", "Godot*.exe"):
+            candidates.extend(downloads.glob(pattern))
+            candidates.extend((downloads / "Godot").glob(pattern))
     return _find_executable("TITAN_GODOT", ("godot", "godot4", "Godot_v4.exe", "Godot.exe"), candidates)
 
 
