@@ -129,10 +129,41 @@ def _generate_voice(work_dir: Path) -> Path:
     return audio_path
 
 
+def _find_ffmpeg() -> str | None:
+    """Trouve FFmpeg via la configuration, le PATH ou le dossier Téléchargements Windows."""
+    configured = os.getenv("TITAN_FFMPEG", "").strip()
+    if configured:
+        configured_path = Path(configured).expanduser()
+        if configured_path.is_file():
+            return str(configured_path.resolve())
+        found = shutil.which(configured)
+        if found:
+            return found
+        return None
+
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+
+    downloads = Path.home() / "Downloads"
+    if not downloads.is_dir():
+        downloads = Path.home() / "Téléchargements"
+    if downloads.is_dir():
+        candidates = [downloads / "ffmpeg" / "bin" / "ffmpeg.exe"]
+        try:
+            candidates.extend(child / "bin" / "ffmpeg.exe" for child in downloads.iterdir() if child.is_dir() and child.name.lower() != "ffmpeg")
+        except OSError:
+            pass
+        for candidate in candidates:
+            if candidate.is_file():
+                return str(candidate.resolve())
+    return None
+
+
 def _run_ffmpeg(args: list[str]) -> None:
-    executable = shutil.which(os.getenv("TITAN_FFMPEG", "ffmpeg"))
+    executable = _find_ffmpeg()
     if not executable:
-        raise gr.Error("FFmpeg est introuvable. Installe FFmpeg et ajoute son dossier bin au PATH Windows.")
+        raise gr.Error("FFmpeg est introuvable. Vérifie Téléchargements\\ffmpeg\\bin\\ffmpeg.exe ou renseigne TITAN_FFMPEG.")
     try:
         completed = subprocess.run([executable, *args], capture_output=True, text=True, timeout=900, check=False)
     except subprocess.TimeoutExpired:
@@ -144,8 +175,8 @@ def _run_ffmpeg(args: list[str]) -> None:
 
 def run_full_production():
     """Un clic : génération cloud des images et voix, puis export vidéo MP4."""
-    if not shutil.which(os.getenv("TITAN_FFMPEG", "ffmpeg")):
-        raise gr.Error("Installe FFmpeg et ajoute son dossier bin au PATH Windows avant de lancer la production.")
+    if not _find_ffmpeg():
+        raise gr.Error("FFmpeg est introuvable. Place ffmpeg.exe dans Téléchargements\\ffmpeg\\bin ou renseigne TITAN_FFMPEG avec le chemin complet.")
     _required_env("FAL_KEY")
     _required_env("ELEVENLABS_API_KEY")
     prompts = _shot_prompts()
