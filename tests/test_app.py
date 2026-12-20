@@ -25,7 +25,7 @@ class TitanAppTests(unittest.TestCase):
     def test_prompt_contains_continuity_lock(self):
         prompt = app.build_prompt("Varkhan", "anime", "stance", "")
         self.assertIn("CHARACTER CONTINUITY LOCK", prompt)
-        self.assertIn("obsidienne", prompt)
+        self.assertIn("casque Skull Devil", prompt)
 
     def test_negative_prompt_blocks_cross_character_traits(self):
         self.assertIn("red hair", app.build_negative_prompt("Kaïro"))
