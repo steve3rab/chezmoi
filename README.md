@@ -36,7 +36,7 @@ Le projet utilise Godot 4 et son import glTF/GLB natif. Aucun Blender n'est néc
 Le projet Godot est actuellement un visualiseur/scène de base : les animations de combat, le retargeting, la synchronisation des voix et l'export MP4 automatisé ne sont pas encore implémentés.
 
 ## Production automatique actuelle
-Le bouton de l'interface Python utilise encore l'ancien pipeline fal.ai + ElevenLabs + FFmpeg. Il nécessite des clés API et n'est pas encore remplacé par le pipeline Godot local. Le moteur Godot est une étape sans Blender, pas encore un remplacement complet du générateur d'épisode.
+Le bouton principal n'utilise plus Fal.ai ni ElevenLabs. Il lance le rendu local de la scène Godot (`godot/render_episode.gd`), capture les images de la scène 3D et les assemble avec FFmpeg. Il n'y a pas de génération d'images IA ni de clé API. La première version rend six compositions de la scène ; le retargeting KinemIQ, les chorégraphies, les dialogues synchronisés et le montage narratif complet restent à développer. Un fichier audio local placé dans `godot/assets/audio/` est ajouté s'il existe ; sinon la vidéo est silencieuse.
 
 ## Liens
 - Godot : https://godotengine.org/
