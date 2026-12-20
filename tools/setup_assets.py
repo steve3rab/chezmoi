@@ -43,8 +43,10 @@ def inspect_glb(path: Path) -> dict:
 
 def download_animations() -> int:
     existing = list(ANIM_DIR.rglob("*.glb")) if ANIM_DIR.exists() else []
-    if existing:
+    if existing and ARCHIVE.is_file() and hashlib.sha256(ARCHIVE.read_bytes()).hexdigest() == SHA256:
         return len(existing)
+    if existing:
+        shutil.rmtree(ANIM_DIR, ignore_errors=True)
     ARCHIVE.parent.mkdir(parents=True, exist_ok=True)
     print("Téléchargement de la release KinemIQ officielle…", flush=True)
     request = urllib.request.Request(URL, headers={"User-Agent": "Titan-AI-Studio/1.0"})
@@ -91,7 +93,7 @@ def main() -> int:
         report["characters"].get(k, {}).get("animation_count", 0) > 0 for k in ("Kairo", "Varkhan"))
     output = ASSET_DIR / "asset_manifest.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"animation_glb": count, "all_glb": len(files), "manifest": str(output),
                       "characters_have_embedded_clips": report["ready_for_character_animation"]}, ensure_ascii=False))
     return 0
