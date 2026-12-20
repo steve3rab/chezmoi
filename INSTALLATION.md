@@ -41,8 +41,16 @@ Important : les animations fournies sont sur un mannequin humanoïde commun. Ell
 
 Ce visualiseur constitue la base technique. Les chorégraphies de combat, le retargeting d'animations externes, les dialogues synchronisés et l'export MP4 automatique restent à développer. Le moteur n'invente pas les animations absentes des modèles.
 
-## 4. Génération d'épisode actuelle
-Le bouton principal de l'interface Python utilise toujours l'ancien pipeline cloud fal.ai + ElevenLabs + FFmpeg. Il nécessite les clés API FAL et ElevenLabs et FFmpeg installé. Le visualiseur Godot n'a pas encore remplacé ce pipeline. Ne configure pas de clés API si tu veux seulement tester l'aperçu 3D Godot.
+## 4. Production locale de l'épisode
+Le bouton principal utilise maintenant Godot pour rendre des images de la scène 3D locale, puis FFmpeg pour les assembler en MP4. Fal.ai, ElevenLabs et leurs clés API ne sont plus utilisés par ce pipeline.
+
+Prérequis avant la production :
+- Godot 4 installé et détectable, ou chemin complet fourni dans `TITAN_GODOT`.
+- FFmpeg détectable (voir section 5).
+- Les modèles Virgil #43 et Itzel #5459 installés dans `godot/assets/characters/`.
+- Import initial des GLB effectué par Godot.
+
+Le rendu capture actuellement six compositions de la scène Godot pendant trois secondes chacune. Il réutilise les clips intégrés aux modèles s'ils existent. Les clips KinemIQ externes ne sont pas encore retargetés automatiquement. Si un fichier audio est placé dans `godot/assets/audio/`, le premier fichier audio trouvé est ajouté en boucle ; sinon le MP4 est exporté sans son. Ce rendu est une première chaîne locale de prévisualisation, pas encore un épisode manga avec chorégraphie complète, montage narratif de 80 secondes ou dialogues synchronisés.
 
 ## 5. FFmpeg (montage vidéo)
 TITAN cherche automatiquement FFmpeg dans cet ordre :
