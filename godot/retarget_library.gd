@@ -3,7 +3,7 @@ class_name TitanRetarget
 
 # Retargeting conservateur : seuls les os dont les noms humanoïdes correspondent
 # sans ambiguïté sont transférés. Pas de correspondance devinée.
-static func attach_library(actor: Node3D, source_scene: PackedScene, minimum_coverage: float = 0.75) -> Dictionary:
+static func attach_library(actor: Node3D, source_scene: PackedScene, minimum_coverage: float = 0.75, library_key: String = "kinemiq") -> Dictionary:
     var source_root := source_scene.instantiate()
     var source_skeleton := _find_skeleton(source_root)
     var target_skeleton := _find_skeleton(actor)
@@ -70,7 +70,7 @@ static func attach_library(actor: Node3D, source_scene: PackedScene, minimum_cov
         var error := library.add_animation(safe_name, animation)
         if error == OK:
             copied += 1
-    player.add_animation_library("kinemiq", library)
+    player.add_animation_library(library_key, library)
     source_root.free()
     return {"ok": copied > 0, "clips": copied, "matched_bones": mapping.size(),
         "target_bones": target_skeleton.get_bone_count(), "coverage": coverage,
