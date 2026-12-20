@@ -9,15 +9,15 @@ Studio local de préproduction et de création du court-métrage *Le Choc des Ti
 
 ## Personnages basés sur des ressources existantes
 - **Kaïro** : avatar anime Virgil #43, cheveux bleus/aqua et t-shirt streetwear ; pouvoir de foudre cyan.
-- **Varkhan** : avatar anime Itzel #5459, casque démoniaque et hoodie ; pouvoir de flammes cramoisies.
+- **Varkhan** : avatar anime Golden #3866, casque démoniaque et hoodie ; pouvoir de flammes cramoisies.
 - Catalogue et licences : [CHARACTER_ASSET_CATALOG.md](./CHARACTER_ASSET_CATALOG.md).
 
-Les modèles GLB ne sont pas redistribués dans Git. Les fichiers téléchargés sont conservés dans `Téléchargements/anime/glb` (ou `Downloads/anime/glb`). Le lancement de la production repère les fichiers nommés avec Virgil/43 et Itzel/5459 puis les copie dans les chemins Godot attendus. `setup_characters.ps1` permet aussi cette copie, avec sélection manuelle si les noms des GLB ne correspondent pas.
+Les modèles GLB ne sont pas redistribués dans Git. Les fichiers téléchargés sont conservés dans `Téléchargements/anime/glb` (ou `Downloads/anime/glb`). Le lancement de la production repère les fichiers nommés avec Virgil/43 et Golden/3866 puis les copie dans les chemins Godot attendus. `setup_characters.ps1` permet aussi cette copie, avec sélection manuelle si les noms des GLB ne correspondent pas.
 
 ## Animations 3D réutilisées
 La bibliothèque KinemIQ fournit 35 animations humanoïdes GLB annoncées CC0 1.0. Pour les récupérer automatiquement, exécuter `setup_animations.ps1`. Les fichiers sont installés dans `godot/assets/animations/`. Inventaire et licence : [godot/ANIMATIONS_LICENSE.md](./godot/ANIMATIONS_LICENSE.md).
 
-Ces clips utilisent le mannequin/squelette commun KinemIQ. Ils ne sont pas encore retargetés sur Virgil #43 et Itzel #5459 ; le visualiseur lit les animations intégrées aux modèles personnages quand elles existent.
+Ces clips utilisent le mannequin/squelette commun KinemIQ. Ils ne sont pas encore retargetés sur Virgil #43 et Golden #3866 ; le visualiseur lit les animations intégrées aux modèles personnages quand elles existent.
 
 ## Préparation animation sans Blender
 - Télécharger et vérifier la bibliothèque de 35 clips GLB CC0 : `setup_animations.ps1`.
