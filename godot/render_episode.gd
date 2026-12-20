@@ -34,7 +34,7 @@ func _render_episode() -> void:
     await process_frame
     await process_frame
 
-    if not _has_playing_retarget(stage):
+    if not _both_actors_animated(stage):
         push_error("Aucune animation retargetée ne joue sur les avatars. Export annulé pour éviter un épisode figé.")
         quit(4)
         return
@@ -99,3 +99,8 @@ func _has_playing_retarget(node: Node) -> bool:
         if _has_playing_retarget(child):
             return true
     return false
+
+func _both_actors_animated(stage: Node) -> bool:
+    var kairo := stage.find_child("KAIROActor", true, false)
+    var varkhan := stage.find_child("VARKHANActor", true, false)
+    return kairo != null and varkhan != null and _has_playing_retarget(kairo) and _has_playing_retarget(varkhan)
