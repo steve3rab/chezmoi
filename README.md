@@ -12,11 +12,7 @@ Studio local de préproduction et de création du court-métrage *Le Choc des Ti
 - **Varkhan** : avatar anime Itzel #5459, casque démoniaque et hoodie ; pouvoir de flammes cramoisies.
 - Catalogue et licences : [CHARACTER_ASSET_CATALOG.md](./CHARACTER_ASSET_CATALOG.md).
 
-Les modèles GLB ne sont pas redistribués dans Git. Après téléchargement depuis le pack référencé, placer :
-- `godot/assets/characters/Kairo/Virgil_43.glb`
-- `godot/assets/characters/Varkhan/Itzel_5459.glb`
-
-Pour éviter de déplacer les fichiers manuellement, exécuter `setup_characters.ps1` et sélectionner successivement les deux GLB téléchargés.
+Les modèles GLB ne sont pas redistribués dans Git. Les fichiers téléchargés sont conservés dans `Téléchargements/anime/glb` (ou `Downloads/anime/glb`). Le lancement de la production repère les fichiers nommés avec Virgil/43 et Itzel/5459 puis les copie dans les chemins Godot attendus. `setup_characters.ps1` permet aussi cette copie, avec sélection manuelle si les noms des GLB ne correspondent pas.
 
 ## Animations 3D réutilisées
 La bibliothèque KinemIQ fournit 35 animations humanoïdes GLB annoncées CC0 1.0. Pour les récupérer automatiquement, exécuter `setup_animations.ps1`. Les fichiers sont installés dans `godot/assets/animations/`. Inventaire et licence : [godot/ANIMATIONS_LICENSE.md](./godot/ANIMATIONS_LICENSE.md).
