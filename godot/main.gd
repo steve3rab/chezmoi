@@ -1,7 +1,7 @@
 extends Node3D
 
 const KAIRO_MODEL := "res://assets/characters/Kairo/Virgil_43.glb"
-const VARKHAN_MODEL := "res://assets/characters/Varkhan/Itzel_5459.glb"
+const VARKHAN_MODEL := "res://assets/characters/Varkhan/Golden_3866.glb"
 
 var status_label: Label
 var animation_players: Array[AnimationPlayer] = []
