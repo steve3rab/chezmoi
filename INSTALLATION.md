@@ -44,7 +44,15 @@ Ce visualiseur constitue la base technique. Les chorégraphies de combat, le ret
 ## 4. Génération d'épisode actuelle
 Le bouton principal de l'interface Python utilise toujours l'ancien pipeline cloud fal.ai + ElevenLabs + FFmpeg. Il nécessite les clés API FAL et ElevenLabs et FFmpeg installé. Le visualiseur Godot n'a pas encore remplacé ce pipeline. Ne configure pas de clés API si tu veux seulement tester l'aperçu 3D Godot.
 
-## 5. Installation Python manuelle
+## 5. FFmpeg (montage vidéo)
+TITAN cherche automatiquement FFmpeg dans cet ordre :
+1. La variable Windows `TITAN_FFMPEG`, si elle est renseignée.
+2. Le `PATH` Windows (`ffmpeg`).
+3. Le dossier Téléchargements du compte Windows courant : `Téléchargements\\ffmpeg\\bin\\ffmpeg.exe` (ou `Downloads\\ffmpeg\\bin\\ffmpeg.exe`). Si le dossier extrait porte un autre nom, TITAN vérifie aussi les sous-dossiers directs de Téléchargements qui contiennent `bin\\ffmpeg.exe`.
+
+Tu n'as donc pas besoin de déplacer FFmpeg ni de modifier le PATH. Vérifie que le fichier est bien `ffmpeg.exe` dans le sous-dossier `bin`. Si ton dossier a une structure différente, définis `TITAN_FFMPEG` avec le chemin complet vers `ffmpeg.exe`.
+
+## 6. Installation Python manuelle
 ```bat
 py -3.15 -m venv .venv
 .venv\\Scripts\\activate
@@ -53,9 +61,10 @@ python -m pip install --prefer-binary -r requirements.txt
 python app.py
 ```
 
-## 6. Dépannage
+## 7. Dépannage
 - Godot introuvable : installer Godot 4.x depuis le site officiel et ajouter son exécutable au PATH, ou modifier le chemin dans `launch_godot.bat`.
 - Modèle absent : vérifier les deux chemins de fichiers GLB indiqués plus haut.
 - Modèle non chargé : utiliser un fichier GLB valide avec rig et textures intégrées.
 - Animations absentes : le pack personnage ne contient pas de clips ; les télécharger séparément et vérifier leur licence.
 - Python incorrect : installer Python 3.15.3 64 bits.
+- FFmpeg introuvable : vérifier `Téléchargements\\ffmpeg\\bin\\ffmpeg.exe`, ou définir `TITAN_FFMPEG` avec le chemin complet.
