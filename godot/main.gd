@@ -83,7 +83,8 @@ func _load_character(path: String, position_3d: Vector3, aura: Color, character_
     add_child(actor)
     _apply_aura(actor, aura)
     var clips := _play_available_animations(actor)
-    character_status[character_name] = "%d clip(s) embarqué(s)" % clips
+    var retargeted := _attach_external_animations(actor)
+    character_status[character_name] = "%d clip(s) intégrés, %d clip(s) retargetés" % [clips, retargeted]
 
 func _apply_aura(root: Node, aura: Color) -> void:
     var light := OmniLight3D.new()
@@ -117,6 +118,47 @@ func _play_available_animations(root: Node) -> int:
             animation.loop_mode = Animation.LOOP_LINEAR
         player.play(selected)
     return total_clips
+
+func _attach_external_animations(actor: Node3D) -> int:
+    var manifest_path := "res://assets/asset_manifest.json"
+    if not FileAccess.file_exists(manifest_path):
+        return 0
+    var parsed = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+    if not parsed is Dictionary:
+        return 0
+    var assets: Array = parsed.get("assets", [])
+    var total := 0
+    var retarget_script = load("res://retarget_library.gd")
+    if retarget_script == null:
+        return 0
+    for item in assets:
+        if not item is Dictionary:
+            continue
+        var relative := str(item.get("file", ""))
+        if not relative.begins_with("godot/assets/animations/") or not relative.ends_with(".glb"):
+            continue
+        var resource_path := "res://" + relative.trim_prefix("godot/")
+        var packed := load(resource_path) as PackedScene
+        if packed == null:
+            continue
+        var key := resource_path.get_file().get_basename().validate_filename()
+        var result: Dictionary = retarget_script.attach_library(actor, packed, 0.75, key)
+        if result.get("ok", false):
+            total += int(result.get("clips", 0))
+            var player: AnimationPlayer = result.get("player")
+            if player != null and player.get_animation_list().is_empty() == false:
+                var names := player.get_animation_list()
+                var selected := ""
+                for candidate in names:
+                    var lowered := candidate.to_lower()
+                    if lowered.contains("idle") or lowered.contains("walk") or lowered.contains("run"):
+                        selected = key + "/" + candidate
+                        break
+                if selected.is_empty():
+                    selected = key + "/" + names[0]
+                if player.has_animation(selected):
+                    player.play(selected)
+    return total
 
 func _refresh_status() -> void:
     if status_label == null:
