@@ -29,13 +29,13 @@ Identité adaptée au modèle réellement disponible :
 - Arme : aucune arme n'est incluse dans le modèle de base ; ne pas représenter de katana tant qu'un accessoire sous licence compatible n'a pas été ajouté.
 - Attaque ultime : **Éclair du Néant**.
 
-## Varkhan — avatar Itzel #5459
+## Varkhan — avatar Golden #3866
 
-**Modèle source :** Itzel #5459, avatar anime avec casque démoniaque CC0 de Broadside2037.  
-**Fiche :** https://broadside2037.com/free-vrchat-avatars/anime-demon-helmet-itzel-5459
+**Modèle source :** Golden #3866, avatar anime avec casque démoniaque CC0 de Broadside2037.  
+**Fiche :** https://broadside2037.com/vrchat-avatars/anime-demon-helmet-golden-3866
 
 Identité adaptée au modèle réellement disponible :
-- Base : avatar anime Itzel #5459, morphologie anime standard.
+- Base : avatar anime Golden #3866, morphologie anime standard.
 - Tête : casque 3D Skull Devil / démon, élément distinctif principal.
 - Tenue de base : hoodie Goblintown, masque/balaclava et éléments d'épaule à pointes.
 - Rôle narratif : antagoniste intimidant, seigneur des braises et des flammes.
@@ -57,7 +57,7 @@ Identité adaptée au modèle réellement disponible :
 ## Continuité
 
 - Kaïro : Virgil #43, énergie bleue/cyan uniquement.
-- Varkhan : Itzel #5459, énergie rouge/cramoisie uniquement.
+- Varkhan : Golden #3866, énergie rouge/cramoisie uniquement.
 - Kaïro reste à gauche et Varkhan à droite jusqu'au choc central.
 - Les effets d'énergie ne doivent pas altérer les textures ou la silhouette des modèles.
 - Les modèles externes ne sont pas inclus dans Git ; leurs chemins locaux sont référencés dans le catalogue d'assets.
