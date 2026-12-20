@@ -7,7 +7,7 @@ Un court-métrage d'action anime 3D vertical 9:16 centré sur le duel entre Kaï
 ## Ressources personnages retenues
 Les personnages ne sont pas recréés de zéro. Ils utilisent deux modèles du pack 50 Free 3D Anime Characters de Broadside2037, annoncé sous licence CC0 1.0 :
 - Kaïro : Virgil #43 — https://broadside2037.com/vrchat-avatars/anime-blue-hair-virgil-43
-- Varkhan : Golden #3866 — https://broadside2037.com/vrchat-avatars/anime-demon-helmet-golden-3866
+- Varkhan : Golden #3866 — https://broadside2037.com/vrchat-avatars/anime-skull-helmet-golden-3866
 - Pack et téléchargements : https://broadside2037.itch.io/free-3d-anime-characters
 
 Les modèles sont fournis en GLB, FBX et VRM. Ils sont humanoïdes, riggés et possèdent des expressions faciales. Les animations ne sont pas incluses dans le pack ; elles seront récupérées séparément et retargetées.
@@ -33,7 +33,7 @@ Dans une cité futuriste ravagée, Kaïro et Varkhan se retrouvent face à face.
 - Aucun katana ou manteau samouraï dans le design de base.
 
 ### Varkhan — Golden #3866
-- Avatar anime au casque démoniaque 3D Skull Devil.
+- Avatar anime au casque 3D Skull Devil.
 - Hoodie, masque/balaclava et éléments d'épaule à pointes conservés comme base.
 - Rôle : antagoniste intimidant, seigneur des flammes.
 - Aura : flammes rouges/cramoisies.
