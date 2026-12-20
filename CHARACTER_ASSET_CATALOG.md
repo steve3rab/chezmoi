@@ -28,8 +28,8 @@ Ce catalogue référence des modèles 3D existants retenus pour TITAN AI STUDIO.
 ## Installation locale prévue
 1. Télécharger le pack depuis la page itch.io officielle.
 2. Extraire uniquement Virgil #43 et Itzel #5459 au format GLB.
-3. Exécuter `setup_characters.ps1` et sélectionner successivement les deux fichiers.
-4. Vérifier les fichiers dans :
+3. Placer les deux fichiers dans `Téléchargements/anime/glb` (ou `Downloads/anime/glb`). Les noms doivent contenir `Virgil` et `43` pour Kaïro, `Itzel` et `5459` pour Varkhan. Sinon, exécuter `setup_characters.ps1` et les sélectionner manuellement.
+4. Le script ou le lancement de production copie les fichiers dans :
    - `godot/assets/characters/Kairo/Virgil_43.glb`
    - `godot/assets/characters/Varkhan/Itzel_5459.glb`
 5. Ouvrir les GLB directement dans Godot 4 et vérifier matériaux, squelette et expressions (aucun Blender requis).
