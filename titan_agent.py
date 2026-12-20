@@ -15,6 +15,7 @@ GODOT_DIR = APP_DIR / "godot"
 OUTPUT_DIR = APP_DIR / "outputs"
 KAIRO_MODEL = GODOT_DIR / "assets" / "characters" / "Kairo" / "Virgil_43.glb"
 VARKHAN_MODEL = GODOT_DIR / "assets" / "characters" / "Varkhan" / "Itzel_5459.glb"
+DOWNLOADS_ANIME_GLB = Path.home() / "Downloads" / "anime" / "glb"
 
 
 def _find_executable(env_name: str, names: tuple[str, ...], extra_paths: list[Path]) -> str | None:
@@ -81,13 +82,37 @@ def _run(command: list[str], label: str, timeout: int) -> None:
         raise gr.Error(f"{label} a échoué : {detail}")
 
 
+def _install_downloaded_character_models() -> None:
+    """Copie les GLB déjà présents dans Téléchargements/anime/glb vers les chemins Godot."""
+    source_dir = DOWNLOADS_ANIME_GLB
+    if not source_dir.is_dir():
+        french_dir = Path.home() / "Téléchargements" / "anime" / "glb"
+        if french_dir.is_dir():
+            source_dir = french_dir
+    targets = [
+        (KAIRO_MODEL, ("virgil", "43")),
+        (VARKHAN_MODEL, ("itzel", "5459")),
+    ]
+    for destination, tokens in targets:
+        if destination.is_file():
+            continue
+        candidates = [
+            path for path in source_dir.glob("*.glb")
+            if all(token in path.stem.casefold() for token in tokens)
+        ] if source_dir.is_dir() else []
+        if len(candidates) == 1:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(candidates[0], destination)
+
+
 def run_full_production():
     """Un clic : rend les scènes avec les assets locaux, puis encode le MP4."""
+    _install_downloaded_character_models()
     missing = [str(path.relative_to(APP_DIR)) for path in (KAIRO_MODEL, VARKHAN_MODEL) if not path.is_file()]
     if missing:
         raise gr.Error(
             "Modèles 3D manquants : " + ", ".join(missing)
-            + ". Télécharge le pack anime et exécute setup_characters.ps1 avant la production."
+            + ". Place les fichiers Virgil_43.glb et Itzel_5459.glb dans Téléchargements/anime/glb, puis relance."
         )
     godot = _find_godot()
     if not godot:
