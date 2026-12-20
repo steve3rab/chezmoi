@@ -11,10 +11,10 @@ Un studio local Windows, à coût logiciel de 0 €, avec un seul bouton de prod
 5. Import des ressources dans Godot.
 6. Rendu Godot des scènes et encodage MP4 FFmpeg, uniquement lorsque les conditions d'animation demandées sont réunies.
 
-## Limite importante : retargeting
-La bibliothèque KinemIQ et les avatars Broadside sont des squelettes distincts. Avoir des noms de bones ou un nombre d'os proches ne garantit pas une animation correcte. Le manifeste produit par `tools/setup_assets.py` donne les données nécessaires pour concevoir les BoneMap/SkeletonProfileHumanoid Godot. Il ne prétend pas effectuer un retargeting qu'il n'a pas validé.
+## Retargeting et garde-fous
+Un retargeter runtime Godot est maintenant intégré (`godot/retarget_library.gd`). Il mappe les os par nom strictement identique, exige au moins 75 % de couverture du squelette cible et réécrit les pistes d'animation vers le Skeleton3D de chaque avatar. `godot/main.gd` tente d'importer les clips KinemIQ sur Virgil et Golden.
 
-Tant que les deux avatars n'ont pas des clips réellement jouables, le studio doit signaler le blocage plutôt que fabriquer une vidéo composée uniquement de changements de caméra. C'est volontaire : une vidéo muette ou figée ne doit pas être présentée comme un épisode animé.
+Ce mapping conservateur n'est pas une garantie de qualité anatomique : les axes locaux, poses de repos, proportions et root motion peuvent différer. Le rendu vérifie que chaque personnage possède un AnimationPlayer de retargeting en cours de lecture ; sinon l'export est annulé. La validation visuelle dans Godot avec les vrais GLB reste nécessaire avant de déclarer les mouvements conformes.
 
 ## Librairies et outils
 - Python standard library : téléchargement vérifié, inspection GLB, manifestes, orchestration et validation.
