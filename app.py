@@ -128,8 +128,8 @@ def build_negative_prompt(name: str) -> str:
         raise gr.Error("Personnage inconnu.")
     common = "different character, changed face, changed hairstyle, changed hair color, changed eye color, changed costume, missing signature accessories, inconsistent proportions, alternate outfit, text, watermark, logo, low quality, blurry face, extra limbs, extra fingers, deformed hands"
     if name == "Kaïro":
-        return common + ", red hair, red eyes, red fire aura, obsidian armor"
-    return common + ", silver hair, white hair, blue eyes, blue lightning aura, samurai coat"
+        return common + ", silver hair, white hair, blue hair, blue eyes, blue lightning aura, samurai coat"
+    return common + ", silver hair, white hair, blue eyes, blue lightning aura, samurai coat, obsidian armor"
 
 
 def build_prompt(name: str, style: str, pose: str, extra: str) -> str:
