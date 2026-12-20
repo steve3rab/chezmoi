@@ -32,7 +32,7 @@ Identité adaptée au modèle réellement disponible :
 ## Varkhan — avatar Golden #3866
 
 **Modèle source :** Golden #3866, avatar anime avec casque démoniaque CC0 de Broadside2037.  
-**Fiche :** https://broadside2037.com/vrchat-avatars/anime-demon-helmet-golden-3866
+**Fiche :** https://broadside2037.com/vrchat-avatars/anime-skull-helmet-golden-3866
 
 Identité adaptée au modèle réellement disponible :
 - Base : avatar anime Golden #3866, morphologie anime standard.
