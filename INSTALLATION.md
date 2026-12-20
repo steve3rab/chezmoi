@@ -47,7 +47,7 @@ Le bouton principal utilise maintenant Godot pour rendre des images de la scène
 Prérequis avant la production :
 - Godot 4 installé et détectable, ou chemin complet fourni dans `TITAN_GODOT`.
 - FFmpeg détectable (voir section 5).
-- Les modèles Virgil #43 et Itzel #5459 installés dans `godot/assets/characters/`.
+- Les modèles Virgil #43 et Itzel #5459 présents dans `Téléchargements\\anime\\glb` (copie automatique vers `godot/assets/characters/`) ou déjà installés dans le projet.
 - Import initial des GLB effectué par Godot.
 
 Le rendu capture actuellement six compositions de la scène Godot pendant trois secondes chacune. Il réutilise les clips intégrés aux modèles s'ils existent. Les clips KinemIQ externes ne sont pas encore retargetés automatiquement. Si un fichier audio est placé dans `godot/assets/audio/`, le premier fichier audio trouvé est ajouté en boucle ; sinon le MP4 est exporté sans son. Ce rendu est une première chaîne locale de prévisualisation, pas encore un épisode manga avec chorégraphie complète, montage narratif de 80 secondes ou dialogues synchronisés.
@@ -71,7 +71,7 @@ python app.py
 
 ## 7. Dépannage
 - Godot introuvable : installer Godot 4.x depuis le site officiel et ajouter son exécutable au PATH, ou modifier le chemin dans `launch_godot.bat`.
-- Modèle absent : vérifier les deux chemins de fichiers GLB indiqués plus haut.
+- Modèle absent : vérifier `Téléchargements\\anime\\glb` et les noms de fichiers (Virgil 43 et Itzel 5459), ou exécuter `setup_characters.ps1` pour les sélectionner manuellement.
 - Modèle non chargé : utiliser un fichier GLB valide avec rig et textures intégrées.
 - Animations absentes : le pack personnage ne contient pas de clips ; les télécharger séparément et vérifier leur licence.
 - Python incorrect : installer Python 3.15.3 64 bits.
