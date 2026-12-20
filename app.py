@@ -374,10 +374,10 @@ def build_ui():
         gr.Markdown(
             "# ⚡ TITAN AI STUDIO — LE CHOC DES TITANS\n"
             "### Fabrication automatique de l’épisode\n"
-            "Un clic. L’agent génère les images, les voix et le montage vidéo."
+            "Un clic. Godot met en scène les modèles 3D existants et FFmpeg assemble le rendu local."
         )
         create_button = gr.Button("⚡ FABRIQUER L’ÉPISODE AUTOMATIQUEMENT", variant="primary", size="lg")
-        status = gr.Markdown("Prêt à fabriquer l’épisode 1. Configure les clés API et FFmpeg avant le lancement.")
+        status = gr.Markdown("Prêt. Installe Godot 4, les deux modèles 3D et FFmpeg avant le rendu local.")
         archive = gr.File(label="Épisode MP4 final")
         create_button.click(run_full_production, outputs=[archive, status])
         gr.Markdown(
