@@ -4,4 +4,4 @@ requests>=2.31,<3.0
 # Gradio 6 accepte pandas 3 ; Pillow 13 prend officiellement en charge Python 3.15.
 numpy>=2.5.2,<3.0
 pandas>=3.0.6,<4.0
-fal-client>=0.5,<1.0
+
