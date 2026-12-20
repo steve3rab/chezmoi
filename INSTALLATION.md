@@ -23,7 +23,7 @@ Depuis le dossier du dépôt, exécuter dans PowerShell :
 ```powershell
 .\\setup_animations.ps1
 ```
-Le script télécharge la release GLB officielle de KinemIQ, vérifie son SHA-256 et extrait les fichiers dans `godot/assets/animations/`. Licence annoncée : CC0 1.0. Détails : [godot/ANIMATIONS_LICENSE.md](./godot/ANIMATIONS_LICENSE.md).
+Le bouton principal exécute automatiquement `tools/setup_assets.py` : il télécharge la release GLB officielle de KinemIQ si elle manque, vérifie son SHA-256, extrait les fichiers et génère `godot/assets/asset_manifest.json`. Pour le faire séparément : `python tools/setup_assets.py`. Licence annoncée : CC0 1.0 ; conserve et vérifie la notice amont.
 
 Après téléchargement, générer l'inventaire réel des clips et des os :
 ```powershell
@@ -42,7 +42,7 @@ Important : les animations fournies sont sur un mannequin humanoïde commun. Ell
 Ce visualiseur constitue la base technique. Les chorégraphies de combat, le retargeting d'animations externes, les dialogues synchronisés et l'export MP4 automatique restent à développer. Le moteur n'invente pas les animations absentes des modèles.
 
 ## 4. Production locale de l'épisode
-Le bouton principal utilise maintenant Godot pour rendre des images de la scène 3D locale, puis FFmpeg pour les assembler en MP4. Fal.ai, ElevenLabs et leurs clés API ne sont plus utilisés par ce pipeline.
+Le bouton principal prépare les assets, inspecte les squelettes et importe les ressources dans Godot. Il n'exporte un MP4 que si les deux avatars possèdent des animations intégrées. Les animations KinemIQ ne sont pas automatiquement transférées sur ces avatars : si les clips manquent, le studio bloque l'export et affiche le diagnostic au lieu de produire une vidéo où seule la caméra bouge. Fal.ai, ElevenLabs et leurs clés API ne sont pas utilisés.
 
 Prérequis avant la production :
 - Godot 4 installé et détectable, ou chemin complet fourni dans `TITAN_GODOT`.
@@ -50,7 +50,7 @@ Prérequis avant la production :
 - Les modèles Virgil #43 et Golden #3866 présents dans `Téléchargements\\anime\\glb` (copie automatique vers `godot/assets/characters/`) ou déjà installés dans le projet.
 - Import initial des GLB effectué par Godot.
 
-Le rendu capture actuellement six compositions de la scène Godot pendant trois secondes chacune. Il réutilise les clips intégrés aux modèles s'ils existent. Les clips KinemIQ externes ne sont pas encore retargetés automatiquement. Si un fichier audio est placé dans `godot/assets/audio/`, le premier fichier audio trouvé est ajouté en boucle ; sinon le MP4 est exporté sans son. Ce rendu est une première chaîne locale de prévisualisation, pas encore un épisode manga avec chorégraphie complète, montage narratif de 80 secondes ou dialogues synchronisés.
+Le rendu Godot reste une prévisualisation technique ; il ne constitue pas encore une chorégraphie de combat, un montage narratif de 80 secondes ou des dialogues synchronisés. Le studio ne doit pas être considéré comme un générateur d'épisode final avant validation du retargeting et des scènes.
 
 ## 5. FFmpeg (montage vidéo)
 TITAN cherche automatiquement FFmpeg dans cet ordre :
