@@ -83,7 +83,9 @@ def main() -> int:
               "glb_count": len(files), "assets": [], "characters": {}, "ready_for_character_animation": False, "animation_library_clip_count": 0}
     for path in files:
         try:
-            item = inspect_glb(path); report["assets"].append(item)\n            if "/animations/" in path.as_posix().replace("\\\\", "/"):\n                report["animation_library_clip_count"] += item["animation_count"]
+            item = inspect_glb(path); report["assets"].append(item)
+            if "/animations/" in path.as_posix().replace("\\\\", "/"):
+                report["animation_library_clip_count"] += item["animation_count"]
             p = path.as_posix().casefold()
             if "virgil_43" in p: report["characters"]["Kairo"] = item
             if "golden_3866" in p: report["characters"]["Varkhan"] = item
