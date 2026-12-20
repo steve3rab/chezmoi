@@ -122,12 +122,9 @@ def run_full_production():
         summary.append(f"{label} : {count} animation(s) ({names})")
     if not manifest.get("ready_for_character_animation", False):
         raise gr.Error(
-            "Ressources téléchargées et inventoriées, mais les avatars n'ont pas tous d'animation intégrée. "
-            "Les clips KinemIQ sont sur un rig distinct et le retargeting n'est pas encore validé. "
-            "Le studio bloque volontairement l'export plutôt que de produire une vidéo où seule la caméra bouge. "
+            "Ressources insuffisantes : il faut les deux squelettes d’avatar et au moins un clip source KinemIQ. "
             + " | ".join(summary)
-            + " — Rapport : godot/assets/asset_manifest.json. "
-            "Prochaine étape technique : construire et valider les BoneMap Godot à partir de ces rigs."
+            + " — Rapport : godot/assets/asset_manifest.json."
         )
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
