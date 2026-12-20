@@ -5,7 +5,7 @@ Master vertical 9:16 · 1080×1920 · 24 fps · 80 s cible
 |---|---:|---:|---|---|
 | P01 | 00:00 | 4 s | Très large, travelling avant lent | Quartier futuriste en ruines, établir l'axe |
 | P02 | 00:04 | 3 s | Plan américain, Kaïro à gauche | Modèle Virgil #43, cheveux bleus/aqua et t-shirt d'origine |
-| P03 | 00:07 | 3 s | Plan américain, Varkhan à droite | Modèle Golden #3866, casque démoniaque et hoodie d'origine |
+| P03 | 00:07 | 3 s | Plan américain, Varkhan à droite | Modèle Golden #3866, casque Skull Devil et hoodie d'origine |
 | P04 | 00:10 | 3 s | Gros plan Kaïro | Visage original de Virgil #43, reflets cyan |
 | P05 | 00:13 | 3 s | Gros plan Varkhan | Casque Skull Devil d'Golden #3866, reflets rouges |
 | P06 | 00:16 | 6 s | Plans moyens alternés | Auras cyan et rouge, ne pas les mélanger |
