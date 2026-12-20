@@ -28,7 +28,7 @@ def inspect_glb(path: Path) -> dict:
             data = f.read(size); consumed += 8 + size
             if len(data) != size: raise ValueError("chunk tronqué")
             if kind == JSON_CHUNK:
-                doc = json.loads(data.decode("utf-8").rstrip(" \\t\\r\\n\\0")); break
+                doc = json.loads(data.decode("utf-8").rstrip(" \t\r\n\0")); break
     if doc is None: raise ValueError("chunk JSON absent")
     nodes = doc.get("nodes", [])
     skins = []
@@ -80,10 +80,10 @@ def main() -> int:
     files = sorted(ASSET_DIR.rglob("*.glb")) if ASSET_DIR.exists() else []
     report = {"studio": "TITAN AI STUDIO", "animation_library": "KinemIQ Free Animations",
               "license_claim": "CC0-1.0 (verify upstream notice)", "downloaded_animation_glb": count,
-              "glb_count": len(files), "assets": [], "characters": {}, "ready_for_character_animation": False}
+              "glb_count": len(files), "assets": [], "characters": {}, "ready_for_character_animation": False, "animation_library_clip_count": 0}
     for path in files:
         try:
-            item = inspect_glb(path); report["assets"].append(item)
+            item = inspect_glb(path); report["assets"].append(item)\n            if "/animations/" in path.as_posix().replace("\\\\", "/"):\n                report["animation_library_clip_count"] += item["animation_count"]
             p = path.as_posix().casefold()
             if "virgil_43" in p: report["characters"]["Kairo"] = item
             if "golden_3866" in p: report["characters"]["Varkhan"] = item
