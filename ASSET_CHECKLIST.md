@@ -6,10 +6,10 @@ Les personnages sont sélectionnés dans un pack existant ; ne pas les recréer 
 - [ ] Télécharger le pack 50 Free 3D Anime Characters : https://broadside2037.itch.io/free-3d-anime-characters
 - [ ] Vérifier et archiver la licence CC0 1.0 fournie avec le pack.
 - [ ] Extraire le modèle Virgil #43 pour Kaïro (GLB ou FBX).
-- [ ] Extraire le modèle Itzel #5459 pour Varkhan (GLB ou FBX).
+- [ ] Extraire le modèle Golden #3866 pour Varkhan (GLB ou FBX).
 - [ ] Placer les fichiers dans assets/characters/Kaïro/ et assets/characters/Varkhan/.
 - [ ] Importer les modèles dans Blender et vérifier matériaux, rig, expressions et échelle.
-- [ ] Ne pas remplacer les cheveux bleus/aqua, le t-shirt de Virgil, le casque démoniaque et le hoodie d'Itzel.
+- [ ] Ne pas remplacer les cheveux bleus/aqua, le t-shirt de Virgil, le casque démoniaque et le hoodie d'Golden.
 - [ ] Vérifier les silhouettes et les vues de référence avant de verrouiller les modèles.
 
 ## Animations et accessoires
