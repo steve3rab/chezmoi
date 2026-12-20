@@ -1,30 +1,23 @@
-# Préparation animation et retargeting
+# Retargeting runtime — TITAN AI STUDIO
 
-## Ressource source
-Bibliothèque KinemIQ, 35 animations humanoïdes GLB, release v1.0, licence annoncée CC0 1.0. L'archive est téléchargée par `setup_animations.ps1`, vérifiée par SHA-256, puis extraite sous `godot/assets/animations/`.
+## Pipeline automatisé
+1. `tools/setup_assets.py` télécharge KinemIQ, vérifie le SHA-256, inspecte chaque GLB et écrit `godot/assets/asset_manifest.json`.
+2. Godot importe les GLB en headless.
+3. `godot/main.gd` charge chaque GLB d'animation KinemIQ et appelle `godot/retarget_library.gd` pour chaque avatar.
+4. Le retargeter cherche les noms d'os strictement identiques entre le squelette source et le squelette cible. Il ne devine pas les os ambigus. Il crée une AnimationLibrary dédiée, réécrit les chemins des pistes d'os vers le Skeleton3D cible et conserve uniquement les pistes mappées.
+5. Le rendu vérifie que KAIROActor et VARKHANActor ont chacun un AnimationPlayer de retargeting en cours de lecture. Sinon l'export est annulé.
 
-## Étapes déjà automatisées dans le dépôt
-1. Télécharger l'archive officielle et vérifier son empreinte.
-2. Extraire tous les GLB sans aplatir les sous-dossiers.
-3. Analyser les noms de clips, les squelettes et le nombre d'os avec `python tools/inspect_glb_animations.py`.
-4. Générer un inventaire local `godot/assets/animations/manifest.json`.
+## Pourquoi le mapping est volontairement strict
+Les noms d'os ne sont pas la seule condition d'un bon retargeting. Les axes locaux, les poses de repos, les proportions, les chaînes parent-enfant et le root motion doivent aussi correspondre. Le script applique uniquement les correspondances exactes et exige une couverture de 75 % des os cibles. Cette couverture est un filtre de sécurité, pas une preuve de qualité visuelle.
 
-## Retargeting prévu dans Godot (sans Blender)
-Godot prend en charge le retargeting humanoïde dans son importeur de scènes. La documentation officielle indique qu'il faut définir un BoneMap et un SkeletonProfileHumanoid sur le squelette cible et sur la source, puis importer la source comme AnimationLibrary. L'auto-mapping dépend des noms de bones ; les poses de repos et orientations doivent aussi être compatibles.
+Si un avatar ne respecte pas cette condition, il faut établir un BoneMap/SkeletonProfileHumanoid spécifique après inspection de son GLB et corriger les offsets/poses de repos. Aucun mapping n'est inventé.
 
-Procédure à réaliser après téléchargement des avatars :
-1. Ouvrir le projet `godot/` avec Godot 4.x.
-2. Sélectionner le GLB d'un avatar, ouvrir les paramètres d'import avancés, sélectionner son Skeleton3D et créer un BoneMap avec SkeletonProfileHumanoid.
-3. Contrôler les correspondances automatiques ; noter les os manquants ou ambigus. Ne pas forcer une correspondance incertaine.
-4. Pour chaque GLB KinemIQ destiné à être partagé, sélectionner l'import en AnimationLibrary et configurer le BoneMap/SkeletonProfileHumanoid sur son squelette source.
-5. Réimporter, puis charger la bibliothèque dans l'AnimationPlayer de l'avatar.
-6. Tester séparément idle, marche, course, saut et attaques ; vérifier pieds, mains, épaules, accessoires, proportions et root motion.
-7. Si les avatars ont des os non standard ou une pose de repos trop différente, documenter le mapping spécifique avant d'étendre aux clips de combat.
+## Contrôle et diagnostic
+- Manifeste : `godot/assets/asset_manifest.json`.
+- Retargeter : `godot/retarget_library.gd`.
+- Scène de test : `godot/main.tscn`.
+- Aperçu : `launch_godot.bat`.
+- Production : bouton unique dans `launch.bat`.
 
-## Limites non masquées
-- Les binaires Virgil/Itzel ne sont pas présents dans Git et ne sont pas encore audités.
-- Le mapping exact des os ne peut pas être écrit honnêtement avant inspection des GLB réels.
-- Le retargeting Godot s'effectue dans l'importeur ; ce dépôt ne prétend pas avoir déjà retargeté ou validé les clips sur les deux avatars.
-- Le script d'inspection est préparé mais doit être exécuté sur les fichiers téléchargés pour produire le manifeste réel.
-
-Documentation Godot : https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html
+## Limites
+Le code de retargeting est maintenant intégré, mais le rendu visuel n'a pas été exécuté dans cette session sur les GLB réels. La couverture osseuse ne garantit pas une animation anatomiquement correcte. La validation finale doit être faite dans Godot sur Virgil #43 et Golden #3866, notamment sur marche, course, saut et coups.
