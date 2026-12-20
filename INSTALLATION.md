@@ -12,8 +12,8 @@ TITAN AI STUDIO utilise **Godot 4.x** pour charger les personnages 3D. Il n'est 
 1. Installer Godot 4.x depuis https://godotengine.org/download/windows/.
 2. Lancer `launch_godot.bat` ou ouvrir le dossier `godot/` dans Godot.
 3. Télécharger le pack de personnages depuis https://broadside2037.itch.io/free-3d-anime-characters.
-4. Extraire les modèles Virgil #43 et Itzel #5459 au format GLB.
-5. Exécuter `setup_characters.ps1` et sélectionner le GLB de Virgil puis celui d'Itzel. Le script les copie dans les bons dossiers Godot.
+4. Extraire les modèles Virgil #43 et Golden #3866 au format GLB.
+5. Exécuter `setup_characters.ps1` et sélectionner le GLB de Virgil puis celui d'Golden. Le script les copie dans les bons dossiers Godot.
 6. Relancer `launch_godot.bat`. Godot importe directement les fichiers GLB et affiche les modèles dans la scène.
 
 Le pack annonce une licence CC0 1.0, des rigs humanoïdes et des expressions faciales ; les animations ne sont pas incluses. Conserver le fichier de licence du pack. Voir [CHARACTER_ASSET_CATALOG.md](./CHARACTER_ASSET_CATALOG.md).
@@ -31,7 +31,7 @@ python tools/inspect_glb_animations.py
 ```
 Le rapport est écrit dans `godot/assets/animations/manifest.json`.
 
-Important : les animations fournies sont sur un mannequin humanoïde commun. Elles ne sont pas encore transférées automatiquement aux avatars Virgil et Itzel ; cela nécessite un retargeting propre à leurs squelettes.
+Important : les animations fournies sont sur un mannequin humanoïde commun. Elles ne sont pas encore transférées automatiquement aux avatars Virgil et Golden ; cela nécessite un retargeting propre à leurs squelettes.
 
 ## 4. Ce que fait le moteur Godot à ce stade
 - Charge les fichiers GLB sans conversion Blender.
@@ -47,7 +47,7 @@ Le bouton principal utilise maintenant Godot pour rendre des images de la scène
 Prérequis avant la production :
 - Godot 4 installé et détectable, ou chemin complet fourni dans `TITAN_GODOT`.
 - FFmpeg détectable (voir section 5).
-- Les modèles Virgil #43 et Itzel #5459 présents dans `Téléchargements\\anime\\glb` (copie automatique vers `godot/assets/characters/`) ou déjà installés dans le projet.
+- Les modèles Virgil #43 et Golden #3866 présents dans `Téléchargements\\anime\\glb` (copie automatique vers `godot/assets/characters/`) ou déjà installés dans le projet.
 - Import initial des GLB effectué par Godot.
 
 Le rendu capture actuellement six compositions de la scène Godot pendant trois secondes chacune. Il réutilise les clips intégrés aux modèles s'ils existent. Les clips KinemIQ externes ne sont pas encore retargetés automatiquement. Si un fichier audio est placé dans `godot/assets/audio/`, le premier fichier audio trouvé est ajouté en boucle ; sinon le MP4 est exporté sans son. Ce rendu est une première chaîne locale de prévisualisation, pas encore un épisode manga avec chorégraphie complète, montage narratif de 80 secondes ou dialogues synchronisés.
@@ -71,7 +71,7 @@ python app.py
 
 ## 7. Dépannage
 - Godot introuvable : installer Godot 4.x depuis le site officiel et ajouter son exécutable au PATH, ou modifier le chemin dans `launch_godot.bat`.
-- Modèle absent : vérifier `Téléchargements\\anime\\glb` et les noms de fichiers (Virgil 43 et Itzel 5459), ou exécuter `setup_characters.ps1` pour les sélectionner manuellement.
+- Modèle absent : vérifier `Téléchargements\\anime\\glb` et les noms de fichiers (Virgil 43 et Golden 3866), ou exécuter `setup_characters.ps1` pour les sélectionner manuellement.
 - Modèle non chargé : utiliser un fichier GLB valide avec rig et textures intégrées.
 - Animations absentes : le pack personnage ne contient pas de clips ; les télécharger séparément et vérifier leur licence.
 - Python incorrect : installer Python 3.15.3 64 bits.
