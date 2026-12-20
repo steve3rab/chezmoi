@@ -14,7 +14,7 @@ APP_DIR = Path(__file__).resolve().parent
 GODOT_DIR = APP_DIR / "godot"
 OUTPUT_DIR = APP_DIR / "outputs"
 KAIRO_MODEL = GODOT_DIR / "assets" / "characters" / "Kairo" / "Virgil_43.glb"
-VARKHAN_MODEL = GODOT_DIR / "assets" / "characters" / "Varkhan" / "Itzel_5459.glb"
+VARKHAN_MODEL = GODOT_DIR / "assets" / "characters" / "Varkhan" / "Golden_3866.glb"
 DOWNLOADS_ANIME_GLB = Path.home() / "Downloads" / "anime" / "glb"
 
 
@@ -91,7 +91,7 @@ def _install_downloaded_character_models() -> None:
             source_dir = french_dir
     targets = [
         (KAIRO_MODEL, ("virgil", "43")),
-        (VARKHAN_MODEL, ("itzel", "5459")),
+        (VARKHAN_MODEL, ("golden", "3866")),
     ]
     for destination, tokens in targets:
         if destination.is_file():
@@ -112,7 +112,7 @@ def run_full_production():
     if missing:
         raise gr.Error(
             "Modèles 3D manquants : " + ", ".join(missing)
-            + ". Place les fichiers Virgil_43.glb et Itzel_5459.glb dans Téléchargements/anime/glb, puis relance."
+            + ". Place les fichiers Virgil_43.glb et Golden_3866.glb dans Téléchargements/anime/glb, puis relance."
         )
     godot = _find_godot()
     if not godot:
@@ -126,7 +126,7 @@ def run_full_production():
     frames = job / "frames"
     frames.mkdir(parents=True)
     # Godot importe d'abord les ressources GLB dans son cache .godot.
-    _run([godot, "--headless", "--path", str(GODOT_DIR), "--editor", "--quit"], "Importation des ressources Godot", 600)
+    _run([godot, "--headless", "--path", str(GODOT_DIR), "--import"], "Importation des ressources Godot", 600)
     _run([
         godot, "--path", str(GODOT_DIR), "--script", "res://render_episode.gd",
         "--", "--output", str(frames), "--seconds-per-shot", "3"
